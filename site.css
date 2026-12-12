@@ -17,6 +17,8 @@
   --color-crease-dark: oklch(30% 0.02 60 / 0.07);
   --color-crease-light: oklch(99% 0.01 85 / 0.4);
   --color-road: oklch(90% 0.012 85);
+  --color-danger: oklch(52% 0.19 28);
+  --color-danger-ink: oklch(45% 0.17 28);
 }
 
 /* chrome */
@@ -233,16 +235,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .pick:hover span { border-color: var(--color-ink); }
 .pick input:checked + span { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper-2); }
 .pick input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.pick input[aria-invalid] + span { border-color: var(--color-danger, oklch(52% 0.19 28)); }
+.pick input[aria-invalid] + span { border-color: var(--color-danger); }
 .picks--s .pick span { min-height: 36px; }
 .enquiry__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); align-items: start; }
 .field { display: block; }
-.field input, .field textarea { width: 100%; min-height: 44px; padding: var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: 6px; background: var(--color-sheet); color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); transition: border-color var(--dur-short) var(--ease-out); }
+.field input, .field textarea { width: 100%; min-height: 44px; padding: var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-muted); border-radius: 6px; background: var(--color-sheet); color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); transition: border-color var(--dur-short) var(--ease-out); }
 .field textarea { resize: vertical; min-height: 88px; }
 .field input::placeholder, .field textarea::placeholder { color: var(--color-muted); opacity: 0.8; }
 .field input:hover, .field textarea:hover { border-color: var(--color-ink-2); }
 .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-ink); }
-.field [aria-invalid] { border-color: oklch(52% 0.19 28); }
+.field [aria-invalid] { border-color: var(--color-danger); }
 .enquiry__more summary { cursor: pointer; width: fit-content; font: 500 var(--text-sm)/1.4 var(--font-body); color: var(--color-ink-2); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 0.2em; }
 .enquiry__more summary:hover { text-decoration-color: var(--color-accent); }
 .enquiry__more summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
@@ -254,7 +256,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .enquiry__fine { font-size: var(--text-sm); color: var(--color-muted); }
 .enquiry__status:empty { display: none; }
 .enquiry__status { font-size: var(--text-sm); color: var(--color-ink); }
-.enquiry__status.is-bad { color: oklch(45% 0.17 28); }
+.enquiry__status.is-bad { color: var(--color-danger-ink); }
 .enquiry__status a { color: inherit; }
 .enquiry__done-h { font: 600 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -0.02em; }
 .enquiry__done p { color: var(--color-ink-2); }
