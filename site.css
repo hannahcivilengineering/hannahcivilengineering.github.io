@@ -8,8 +8,8 @@
 /* Hallmark · answered F4 · the selected filter tab takes the tangerine fill because Furrow sets tangerine as the selected tab’s fill; it is a state, not a second primary */
 /* Hallmark · dropped #process · the process link left the nav; the stages now sit in the contact close at #contact */
 /* Hallmark · reworded "Council-ready stormwater design for Victorian developments." to "Need a drainage plan for council?" · the Conversational FAQ shape opens on the visitor's question */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=0a154e58");
+@import url("./base.css?v=ee0aea0a");
 
 :root {
   --nav-h: 72px;
@@ -51,6 +51,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .plate { grid-column: 1 / 9; position: relative; margin: 0; width: min(100%, calc(min(58svh, 560px) * 10 / 7)); aspect-ratio: 10 / 7; justify-self: center; }
 .plate__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .road { fill: var(--color-road); }
+.nbr { fill: none; stroke: var(--color-ink); stroke-width: 1px; opacity: 0.45; }
 .plate__svg * { vector-effect: non-scaling-stroke; }
 .kerb { stroke: var(--color-ink); stroke-width: 1.2px; }
 .drain { fill: none; stroke: var(--color-water); stroke-width: 3px; }
@@ -64,7 +65,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .pipe { fill: none; stroke: var(--color-ink); stroke-width: 2px; stroke-dasharray: 7 5; stroke-linejoin: round; }
 .plate__name { font: 500 2.1px var(--font-body); fill: var(--color-ink-2); text-anchor: middle; }
 .plate__name--v { text-anchor: start; }
-.plate__name--s { font-size: 1.8px; }
+.plate__name--s { font-size: 1.7px; fill: var(--color-water); }
 .pin { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) / 70 * 100%); display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; transform: translate(-7px, -50%); }
 .pin__mark { width: 14px; height: 14px; flex-shrink: 0; background: var(--color-ink); box-shadow: 0 0 0 2px var(--color-paper-2); transition: background-color var(--dur-short) var(--ease-out); }
 .pin--disc .pin__mark { border-radius: 50%; }
@@ -132,8 +133,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .book__table td, .book__table tbody th { padding: var(--space-md) var(--space-md) var(--space-md) 0; vertical-align: middle; text-align: left; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .work { position: relative; transition: background-color var(--dur-short) var(--ease-out); }
 .work:hover { background: var(--color-paper); }
-.work__pic { width: 168px; }
-.work__pic img { width: 152px; height: 96px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--color-rule); }
+.work__pic { width: 236px; }
+.work__pic img { width: 216px; height: 132px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--color-rule); }
 .book__table tbody th { font: 500 var(--text-md)/1.3 var(--font-body); color: var(--color-ink); }
 .work__pic a { display: block; border-radius: 4px; }
 .work__pic a::after { content: ""; position: absolute; inset: 0; }
@@ -186,14 +187,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .ruled thead th { padding: 0 0 var(--space-sm); text-align: left; font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); border-bottom: var(--rule-hair) solid var(--color-ink); }
 .ruled tbody th, .ruled td { padding: var(--space-sm) 0; text-align: left; border-bottom: var(--rule-hair) solid var(--color-rule); font-weight: 500; color: var(--color-ink); }
 .ruled .num { text-align: right; }
-.record__also { margin-top: var(--space-xl); max-width: 54ch; font-size: var(--text-sm); color: var(--color-muted); }
+.record__also { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.ruled tbody th { position: relative; }
+.bar { display: block; height: 3px; margin-top: var(--space-2xs); width: var(--w); background: var(--color-accent); border-radius: 2px; }
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 var(--space-2xl); border-top: 2px solid var(--color-ink); }
+.figures > div { padding: var(--space-md) var(--space-lg) 0; border-left: var(--rule-hair) solid var(--color-rule); }
+.figures > div:first-child { padding-left: 0; border-left: 0; }
+.figures dt { font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); }
+.figures dd { margin: var(--space-xs) 0 0; font: 600 var(--text-display-s)/1 var(--font-display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; color: var(--color-ink); }
 
 /* who */
 .about__body { display: grid; gap: var(--space-xl); }
 .timeline { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
 .timeline li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: var(--gap-columns); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); }
 .timeline .yr { font-size: var(--text-sm); color: var(--color-muted); padding-top: var(--space-3xs); font-variant-numeric: tabular-nums; }
-.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; }
+.tools { display: grid; gap: var(--space-lg); margin: var(--space-xl) 0 0; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 .tools dt { font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-ink); }
 .tools dd { margin: var(--space-xs) 0 0; font-size: var(--text-sm); color: var(--color-muted); }
 
@@ -214,10 +222,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 /* colophon */
 .colophon { padding-block: var(--space-2xl); }
 .colophon__row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md) var(--space-xl); align-items: baseline; }
+.colophon__links { justify-content: flex-end; }
 .colophon__word { font: 600 var(--text-xl)/1 var(--font-display); letter-spacing: -0.03em; }
 .colophon__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
-.colophon__links a { color: var(--color-ink); }
-.colophon__legal { grid-column: 1 / -1; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); max-width: 90ch; }
+.colophon__links a { color: var(--color-ink); text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: var(--space-3xs); transition: border-color var(--dur-short) var(--ease-out); }
+.colophon__links a:hover { border-bottom-color: var(--color-accent); }
+.colophon__legal { grid-column: 1 / -1; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); font-size: var(--text-sm); color: var(--color-muted); }
 
 /* the project entry */
 .entry--case { width: min(1280px, calc(100% - 2 * var(--space-lg))); max-height: calc(100dvh - 2 * var(--space-lg)); padding: 0; border: 0; color: var(--color-ink); }
@@ -254,14 +264,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
   .close__grid { gap: var(--space-2xl); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
   .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .tools { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
+  .figures > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .colophon__links { justify-content: flex-start; }
   .book { padding: var(--space-sm); }
   .book__table thead { display: none; }
   .book__table tr.work { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: var(--space-md); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
   .book__table tr.work[hidden] { display: none; }
   .book__table td, .book__table tbody th { padding: 0; border: 0; }
   .work__pic { grid-row: 1 / 4; width: auto; }
-  .work__pic img { width: 120px; height: 80px; }
+  .work__pic img { width: 120px; height: 76px; }
   .work__tags { width: auto; }
 }
 @media (max-width: 40rem) {

@@ -2,7 +2,7 @@
 Edit tools/projects.json for the project list, then run:
     uv run --with pillow python -I tools/build_site.py
 """
-import json, html
+import json, html, hashlib
 from pathlib import Path
 from PIL import Image
 
@@ -10,6 +10,11 @@ ROOT = Path(__file__).resolve().parent.parent
 P = json.load(open(ROOT / "tools" / "projects.json", encoding="utf-8"))
 e = lambda s: html.escape(s, quote=True)
 MAIL = "mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry"
+
+def ver(*names):
+    h = hashlib.sha1()
+    for n in names: h.update((ROOT / n).read_bytes())
+    return h.hexdigest()[:8]
 
 def size(name):
     return Image.open(ROOT / "assets" / "work" / name).size
@@ -89,7 +94,7 @@ def chart():
     return f'''<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Chart: jobs opened per year, 2019 to 2026, rising from 8 to a peak of 155 in 2022 and 138 in 2026">
       {grid}<polygon class="chart__area" points="{area}"/><polyline class="chart__series" points="{pts}"/>{marks}</svg>'''
 
-council_rows = "\n".join(f'<tr><th scope="row">{c}</th><td class="num">{n}</td></tr>' for c, n in COUNCILS)
+council_rows = "\n".join(f'<tr><th scope="row">{c}<span class="bar" style="--w:{n/COUNCILS[0][1]*100:.0f}%" aria-hidden="true"></span></th><td class="num">{n}</td></tr>' for c, n in COUNCILS)
 case = byid["townhouses-32u-raingarden"]; cw, ch = size("townhouses-32u-raingarden.jpg")
 SHAPES = ["disc", "diamond", "triangle", "disc", "diamond", "triangle"]
 
@@ -116,7 +121,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v={ver("site.css", "tokens.css", "base.css")}">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
@@ -146,15 +151,16 @@ page = f'''<!doctype html>
         <defs>
           <pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" class="hatch"/></pattern>
         </defs>
-        <rect class="road" x="0" y="59" width="100" height="11"/>
-        <line class="kerb" x1="0" y1="60.5" x2="100" y2="60.5"/>
-        <path class="drain" d="M0 66.5 C 20 65.5, 40 67.5, 60 66.4 S 90 65.6, 100 66.2"/>
+        <rect class="road" x="-200" y="59" width="500" height="11"/>
+        <line class="kerb" x1="-200" y1="60.5" x2="300" y2="60.5"/>
+        <path class="drain" d="M-200 66.4 L0 66.5 C 20 65.5, 40 67.5, 60 66.4 S 90 65.6, 100 66.2 L300 66.2"/>
+        <polyline class="nbr" points="12,3 -10,2.5"/><polyline class="nbr" points="14,58 -12,58"/><polyline class="nbr" points="88,5 110,5.5"/><polyline class="nbr" points="86,58 112,58"/>
         <polygon class="lot lot--edge" points="12,3 88,5 86,58 14,58"/>
         <polygon class="lot" points="12,3 88,5 86,58 14,58"/>
         <rect class="drive" x="58" y="6" width="14" height="52"/>
         <rect class="unit" x="20" y="9" width="30" height="18"/>
         <rect class="unit" x="20" y="35" width="30" height="17"/>
-        <circle class="tank" cx="54" cy="12" r="2.2"/><circle class="tank" cx="54" cy="38" r="2.2"/>
+        <circle class="tank" cx="54" cy="12" r="2.2"/><circle class="tank" cx="54" cy="38" r="2.2"/><text class="plate__name plate__name--s" x="54" y="17.3">RWT</text><text class="plate__name plate__name--s" x="54" y="43.3">RWT</text>
         <rect class="osd" x="75" y="49" width="8" height="7"/>
         <polyline class="pipe" points="52,21 64,21 64,53 79,52.5 80,65"/>
         <text class="plate__name" x="35" y="19">Unit 2</text>
@@ -184,7 +190,7 @@ page = f'''<!doctype html>
   <div class="container hero__base">
     <h1>Need a drainage plan for council?</h1>
     <div class="hero__side">
-      <p class="lead">Drainage, OSD, WSUD and flood reports, across 35 Victorian councils.</p>
+      <p class="lead">Drainage, OSD, WSUD and flood reports: 580 jobs since 2019.</p>
       <p class="hero__keys">
         <a class="btn btn--primary" href="{MAIL}">Send your plans</a>
         <a class="btn" href="#work">See the work</a>
@@ -222,8 +228,8 @@ page = f'''<!doctype html>
 <section class="qa qa--services" id="services" aria-labelledby="svc-h">
   <div class="container qa__split">
     <div class="qa__head">
-      <h2 id="svc-h">What do you prepare?</h2>
-      <p class="lead">Whatever the permit or the council’s LPOD letter asks for, drawn to AS/NZS 3500.3.</p>
+      <h2 id="svc-h">What does the council’s letter ask for?</h2>
+      <p class="lead">Whatever the permit or the LPOD report asks for, drawn to AS/NZS 3500.3.</p>
     </div>
     <ul class="marks">
 {services}
@@ -253,8 +259,14 @@ page = f'''<!doctype html>
   <div class="container">
     <div class="qa__head">
       <h2 id="record-h">How many jobs, and where?</h2>
-      <p class="lead">580 since 2019, counted from my own job folders, across 35+ council areas with 100+ council RFIs answered.</p>
+      <p class="lead">Counted from my own job folders, 2019 to 2026.</p>
     </div>
+    <dl class="figures">
+      <div><dt>Jobs since 2019</dt><dd class="fig">580+</dd></div>
+      <div><dt>Council areas</dt><dd class="fig">35+</dd></div>
+      <div><dt>Council RFIs answered</dt><dd class="fig">100+</dd></div>
+      <div><dt>Years on Australian drainage</dt><dd class="fig">7</dd></div>
+    </dl>
     <div class="record__grid">
       <figure class="sheet record__chart">
         {chart()}
@@ -266,17 +278,22 @@ page = f'''<!doctype html>
           <thead><tr><th scope="col">Council area</th><th scope="col" class="num">Jobs</th></tr></thead>
           <tbody>{council_rows}</tbody>
         </table>
+        <p class="record__also">Also in {", ".join(ALSO)}, and interstate in NSW and QLD.</p>
       </div>
     </div>
-    <p class="record__also">Also in {", ".join(ALSO)}, and interstate in NSW and QLD.</p>
   </div>
 </section>
 
 <section class="qa qa--about" aria-labelledby="about-h">
   <div class="container qa__split">
     <div class="qa__head">
-      <h2 id="about-h">Who does the drawing?</h2>
+      <h2 id="about-h">Who answers the council RFIs?</h2>
       <p class="lead">Hannah Pham, BEng (Civil), seven years on Australian drainage.</p>
+      <dl class="tools">
+        <div><dt>Software</dt><dd>AutoCAD, Civil 3D, OSD4, STORM, Insite Water, Revit, Bluebeam, Excel calculation sheets</dd></div>
+        <div><dt>Standards</dt><dd>AS/NZS 3500.3:2021, council LPOD and OSD policies, BoM IFD and ARR, DELWP 2019 flood guidelines</dd></div>
+        <div><dt>Methods</dt><dd>Rational method, Manning, Hazen-Williams, hydraulic grade line checks</dd></div>
+      </dl>
     </div>
     <div class="about__body">
       <ol class="timeline">
@@ -286,11 +303,6 @@ page = f'''<!doctype html>
         <li><span class="yr">2018</span><span>Structural engineering drafter, Australian housing</span></li>
         <li><span class="yr">2017</span><span>Bachelor of Civil Engineering, Ho Chi Minh City University of Technology</span></li>
       </ol>
-      <dl class="tools">
-        <div><dt>Software</dt><dd>AutoCAD, Civil 3D, OSD4, STORM, Insite Water, Revit, Bluebeam, Excel calculation sheets</dd></div>
-        <div><dt>Standards</dt><dd>AS/NZS 3500.3:2021, council LPOD and OSD policies, BoM IFD and ARR, DELWP 2019 flood guidelines</dd></div>
-        <div><dt>Methods</dt><dd>Rational method, Manning, Hazen-Williams, hydraulic grade line checks</dd></div>
-      </dl>
     </div>
   </div>
 </section>
@@ -334,7 +346,7 @@ page = f'''<!doctype html>
   <div id="case-body"></div>
 </dialog>
 
-<script src="assets/map.js" defer></script>
+<script src="assets/map.js?v={ver("assets/map.js")}" defer></script>
 <script>
 (() => {{
   document.getElementById('y').textContent = new Date().getFullYear();
@@ -387,4 +399,12 @@ page = f'''<!doctype html>
 </html>
 '''
 (ROOT / "index.html").write_text(page, encoding="utf-8")
+
+# cache-bust the stylesheet imports so a browser never mixes an old tokens.css with a new page
+import re
+css_path = ROOT / "site.css"
+css = css_path.read_text(encoding="utf-8")
+for name in ("tokens.css", "base.css"):
+    css = re.sub(r'@import url\("\./' + re.escape(name) + r'(\?v=[0-9a-f]+)?"\);', f'@import url("./{name}?v={ver(name)}");', css)
+css_path.write_text(css, encoding="utf-8")
 print("index.html", len(page))
