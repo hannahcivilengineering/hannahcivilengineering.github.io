@@ -1,0 +1,323 @@
+[
+ {
+  "id": "townhouses-32u-raingarden",
+  "cat": "Multi-unit",
+  "title": "32-townhouse development: WSUD site delineation",
+  "loc": "South Kingsville · Hobsons Bay",
+  "blurb": "Stormwater treatment strategy for a 4,941 m² site with two rows of 16 townhouses.",
+  "scope": [
+   "Site split into roof catchments: 1,145.5 m² of roof (TH1–16) to raingardens and 1,317.5 m² (TH17–32) to rainwater tanks",
+   "1,430 m² of pervious and permeable paving areas defined",
+   "Untreated impervious areas quantified for the STORM / WSUD assessment",
+   "Drainage layout coordinated with the townhouse grid and the street frontage"
+  ],
+  "tags": [
+   "WSUD",
+   "Raingardens",
+   "RWT",
+   "Multi-unit"
+  ]
+ },
+ {
+  "id": "4u-osd-endorsed",
+  "cat": "Multi-unit",
+  "title": "4-unit development: drainage & OSD (council endorsed)",
+  "loc": "Bayswater · Knox City Council",
+  "blurb": "Full drainage and pavement plan, endorsed under the planning permit and issued for construction.",
+  "scope": [
+   "Stormwater layout, pit schedule and OSD storage",
+   "Connection via easement drain to the legal point of discharge",
+   "Site-detail table checked against council requirements",
+   "Construction (C1) issue after council endorsement"
+  ],
+  "tags": [
+   "OSD",
+   "Pit schedule",
+   "Easement",
+   "Endorsed"
+  ]
+ },
+ {
+  "id": "pump-pit-dual",
+  "cat": "Specialist",
+  "title": "6 units: OSD with dual-pump pit",
+  "loc": "Camberwell · Boroondara",
+  "blurb": "Where gravity discharge wasn't possible, detention storage was combined with a duty/standby pump-out pit.",
+  "scope": [
+   "Pump pit section with pump start/stop levels, high-level alarm and overflow",
+   "10.33 m³ OSD storage held within the pump chamber",
+   "Control panel and council inspection notes",
+   "Coordinated with the precast tank manufacturer's spec"
+  ],
+  "tags": [
+   "Pump-out",
+   "OSD",
+   "AS/NZS 3500.3"
+  ]
+ },
+ {
+  "id": "basement-3u",
+  "cat": "Specialist",
+  "title": "3 units with basement: drainage & detention",
+  "loc": "Burwood · Whitehorse",
+  "blurb": "Basement pump-out system combined with gravity site drainage and a detention storage table.",
+  "scope": [
+   "Basement grated drains and pump rising main",
+   "Detention storage computation table (pipes and pits)",
+   "New council pit and connection to existing side-entry pit",
+   "Tree-protection-zone aware pipe routing"
+  ],
+  "tags": [
+   "Basement",
+   "Pump",
+   "Detention",
+   "TPZ"
+  ]
+ },
+ {
+  "id": "warehouse-15-outfall",
+  "cat": "Commercial & Industrial",
+  "title": "15-warehouse estate: drainage & outfall",
+  "loc": "Keilor Park · Brimbank",
+  "blurb": "Pavement and stormwater design for two rows of warehouses, with an outfall drain to council's system.",
+  "scope": [
+   "Stormwater drainage and pavement plan for the whole estate",
+   "Pit schedule with internal dimensions, cover types and inverts",
+   "Proprietary gross-pollutant / hydrocarbon treatment device",
+   "OSD storage summary and outfall connection details"
+  ],
+  "tags": [
+   "Industrial",
+   "Outfall drain",
+   "SQID",
+   "Pit schedule"
+  ]
+ },
+ {
+  "id": "childcare",
+  "cat": "Commercial & Industrial",
+  "title": "Childcare centre: drainage layout & OSD",
+  "loc": "South Kingsville · Hobsons Bay",
+  "blurb": "On-site detention using oversized 750Ø pipes and volume pits, sized to exceed council's requirement.",
+  "scope": [
+   "12.41 m³ storage provided against 12.35 m³ required",
+   "15,000 L underground rainwater tank",
+   "Connection to the existing council pit at the frontage",
+   "Legal point of discharge and inspection notes"
+  ],
+  "tags": [
+   "Childcare",
+   "OSD",
+   "Pipe storage",
+   "RWT"
+  ]
+ },
+ {
+  "id": "supermarket-carpark",
+  "cat": "Commercial & Industrial",
+  "title": "Supermarket carpark: pavement drainage",
+  "loc": "Boronia · Knox",
+  "blurb": "Regrading and drainage of a shopping-centre carpark, including new permeable concrete paving.",
+  "scope": [
+   "Design and existing surface levels with pavement grades",
+   "Grated pits and kerb types (B2/B3/M2)",
+   "Proposed permeable concrete paving areas",
+   "Staging around the operating centre"
+  ],
+  "tags": [
+   "Carpark",
+   "Pavement",
+   "Permeable paving"
+  ]
+ },
+ {
+  "id": "wsud-27u",
+  "cat": "Specialist",
+  "title": "27-unit townhouses: WSUD plan",
+  "loc": "Wollert · Whittlesea",
+  "blurb": "WSUD plan mapping every roof catchment to rainwater tanks or planter boxes for the STORM assessment.",
+  "scope": [
+   "Roof areas per unit directed to RWT or raingarden/planter",
+   "Permeable paving and driveway areas classified",
+   "Legend and area schedule for council's WSUD response"
+  ],
+  "tags": [
+   "WSUD",
+   "STORM",
+   "Townhouses"
+  ]
+ },
+ {
+  "id": "8u-multiunit",
+  "cat": "Multi-unit",
+  "title": "8-unit development across two lots",
+  "loc": "Glenroy · Merri-bek",
+  "blurb": "Long, narrow, through-lot site with discharge to council pits at both street frontages.",
+  "scope": [
+   "Drainage layout across a combined two-lot site",
+   "Reconstructed junction pits in the council drain",
+   "Stormwater pit schedule and OSD summary per catchment"
+  ],
+  "tags": [
+   "Multi-unit",
+   "OSD",
+   "Council pits"
+  ]
+ },
+ {
+  "id": "2u-osd-kerb",
+  "cat": "Multi-unit",
+  "title": "Dual occupancy: OSD to kerb & channel",
+  "loc": "Hadfield · Merri-bek",
+  "blurb": "A typical 2U package: OSD storage for each dwelling and a kerb-adaptor outlet to the street.",
+  "scope": [
+   "6.3 m³ storage per dwelling with 3,000 L rainwater tanks",
+   "Kerb & channel connection detail",
+   "Pit schedule and tree protection zones"
+  ],
+  "tags": [
+   "2U",
+   "OSD",
+   "Kerb outlet"
+  ]
+ },
+ {
+  "id": "dispersion-trench",
+  "cat": "Specialist",
+  "title": "Rural warehouse: dispersion trench (council approved)",
+  "loc": "Hazelwood North · Latrobe",
+  "blurb": "No piped LPOD, so stormwater is released through dispersion trenches sized to the site.",
+  "scope": [
+   "Dispersion trench and silt-pit details",
+   "Long-section through the trench system",
+   "Sediment control notes for construction"
+  ],
+  "tags": [
+   "Soakage",
+   "Dispersion trench",
+   "Regional"
+  ]
+ },
+ {
+  "id": "box-gutter-roof",
+  "cat": "Specialist",
+  "title": "8 townhouses: box gutter & rainhead design",
+  "loc": "Bayswater · Knox",
+  "blurb": "Roof drainage design for terraces and box gutters, with rainheads and overflow sizing.",
+  "scope": [
+   "First-floor roof drainage plan with catchment areas",
+   "Box gutter width, depth and fall",
+   "Rainhead and high-capacity overflow schedule",
+   "Downpipe sizing to AS/NZS 3500.3"
+  ],
+  "tags": [
+   "Roof drainage",
+   "Box gutter",
+   "AS/NZS 3500.3"
+  ]
+ },
+ {
+  "id": "fia-report",
+  "cat": "Reports",
+  "title": "Flood Impact Assessment (Melbourne Water referral)",
+  "loc": "Reservoir · Darebin",
+  "blurb": "FIA for a two-dwelling site in the Edgars Creek flood extent (LSIO), written in response to a Melbourne Water objection.",
+  "scope": [
+   "Habitable FFL 76.75 mAHD gives about 640 mm freeboard over the 1% AEP level (RL 76.11)",
+   "Sub-floor construction avoids fill displacement, giving net-positive floodplain storage",
+   "Louvre floodway fencing to keep the flow path open",
+   "Flood emergency response plan"
+  ],
+  "tags": [
+   "FIA",
+   "LSIO",
+   "1% AEP",
+   "Melbourne Water"
+  ]
+ },
+ {
+  "id": "rural-dispersion",
+  "cat": "Specialist",
+  "title": "Rural dwelling: drainage & dispersion trench",
+  "loc": "Wedderburn · Loddon",
+  "blurb": "Site drainage on a large rural lot, discharged to a dispersion trench away from the building.",
+  "scope": [
+   "Silt pits and charged downpipe lines",
+   "Dispersion trench sized and located per council requirements",
+   "Grade-away-from-structure and LPOD notes"
+  ],
+  "tags": [
+   "Rural",
+   "Dispersion trench",
+   "Charged lines"
+  ]
+ },
+ {
+  "id": "apartment-camberwell",
+  "cat": "Commercial & Industrial",
+  "title": "Apartment building: siteworks & drainage",
+  "loc": "Camberwell · Boroondara",
+  "blurb": "Siteworks and stormwater documentation for an apartment development, revised to council comments.",
+  "scope": [
+   "Site drainage and OSD layout",
+   "Specification and detail sheets",
+   "Revisions to council and client comments"
+  ],
+  "tags": [
+   "Apartments",
+   "OSD",
+   "Council RFI"
+  ]
+ },
+ {
+  "id": "industrial-osd-filter",
+  "cat": "Commercial & Industrial",
+  "title": "Industrial development: OSD & stormwater filter",
+  "loc": "Tottenham · Maribyrnong",
+  "blurb": "Drainage layout for an industrial site with on-site detention and a proprietary filtration system.",
+  "scope": [
+   "Drainage layout and pavement notes",
+   "OSD storage and outlet control",
+   "Proprietary stormwater filter selection"
+  ],
+  "tags": [
+   "Industrial",
+   "OSD",
+   "Filter"
+  ]
+ },
+ {
+  "id": "nsw-6u",
+  "cat": "Multi-unit",
+  "title": "6-unit development (NSW)",
+  "loc": "Lurnea · NSW",
+  "blurb": "Interstate multi-unit drainage across two lots, prepared to NSW council requirements.",
+  "scope": [
+   "Stormwater drainage design across two lots",
+   "OSD and pit layout",
+   "Notes and details for NSW council"
+  ],
+  "tags": [
+   "Interstate",
+   "Multi-unit",
+   "OSD"
+  ]
+ },
+ {
+  "id": "crossover-pavement",
+  "cat": "Specialist",
+  "title": "Vehicle crossover & external pavement",
+  "loc": "Abbotsford · Yarra",
+  "blurb": "Crossover and external pavement levels for an infill site next to a rail corridor.",
+  "scope": [
+   "Crossover profile and grades",
+   "External pavement plan and levels",
+   "Council (City of Yarra) requirements"
+  ],
+  "tags": [
+   "Crossover",
+   "Pavement",
+   "Levels"
+  ]
+ }
+]
