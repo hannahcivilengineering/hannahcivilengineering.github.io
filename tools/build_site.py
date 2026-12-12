@@ -10,6 +10,12 @@ ROOT = Path(__file__).resolve().parent.parent
 P = json.load(open(ROOT / "tools" / "projects.json", encoding="utf-8"))
 e = lambda s: html.escape(s, quote=True)
 MAIL = "mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry"
+_ep = ROOT / "tools" / "form_endpoint.txt"
+FORM_ENDPOINT = _ep.read_text(encoding="utf-8").strip() if _ep.exists() else ""
+JOBS = ["2U to 4U units", "Townhouses, 5U+", "OSD only", "Basement or pump pit", "WSUD or raingarden", "Flood report", "Something else"]
+TIMES = ["This week", "Within 2 weeks", "Just pricing"]
+def chips(name, items, req=False):
+    return "\n".join(f'<label class="pick"><input type="radio" name="{name}" value="{html.escape(v)}"{" required" if req and i == 0 else ""}><span>{html.escape(v)}</span></label>' for i, v in enumerate(items))
 
 def ver(*names):
     h = hashlib.sha1()
@@ -310,12 +316,11 @@ page = f'''<!doctype html>
 <section class="close" id="contact" aria-labelledby="contact-h" data-map>
   <canvas class="close__survey" data-survey="close" aria-hidden="true"></canvas>
   <div class="container close__grid">
-    <div>
-      <h2 id="contact-h">What should I send?</h2>
-      <p class="lead">Plans tonight, a fixed fee within 24 hours. Trial jobs are welcome.</p>
-      <p class="close__mail"><a href="{MAIL}">hannah.civil.engineering@gmail.com</a></p>
-    </div>
     <div id="process">
+      <h2 id="contact-h">What should I send?</h2>
+      <p class="lead">Tell me about the job here and I’ll come back with a fixed fee within 24 hours. Trial jobs are welcome.</p>
+      <p class="close__mail"><a href="{MAIL}">hannah.civil.engineering@gmail.com</a></p>
+      <p class="close__after">Plans can follow by email:</p>
       <ul class="sendlist">
         <li>Architectural plans, PDF or DWG</li>
         <li>Feature and level survey, DWG</li>
@@ -323,6 +328,44 @@ page = f'''<!doctype html>
         <li>The planning permit</li>
       </ul>
       <p class="close__after">Then a preliminary set, council RFIs answered until endorsement, and a construction issue. Based in Ho Chi Minh City (GMT+7): files sent at the end of a Melbourne day are usually worked on overnight. Metro and regional Victoria; NSW and QLD on request.</p>
+    </div>
+    <div class="enquiry entry">
+      <form id="enquiry" class="enquiry__form" data-endpoint="{html.escape(FORM_ENDPOINT)}" novalidate>
+        <fieldset class="enquiry__set">
+          <legend>What’s the job?</legend>
+          <div class="picks">{chips("job", JOBS, True)}</div>
+        </fieldset>
+        <div class="enquiry__row">
+          <label class="field"><span>Suburb</span><input name="suburb" autocomplete="address-level2" placeholder="Glenroy" maxlength="80"></label>
+          <fieldset class="enquiry__set enquiry__set--inline">
+            <legend>When</legend>
+            <div class="picks picks--s">{chips("timing", TIMES)}</div>
+          </fieldset>
+        </div>
+        <div class="enquiry__row">
+          <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="80"></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="120" inputmode="email"></label>
+        </div>
+        <details class="enquiry__more">
+          <summary>Add a phone number or a note (optional)</summary>
+          <div class="enquiry__row">
+            <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <label class="field"><span>Company</span><input name="company" autocomplete="organization" maxlength="100"></label>
+          </div>
+          <label class="field"><span>Note</span><textarea name="message" rows="3" maxlength="2000" placeholder="Council, number of units, anything the LPOD report asks for"></textarea></label>
+        </details>
+        <label class="enquiry__hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="enquiry__send">
+          <button type="submit" class="btn btn--primary">Send enquiry</button>
+          <p class="enquiry__fine">Goes straight to my inbox. No newsletter.</p>
+        </div>
+        <p class="enquiry__status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="enquiry__done" hidden tabindex="-1">
+        <p class="enquiry__done-h">Got it, thank you.</p>
+        <p>Your reference is <b class="num" data-ref></b>. A confirmation is on its way to <b data-mail></b>; reply to it with the plans and survey whenever they’re ready.</p>
+        <p>I’ll come back with a fixed fee within 24 hours.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -347,6 +390,7 @@ page = f'''<!doctype html>
 </dialog>
 
 <script src="assets/map.js?v={ver("assets/map.js")}" defer></script>
+<script src="assets/enquiry.js?v={ver("assets/enquiry.js")}" defer></script>
 <script>
 (() => {{
   document.getElementById('y').textContent = new Date().getFullYear();

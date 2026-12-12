@@ -6,6 +6,7 @@
 /* Hallmark · dropped #lb, #lbImg, #lbInfo, #filters, #grid, #services-grid, #years, #councils, #cloud, onclick="closeLb()", onclick="openLb('${p.id}')" · the script-built lightbox and grids are replaced by static markup and one dialog */
 /* Hallmark · dismissed F4 · the hero pins are map markers that select a pit, not actions; the one filled primary is Send your plans */
 /* Hallmark · answered F4 · the selected filter tab takes the tangerine fill because Furrow sets tangerine as the selected tab’s fill; it is a state, not a second primary */
+/* Hallmark · added #enquiry · the owner asked for an enquiry form wired to a sheet, email and Telegram; it posts to a real Apps Script endpoint and falls back to a prefilled email */
 /* Hallmark · dropped #process · the process link left the nav; the stages now sit in the contact close at #contact */
 /* Hallmark · reworded "Council-ready stormwater design for Victorian developments." to "Need a drainage plan for council?" · the Conversational FAQ shape opens on the visitor's question */
 @import url("./tokens.css?v=0a154e58");
@@ -208,7 +209,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 /* the close: a tangerine field over the land */
 .close { position: relative; overflow: hidden; background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--section-gap-s); }
 .close__survey { position: absolute; inset: 0; width: 100%; height: 100%; }
-.close__grid { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: start; }
+.close__grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
 .close h2 { color: var(--color-accent-ink); }
 .close .lead { color: var(--color-accent-ink); margin-top: var(--space-md); }
 .close__mail { margin-top: var(--space-2xl); font: 600 min(var(--text-2xl), 4.6vw)/1.1 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
@@ -218,6 +219,46 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .sendlist { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--color-accent-ink); }
 .sendlist li { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-accent-ink); font-weight: 500; }
 .close__after { margin-top: var(--space-lg); }
+
+/* the enquiry card on the tangerine band */
+.enquiry { position: relative; color: var(--color-ink); }
+.enquiry__form, .enquiry__done { display: grid; gap: var(--space-lg); padding: var(--space-lg); }
+.enquiry__form[hidden], .enquiry__done[hidden] { display: none; }
+.enquiry__set { margin: 0; padding: 0; border: 0; min-width: 0; }
+.enquiry__set legend, .field > span { display: block; margin-bottom: var(--space-xs); padding: 0; font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-ink); }
+.picks { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.pick { position: relative; display: inline-flex; }
+.pick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pick span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-sheet); font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.pick:hover span { border-color: var(--color-ink); }
+.pick input:checked + span { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper-2); }
+.pick input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.pick input[aria-invalid] + span { border-color: var(--color-danger, oklch(52% 0.19 28)); }
+.picks--s .pick span { min-height: 36px; }
+.enquiry__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); align-items: start; }
+.field { display: block; }
+.field input, .field textarea { width: 100%; min-height: 44px; padding: var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: 6px; background: var(--color-sheet); color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); transition: border-color var(--dur-short) var(--ease-out); }
+.field textarea { resize: vertical; min-height: 88px; }
+.field input::placeholder, .field textarea::placeholder { color: var(--color-muted); opacity: 0.8; }
+.field input:hover, .field textarea:hover { border-color: var(--color-ink-2); }
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-ink); }
+.field [aria-invalid] { border-color: oklch(52% 0.19 28); }
+.enquiry__more summary { cursor: pointer; width: fit-content; font: 500 var(--text-sm)/1.4 var(--font-body); color: var(--color-ink-2); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 0.2em; }
+.enquiry__more summary:hover { text-decoration-color: var(--color-accent); }
+.enquiry__more summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.enquiry__more[open] { display: grid; gap: var(--space-md); }
+.enquiry__more[open] summary { margin-bottom: var(--space-2xs); }
+.enquiry__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.enquiry__send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.enquiry__send .btn { min-width: 12rem; }
+.enquiry__fine { font-size: var(--text-sm); color: var(--color-muted); }
+.enquiry__status:empty { display: none; }
+.enquiry__status { font-size: var(--text-sm); color: var(--color-ink); }
+.enquiry__status.is-bad { color: oklch(45% 0.17 28); }
+.enquiry__status a { color: inherit; }
+.enquiry__done-h { font: 600 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.enquiry__done p { color: var(--color-ink-2); }
+.enquiry__done:focus { outline: none; }
 
 /* colophon */
 .colophon { padding-block: var(--space-2xl); }
@@ -262,6 +303,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
   .hero__base h1, .hero__side { grid-column: 1 / -1; }
   .qa__split, .record__grid, .close__grid, .entry__body { grid-template-columns: minmax(0, 1fr); }
   .close__grid { gap: var(--space-2xl); }
+  .enquiry__row { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
   .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
