@@ -9,6 +9,32 @@
   const endpoint = form.dataset.endpoint;
   const opened = Date.now();
   const MAIL = 'hannah.civil.engineering@gmail.com';
+  const card = document.getElementById('enquiry-card');
+  let cta = 'direct';
+
+  // Every "Get a fixed fee" key lands on the form: close an open project entry, scroll, focus the first answer.
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href="#enquiry"]');
+    if (!a) return;
+    ev.preventDefault();
+    cta = a.dataset.cta || 'link';
+    const open = document.querySelector('dialog[open]');
+    if (open) open.close();
+    if (a.dataset.like) {
+      const note = form.querySelector('[name="message"]');
+      if (note && !note.value) note.value = 'Similar to: ' + a.dataset.like + '. ';
+      const more = form.querySelector('.enquiry__more'); if (more) more.open = true;
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    const first = form.querySelector('[name="job"]:checked') || form.querySelector('[name="job"]');
+    if (first) first.focus({ preventScroll: true });
+    if (location.hash !== '#enquiry') history.replaceState(null, '', '#enquiry');
+  });
+  document.addEventListener('click', (ev) => {
+    const m = ev.target.closest('a[href^="mailto:"][data-cta]');
+    if (m) cta = m.dataset.cta;
+  });
 
   const data = () => {
     const f = new FormData(form);
@@ -53,7 +79,7 @@
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ ...d, elapsed: Date.now() - opened, source: 'website' }),
+        body: JSON.stringify({ ...d, elapsed: Date.now() - opened, source: 'website/' + cta }),
       });
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || 'failed');

@@ -76,7 +76,7 @@ def rows():
                   <h3 class="entry__title">{e(p['title'])}</h3>
                   <p>{e(p['blurb'])}</p>
                   <ul class="entry__scope">{scope}</ul>
-                  <p class="entry__more"><a href="assets/work/{p['id']}.jpg">Open the full drawing</a></p>
+                  <p class="entry__more"><a class="btn btn--primary" href="#enquiry" data-cta="case" data-like="{e(p['title'])}">Price a job like this</a> <a href="assets/work/{p['id']}.jpg">Open the full drawing</a></p>
                 </div>
               </div>
             </template>
@@ -144,7 +144,7 @@ page = f'''<!doctype html>
       </ul>
     </nav>
     <a class="wordmark" href="#top" aria-label="Hannah Pham, home">Hannah Pham</a>
-    <a class="btn masthead__act" href="{MAIL}">Email Hannah</a>
+    <a class="btn btn--primary masthead__act" href="#enquiry" data-cta="nav">Get a fixed fee</a>
   </div>
 </header>
 
@@ -198,10 +198,10 @@ page = f'''<!doctype html>
     <div class="hero__side">
       <p class="lead">Drainage, OSD, WSUD and flood reports: 580 jobs since 2019.</p>
       <p class="hero__keys">
-        <a class="btn btn--primary" href="{MAIL}">Send your plans</a>
-        <a class="btn" href="#work">See the work</a>
+        <a class="btn btn--primary" href="#enquiry" data-cta="hero">Get a fixed fee</a>
+        <a class="btn" href="{MAIL}" data-cta="hero-email">Email your plans</a>
       </p>
-      <p class="hero__note">A sample two-unit layout, drawn for this page. Fixed fee within 24 hours.</p>
+      <p class="hero__note">One-minute form, fixed fee within 24 hours. The lot above is a sample.</p>
     </div>
   </div>
 </section>
@@ -316,11 +316,14 @@ page = f'''<!doctype html>
 <section class="close" id="contact" aria-labelledby="contact-h" data-map>
   <canvas class="close__survey" data-survey="close" aria-hidden="true"></canvas>
   <div class="container close__grid">
-    <div id="process">
+    <div class="close__head">
       <h2 id="contact-h">What should I send?</h2>
-      <p class="lead">Tell me about the job here and I’ll come back with a fixed fee within 24 hours. Trial jobs are welcome.</p>
-      <p class="close__mail"><a href="{MAIL}">hannah.civil.engineering@gmail.com</a></p>
-      <p class="close__after">Plans can follow by email:</p>
+      <p class="lead">Three answers here and I’ll come back with a fixed fee within 24 hours. Trial jobs are welcome.</p>
+    </div>
+    <div class="close__aside" id="process">
+      <p class="close__alt">Rather send the plans straight away?</p>
+      <p class="close__mailkey"><a class="btn btn--ink" href="{MAIL}" data-cta="close-email">Email the plans</a> <span class="close__addr">hannah.civil.engineering@gmail.com</span></p>
+      <p class="close__after">Useful to attach, by form reply or email:</p>
       <ul class="sendlist">
         <li>Architectural plans, PDF or DWG</li>
         <li>Feature and level survey, DWG</li>
@@ -329,7 +332,7 @@ page = f'''<!doctype html>
       </ul>
       <p class="close__after">Then a preliminary set, council RFIs answered until endorsement, and a construction issue. Based in Ho Chi Minh City (GMT+7): files sent at the end of a Melbourne day are usually worked on overnight. Metro and regional Victoria; NSW and QLD on request.</p>
     </div>
-    <div class="enquiry entry">
+    <div class="enquiry entry" id="enquiry-card">
       <form id="enquiry" class="enquiry__form" data-endpoint="{html.escape(FORM_ENDPOINT)}" novalidate>
         <fieldset class="enquiry__set">
           <legend>What’s the job?</legend>
