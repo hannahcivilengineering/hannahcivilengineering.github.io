@@ -1,73 +1,76 @@
-import json, html, sys
+"""Builds index.html for hannahcivilengineering.github.io (Hallmark, theme Furrow).
+Edit tools/projects.json for the project list, then run:
+    uv run --with pillow python -I tools/build_site.py
+"""
+import json, html
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path(r"C:\Users\ADMIN\hermes-work\hannahcivilengineering.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 P = json.load(open(ROOT / "tools" / "projects.json", encoding="utf-8"))
 e = lambda s: html.escape(s, quote=True)
+MAIL = "mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry"
 
 def size(name):
     return Image.open(ROOT / "assets" / "work" / name).size
 
-# split "Place · Council" into two facts (gate 63: no middle-dot meta strings)
 for p in P:
     place, council = [s.strip() for s in p["loc"].split("·")]
     p["place"], p["council"] = place, council
-    p["scope"] = [s.replace("–", " to ").replace("—", ", ") for s in p["scope"]]
-    for k in ("title", "blurb", "place", "council"): p[k] = p[k].replace("'", "’")
-    p["scope"] = [s.replace("'", "’") for s in p["scope"]]
-
+    for k in ("title", "blurb", "place", "council"):
+        p[k] = p[k].replace("'", "’")
+    p["scope"] = [s.replace("–", " to ").replace("—", ", ").replace("'", "’") for s in p["scope"]]
 byid = {p["id"]: p for p in P}
+APPROVED = {"4u-osd-endorsed": "Endorsed", "dispersion-trench": "Council approved"}
 
-# hero index: six lead projects with one outcome fact each (facts already in each project's scope)
-LEAD = [
-    ("4u-osd-endorsed", "4 units", "Drainage and OSD", "Endorsed for construction"),
-    ("townhouses-32u-raingarden", "32 townhouses", "WSUD plan", "Raingardens and tanks"),
-    ("warehouse-15-outfall", "15 warehouses", "Drainage and outfall", "Estate-wide pit schedule"),
-    ("childcare", "Childcare centre", "OSD in 750 mm pipes", "<span class=\"num\">12.41</span> m³ against <span class=\"num\">12.35</span> m³"),
-    ("fia-report", "2 dwellings, LSIO", "Flood Impact Assessment", "<span class=\"num\">640</span> mm above the 1% AEP level"),
-    ("pump-pit-dual", "6 units", "OSD with dual pumps", "<span class=\"num\">10.33</span> m³ in the pump chamber"),
+# ---- hero plate: a sample 2-unit layout, its pits pinned (sample values, labelled as a sample) ----
+PITS = [
+    # id, label, shape, x, y (viewBox 100 x 70), kind, size, CL, IL, depth, outlet
+    ("p3", "Pit 3", "disc", 52, 21, "Grated pit", "450 × 450", "86.35", "85.47", "0.88", "100 mm to Pit 2"),
+    ("p2", "Pit 2", "disc", 64, 31, "Grated pit", "450 × 450", "86.10", "85.04", "1.06", "150 mm to Pit 1"),
+    ("p1", "Pit 1", "disc", 64, 53, "Junction pit", "600 × 900", "86.00", "84.94", "1.06", "150 mm to the OSD"),
+    ("pa", "Pit A", "triangle", 80, 65, "Council side-entry pit", "existing", "85.95", "84.75", "1.20", "Legal point of discharge"),
 ]
 
-def hero_rows():
+def plate_pins():
     out = []
-    for i, (pid, what, scope, fact) in enumerate(LEAD):
-        p = byid[pid]
-        w, h = size(pid + "_th.jpg")
-        out.append(f'''<tr data-preview="assets/work/{pid}_th.jpg" data-w="{w}" data-h="{h}" data-alt="{e(p['title'])}">
-          <th scope="row"><a href="#p-{pid}" data-open="{pid}">{e(what)}</a></th>
-          <td>{e(p['place'])}</td>
-          <td>{e(scope)}</td>
-          <td class="fact">{fact}</td>
-        </tr>''')
+    for i, (pid, label, shape, x, y, kind, sz, cl, il, dep, outlet) in enumerate(PITS):
+        cur = ' aria-current="true"' if pid == "p1" else ""
+        flip = " pin--left" if x > 72 else ""
+        out.append(f'''<button type="button" class="pin pin--{shape}{flip}" style="--x:{x}; --y:{y}; --i:{i}" data-pit="{pid}"{cur} aria-label="{label}, invert out {il}">
+            <span class="pin__mark" aria-hidden="true"></span><span class="pin__tag">{label} <span class="num">IL {il}</span></span></button>''')
     return "\n".join(out)
 
-def cards():
+def pit_data():
+    return json.dumps({pid: dict(label=l, kind=k, size=s, cl=cl, il=il, depth=d, outlet=o)
+                       for (pid, l, sh, x, y, k, s, cl, il, d, o) in PITS}, ensure_ascii=False)
+
+def rows():
     out = []
     for p in P:
         w, h = size(p["id"] + "_th.jpg")
         W, H = size(p["id"] + ".jpg")
+        chip = f'<span class="chip chip--green">{APPROVED[p["id"]]}</span>' if p["id"] in APPROVED else ""
         scope = "".join(f"<li>{e(s)}</li>" for s in p["scope"])
-        tags = ", ".join(p["tags"])
-        out.append(f'''<li class="work" id="p-{p['id']}" data-cat="{e(p['cat'])}">
-        <a class="work__link" href="#p-{p['id']}" data-open="{p['id']}">
-          <span class="work__pic"><img src="assets/work/{p['id']}_th.jpg" width="{w}" height="{h}" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">{e(p["title"])}</h3>
-          <span class="work__where">{e(p['place'])}, {e(p['council'])}</span></span>
-          <span class="work__tags">{e(", ".join(p["tags"]))}</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/{p['id']}.jpg" width="{W}" height="{H}" alt="{e(p['title'])}, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">{e(p['place'])}, {e(p['council'])}</p>
-            <h3 class="case__title">{e(p['title'])}</h3>
-            <p>{e(p['blurb'])}</p>
-            <ul class="case__scope">{scope}</ul>
-            <p class="case__tags">{e(tags)}</p>
-            <p class="case__more"><a href="assets/work/{p['id']}.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>''')
+        out.append(f'''<tr class="work" id="p-{p['id']}" data-cat="{e(p['cat'])}">
+          <td class="work__pic"><a href="#p-{p['id']}" data-open="{p['id']}" aria-label="Open {e(p['title'])}"><img src="assets/work/{p['id']}_th.jpg" width="{w}" height="{h}" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">{e(p['title'])}</h3>{chip}</th>
+          <td>{e(p['place'])}<span class="work__council">{e(p['council'])}</span></td>
+          <td class="work__tags">{e(", ".join(p["tags"]))}
+            <template>
+              <div class="entry__head"><span>{e(p['place'])}, {e(p['council'])}</span><span>{e(p['cat'])}</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/{p['id']}.jpg" width="{W}" height="{H}" alt="{e(p['title'])}, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">{e(p['title'])}</h3>
+                  <p>{e(p['blurb'])}</p>
+                  <ul class="entry__scope">{scope}</ul>
+                  <p class="entry__more"><a href="assets/work/{p['id']}.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>''')
     return "\n".join(out)
 
 YEARS = [(2019, 8), (2020, 12), (2021, 29), (2022, 155), (2023, 125), (2024, 56), (2025, 58), (2026, 138)]
@@ -75,25 +78,30 @@ COUNCILS = [("Merri-bek", 42), ("Moonee Valley", 38), ("Darebin", 22), ("Hobsons
 ALSO = ["Kingston", "Mornington Peninsula", "Glen Eira", "Latrobe", "Greater Geelong", "Brimbank", "Frankston", "Banyule", "Bayside", "Yarra Ranges", "Knox", "Monash", "Stonnington", "Greater Dandenong", "Yarra", "Wyndham", "Whittlesea", "Casey", "Surf Coast", "Whitehorse", "Melton", "Maroondah", "Mitchell", "Port Phillip", "Nillumbik", "Melbourne", "Cardinia", "Mount Alexander", "Loddon", "Mansfield", "Ballarat"]
 
 def chart():
-    W, H, L, R, T, B = 1000, 380, 56, 24, 44, 52
+    W, H, L, R, T, B = 1000, 380, 56, 28, 48, 52
     mx = 160
     xs = [L + i * (W - L - R) / (len(YEARS) - 1) for i in range(len(YEARS))]
     ys = [T + (1 - n / mx) * (H - T - B) for _, n in YEARS]
     pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
-    grid = "".join(f'<line class="chart__grid" x1="{L}" x2="{W-R}" y1="{T + (1 - v/mx)*(H-T-B):.1f}" y2="{T + (1 - v/mx)*(H-T-B):.1f}"/><text class="chart__axis" x="{L-10}" y="{T + (1 - v/mx)*(H-T-B)+4:.1f}" text-anchor="end">{v}</text>' for v in (0, 50, 100, 150))
-    marks = "".join(f'<circle class="chart__pt" cx="{x:.1f}" cy="{y:.1f}" r="4"/><text class="chart__val" x="{x:.1f}" y="{y-12:.1f}" text-anchor="middle">{n}</text><text class="chart__axis" x="{x:.1f}" y="{H-16}" text-anchor="middle">{yr}</text>' for (yr, n), x, y in zip(YEARS, xs, ys))
+    area = f"{xs[0]:.1f},{H-B} " + pts + f" {xs[-1]:.1f},{H-B}"
+    grid = "".join(f'<line class="chart__grid" x1="{L}" x2="{W-R}" y1="{T + (1 - v/mx)*(H-T-B):.1f}" y2="{T + (1 - v/mx)*(H-T-B):.1f}"/><text class="chart__axis" x="{L-12}" y="{T + (1 - v/mx)*(H-T-B)+5:.1f}" text-anchor="end">{v}</text>' for v in (0, 50, 100, 150))
+    marks = "".join(f'<circle class="chart__pt{" chart__pt--now" if yr == 2026 else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{7 if yr == 2026 else 4.5}"/><text class="chart__val" x="{x:.1f}" y="{y-16:.1f}" text-anchor="middle">{n}</text><text class="chart__axis" x="{x:.1f}" y="{H-18}" text-anchor="middle">{yr}</text>' for (yr, n), x, y in zip(YEARS, xs, ys))
     return f'''<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Chart: jobs opened per year, 2019 to 2026, rising from 8 to a peak of 155 in 2022 and 138 in 2026">
-      {grid}<polyline class="chart__series" points="{pts}"/>{marks}</svg>'''
+      {grid}<polygon class="chart__area" points="{area}"/><polyline class="chart__series" points="{pts}"/>{marks}</svg>'''
 
-def council_rows():
-    return "\n".join(f'<tr><th scope="row">{c}</th><td class="num">{n}</td></tr>' for c, n in COUNCILS)
+council_rows = "\n".join(f'<tr><th scope="row">{c}</th><td class="num">{n}</td></tr>' for c, n in COUNCILS)
+case = byid["townhouses-32u-raingarden"]; cw, ch = size("townhouses-32u-raingarden.jpg")
+SHAPES = ["disc", "diamond", "triangle", "disc", "diamond", "triangle"]
 
-year_rows = "".join(f"<tr><th scope=\"row\">{y}</th><td>{n}</td></tr>" for y, n in YEARS)
-
-first = byid[LEAD[0][0]]
-fw, fh = size(LEAD[0][0] + "_th.jpg")
-case = byid["townhouses-32u-raingarden"]
-cw, ch = size("townhouses-32u-raingarden.jpg")
+SERVICES = [
+    ("The permit asks for an engineered drainage plan", "Layout, pit schedule, long-sections and computations to AS/NZS 3500.3."),
+    ("Two or more dwellings on the lot", "OSD by OSD4 or the council’s method, in tanks, pipes, pits or a pump-out."),
+    ("No piped point of discharge", "A soakage pit or dispersion trench sized to the site."),
+    ("The lot is in a flood overlay", "A Flood Impact Assessment for the Melbourne Water referral."),
+    ("Council wants a WSUD response", "A STORM report with raingardens, tanks and treatment."),
+    ("Roofs, crossovers and carparks", "Box gutters, charged pipes, levels, kerbs, permeable paving and a clean civil base drawing."),
+]
+services = "\n".join(f'<li class="mark mark--{SHAPES[i]}"><b>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(SERVICES))
 
 page = f'''<!doctype html>
 <html lang="en">
@@ -107,88 +115,156 @@ page = f'''<!doctype html>
 <meta property="og:image" content="assets/work/townhouses-32u-raingarden.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="slab">
-  <div class="container slab__row">
-    <a class="wordmark" href="#top" aria-label="Hannah Pham, home">Hannah Pham<span>civil drainage engineer</span></a>
+<header class="masthead">
+  <div class="container masthead__row">
     <nav aria-label="Main">
-      <ul class="slab__links">
+      <ul class="masthead__links">
         <li><a href="#work">Work</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#numbers">Record</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary slab__act" href="mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry">Email Hannah</a>
+    <a class="wordmark" href="#top" aria-label="Hannah Pham, home">Hannah Pham</a>
+    <a class="btn masthead__act" href="{MAIL}">Email Hannah</a>
   </div>
 </header>
 
 <main id="main">
-<section class="hero">
-  <div class="container hero__grid">
-    <h1 class="hero__head">Stormwater drainage for 35 Victorian councils.</h1>
+<section class="hero" data-map>
+  <canvas class="hero__survey" data-survey="hero" aria-hidden="true"></canvas>
+  <div class="container hero__field">
+    <figure class="plate" aria-label="Diagram: a sample two-unit drainage layout with four pits, OSD and the line to the council pit">
+      <svg class="plate__svg" viewBox="0 0 100 70" aria-hidden="true">
+        <defs>
+          <pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" class="hatch"/></pattern>
+        </defs>
+        <rect class="road" x="0" y="59" width="100" height="11"/>
+        <line class="kerb" x1="0" y1="60.5" x2="100" y2="60.5"/>
+        <path class="drain" d="M0 66.5 C 20 65.5, 40 67.5, 60 66.4 S 90 65.6, 100 66.2"/>
+        <polygon class="lot lot--edge" points="12,3 88,5 86,58 14,58"/>
+        <polygon class="lot" points="12,3 88,5 86,58 14,58"/>
+        <rect class="drive" x="58" y="6" width="14" height="52"/>
+        <rect class="unit" x="20" y="9" width="30" height="18"/>
+        <rect class="unit" x="20" y="35" width="30" height="17"/>
+        <circle class="tank" cx="54" cy="12" r="2.2"/><circle class="tank" cx="54" cy="38" r="2.2"/>
+        <rect class="osd" x="75" y="49" width="8" height="7"/>
+        <polyline class="pipe" points="52,21 64,21 64,53 79,52.5 80,65"/>
+        <text class="plate__name" x="35" y="19">Unit 2</text>
+        <text class="plate__name" x="35" y="44.5">Unit 1</text>
+        <text class="plate__name plate__name--v" x="67.5" y="35" transform="rotate(90 67.5 35)">Driveway</text>
+        <text class="plate__name" x="30" y="64">Street frontage</text>
+        <text class="plate__name plate__name--s" x="79" y="47.5">OSD</text>
+      </svg>
+      {plate_pins()}
+    </figure>
+    <article class="entry entry--pit" aria-live="polite">
+      <div class="entry__head"><span id="pit-kind">Junction pit</span><span id="pit-size">600 × 900</span></div>
+      <div class="entry__fig-num"><span class="entry__big" id="pit-il">84.94</span><span class="entry__unit">invert out, m</span></div>
+      <dl class="cells">
+        <div><dt>Pit</dt><dd id="pit-label">Pit 1</dd></div>
+        <div><dt>Cover level</dt><dd class="num" id="pit-cl">86.00</dd></div>
+        <div><dt>Depth</dt><dd><span class="num" id="pit-depth">1.06</span> m</dd></div>
+        <div><dt>Outlet</dt><dd id="pit-out">150 mm to the OSD</dd></div>
+      </dl>
+      <div class="entry__keys">
+        <button type="button" class="key" data-step="-1" aria-label="Previous pit">Prev</button>
+        <span class="chip chip--green">On the pit schedule</span>
+        <button type="button" class="key" data-step="1" aria-label="Next pit">Next</button>
+      </div>
+    </article>
+  </div>
+  <div class="container hero__base">
+    <h1>Need a drainage plan for council?</h1>
     <div class="hero__side">
-      <p class="lead">Drainage plans, OSD, WSUD and flood reports for builders, architects and engineers.</p>
-      <p class="hero__acts">
-        <a class="btn btn--primary" href="mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry">Send your plans</a>
-        <a class="textlink" href="#work">See all eighteen projects</a>
+      <p class="lead">Drainage, OSD, WSUD and flood reports, across 35 Victorian councils.</p>
+      <p class="hero__keys">
+        <a class="btn btn--primary" href="{MAIL}">Send your plans</a>
+        <a class="btn" href="#work">See the work</a>
       </p>
-    </div>
-    <div class="sheet hero__sheet">
-      <table class="lead-index">
-        <caption class="visually-hidden">Six recent projects with their council area, scope and one outcome</caption>
-        <thead><tr><th scope="col">Project</th><th scope="col">Where</th><th scope="col">Scope</th><th scope="col">Outcome</th></tr></thead>
-        <tbody>
-        {hero_rows()}
-        </tbody>
-      </table>
-      <figure class="hero__preview">
-        <span class="hero__frame"><img id="preview" src="assets/work/{LEAD[0][0]}_th.jpg" width="{fw}" height="{fh}" alt="{e(first['title'])}, drawing excerpt" fetchpriority="high"></span>
-        <figcaption id="preview-cap">{e(first['place'])}, {e(first['council'])}</figcaption>
-      </figure>
+      <p class="hero__note">A sample two-unit layout, drawn for this page. Fixed fee within 24 hours.</p>
     </div>
   </div>
 </section>
 
-<section class="opened" aria-labelledby="opened-h">
+<section class="qa" id="work" aria-labelledby="work-h">
   <div class="container">
-    <div class="split-head">
-      <h2 id="opened-h">Thirty-two townhouses, one WSUD plan.</h2>
-      <p class="lead">Every roof and paved area on a 4,941 m² Hobsons Bay site, sent to a raingarden, a tank or permeable paving for the STORM assessment.</p>
+    <div class="qa__head">
+      <h2 id="work-h">Which jobs have you drawn?</h2>
+      <p class="lead">Eighteen, cropped from issued sets with title blocks and street numbers removed.</p>
     </div>
-    <figure class="drawing">
+    <div class="seg" role="group" aria-label="Filter projects">
+      <button type="button" aria-pressed="true" data-cat="All">All</button>
+      <button type="button" aria-pressed="false" data-cat="Multi-unit">Multi-unit</button>
+      <button type="button" aria-pressed="false" data-cat="Commercial &amp; Industrial">Commercial</button>
+      <button type="button" aria-pressed="false" data-cat="Specialist">Specialist</button>
+      <button type="button" aria-pressed="false" data-cat="Reports">Reports</button>
+    </div>
+    <div class="sheet book">
+      <table class="book__table">
+        <caption class="visually-hidden">Eighteen projects with drawing, title, place and scope</caption>
+        <thead><tr><th scope="col"><span class="visually-hidden">Drawing</span></th><th scope="col">Project</th><th scope="col">Where</th><th scope="col">Scope</th></tr></thead>
+        <tbody>
+{rows()}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="qa qa--services" id="services" aria-labelledby="svc-h">
+  <div class="container qa__split">
+    <div class="qa__head">
+      <h2 id="svc-h">What do you prepare?</h2>
+      <p class="lead">Whatever the permit or the council’s LPOD letter asks for, drawn to AS/NZS 3500.3.</p>
+    </div>
+    <ul class="marks">
+{services}
+    </ul>
+  </div>
+</section>
+
+<section class="qa qa--case" aria-labelledby="case-h">
+  <div class="container">
+    <div class="qa__head">
+      <h2 id="case-h">What does a finished job look like?</h2>
+      <p class="lead">Thirty-two townhouses in Hobsons Bay: every roof and paved area sent to a raingarden, a tank or permeable paving for the STORM assessment.</p>
+    </div>
+    <figure class="folded">
       <a href="#p-townhouses-32u-raingarden" data-open="townhouses-32u-raingarden"><img src="assets/work/townhouses-32u-raingarden.jpg" width="{cw}" height="{ch}" loading="lazy" alt="WSUD site delineation for 32 townhouses: roof catchments, raingardens, tanks and permeable paving"></a>
     </figure>
     <dl class="facts">
-      <div><dt>Roof to raingardens</dt><dd><span class="num">1,145.5</span> m², townhouses 1 to 16</dd></div>
-      <div><dt>Roof to rainwater tanks</dt><dd><span class="num">1,317.5</span> m², townhouses 17 to 32</dd></div>
-      <div><dt>Pervious and permeable paving</dt><dd><span class="num">1,430</span> m²</dd></div>
+      <div><dt>Site</dt><dd><span class="num">4,941</span> m²</dd></div>
+      <div><dt>Roof to raingardens</dt><dd><span class="num">1,145.5</span> m²</dd></div>
+      <div><dt>Roof to rainwater tanks</dt><dd><span class="num">1,317.5</span> m²</dd></div>
+      <div><dt>Pervious and permeable</dt><dd><span class="num">1,430</span> m²</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="record" id="numbers" aria-labelledby="record-h">
+<section class="qa qa--record" id="numbers" aria-labelledby="record-h">
   <div class="container">
-    <div class="split-head">
-      <h2 id="record-h">580 jobs since 2019.</h2>
-      <p class="lead">Counted from my own job folders: 35+ Victorian council areas, plus NSW and QLD, and 100+ council RFIs answered.</p>
+    <div class="qa__head">
+      <h2 id="record-h">How many jobs, and where?</h2>
+      <p class="lead">580 since 2019, counted from my own job folders, across 35+ council areas with 100+ council RFIs answered.</p>
     </div>
     <div class="record__grid">
       <figure class="sheet record__chart">
         {chart()}
-        <figcaption>Jobs opened each year. The 2022 peak and the 2026 climb are the two busiest stretches.</figcaption>
+        <figcaption>Jobs opened each year, 2019 to 2026.</figcaption>
       </figure>
       <div class="sheet record__table">
-        <table>
+        <table class="ruled">
           <caption class="visually-hidden">Council areas with the most jobs</caption>
           <thead><tr><th scope="col">Council area</th><th scope="col" class="num">Jobs</th></tr></thead>
-          <tbody>{council_rows()}</tbody>
+          <tbody>{council_rows}</tbody>
         </table>
       </div>
     </div>
@@ -196,43 +272,13 @@ page = f'''<!doctype html>
   </div>
 </section>
 
-<section class="worklist" id="work" aria-labelledby="work-h">
-  <div class="container">
-    <div class="worklist__head">
-      <h2 id="work-h">Eighteen projects, cropped from issued sets.</h2>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button type="button" class="chip" aria-pressed="true" data-cat="All">All</button>
-        <button type="button" class="chip" aria-pressed="false" data-cat="Multi-unit">Multi-unit</button>
-        <button type="button" class="chip" aria-pressed="false" data-cat="Commercial &amp; Industrial">Commercial and industrial</button>
-        <button type="button" class="chip" aria-pressed="false" data-cat="Specialist">Specialist</button>
-        <button type="button" class="chip" aria-pressed="false" data-cat="Reports">Reports</button>
-      </div>
+<section class="qa qa--about" aria-labelledby="about-h">
+  <div class="container qa__split">
+    <div class="qa__head">
+      <h2 id="about-h">Who does the drawing?</h2>
+      <p class="lead">Hannah Pham, BEng (Civil), seven years on Australian drainage.</p>
     </div>
-    <ul class="works">
-{cards()}
-    </ul>
-    <p class="note">Title blocks, client names and street numbers are removed. Each project opens with its scope and a full-size drawing.</p>
-  </div>
-</section>
-
-<section class="when band-2" id="services" aria-labelledby="when-h">
-  <div class="container when__grid">
-    <h2 id="when-h">When council asks for drainage.</h2>
-    <dl class="when__rows">
-      <div><dt>The permit asks for an engineered drainage plan</dt><dd>Layout, pit schedule, long-sections and computations to AS/NZS 3500.3.</dd></div>
-      <div><dt>Two or more dwellings on the lot</dt><dd>OSD by OSD4 or the council’s method, in tanks, pipes, pits or a pump-out.</dd></div>
-      <div><dt>No piped point of discharge</dt><dd>A soakage pit or dispersion trench sized to the site.</dd></div>
-      <div><dt>The lot is in a flood overlay</dt><dd>A Flood Impact Assessment for the Melbourne Water referral.</dd></div>
-      <div><dt>Council wants a WSUD response</dt><dd>A STORM report with raingardens, tanks and treatment.</dd></div>
-      <div><dt>Roofs, crossovers and carparks</dt><dd>Box gutters, charged pipes, levels, kerbs, permeable paving and a clean civil base drawing.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="about" aria-labelledby="about-h">
-  <div class="container about__grid">
-    <div>
-      <h2 id="about-h">Seven years on Australian drainage.</h2>
+    <div class="about__body">
       <ol class="timeline">
         <li><span class="yr">2022 to now</span><span>Freelance drainage design for Victorian builders, designers and civil consultancies</span></li>
         <li><span class="yr">2023 to now</span><span>Drainage and civil engineer, Melbourne civil and structural consultancy</span></li>
@@ -240,24 +286,24 @@ page = f'''<!doctype html>
         <li><span class="yr">2018</span><span>Structural engineering drafter, Australian housing</span></li>
         <li><span class="yr">2017</span><span>Bachelor of Civil Engineering, Ho Chi Minh City University of Technology</span></li>
       </ol>
+      <dl class="tools">
+        <div><dt>Software</dt><dd>AutoCAD, Civil 3D, OSD4, STORM, Insite Water, Revit, Bluebeam, Excel calculation sheets</dd></div>
+        <div><dt>Standards</dt><dd>AS/NZS 3500.3:2021, council LPOD and OSD policies, BoM IFD and ARR, DELWP 2019 flood guidelines</dd></div>
+        <div><dt>Methods</dt><dd>Rational method, Manning, Hazen-Williams, hydraulic grade line checks</dd></div>
+      </dl>
     </div>
-    <dl class="tools">
-      <div><dt>Software</dt><dd>AutoCAD, Civil 3D, OSD4, STORM, Insite Water, Revit, Bluebeam and Excel calculation sheets.</dd></div>
-      <div><dt>Standards</dt><dd>AS/NZS 3500.3:2021, council LPOD and OSD policies, BoM IFD and ARR, DELWP 2019 flood guidelines, WSUD Engineering Procedures.</dd></div>
-      <div><dt>Methods</dt><dd>Rational method, Manning, Hazen-Williams and hydraulic grade line checks.</dd></div>
-    </dl>
   </div>
 </section>
 
-<section class="close band-ink" id="contact" aria-labelledby="contact-h">
+<section class="close" id="contact" aria-labelledby="contact-h" data-map>
+  <canvas class="close__survey" data-survey="close" aria-hidden="true"></canvas>
   <div class="container close__grid">
     <div>
-      <h2 id="contact-h">Plans tonight, a fixed fee within 24 hours.</h2>
-      <p class="lead">Fee and turnaround confirmed by email. Trial jobs are welcome.</p>
-      <p class="close__mail"><a href="mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry">hannah.civil.engineering@gmail.com</a></p>
+      <h2 id="contact-h">What should I send?</h2>
+      <p class="lead">Plans tonight, a fixed fee within 24 hours. Trial jobs are welcome.</p>
+      <p class="close__mail"><a href="{MAIL}">hannah.civil.engineering@gmail.com</a></p>
     </div>
     <div id="process">
-      <h3>What to send</h3>
       <ul class="sendlist">
         <li>Architectural plans, PDF or DWG</li>
         <li>Feature and level survey, DWG</li>
@@ -270,52 +316,59 @@ page = f'''<!doctype html>
 </section>
 </main>
 
-<footer class="mast">
-  <div class="container">
-    <p class="mast__word">Hannah Pham</p>
-    <ul class="mast__links">
+<footer class="colophon">
+  <div class="container colophon__row">
+    <p class="colophon__word">Hannah Pham</p>
+    <ul class="colophon__links">
       <li><a href="#work">Work</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#numbers">Record</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <p class="mast__legal">&copy; <span id="y">2026</span> Hannah Pham. Drawing excerpts are shown for portfolio purposes only and are not for construction. Projects were delivered within engineering teams and certified by the responsible engineers. Client names and title blocks have been removed.</p>
+    <p class="colophon__legal">&copy; <span id="y">2026</span> Hannah Pham. Drawing excerpts are shown for portfolio purposes only and are not for construction. Projects were delivered within engineering teams and certified by the responsible engineers. Client names and title blocks have been removed.</p>
   </div>
 </footer>
 
-<dialog class="case" id="case" aria-labelledby="case-title">
-  <div class="case__bar"><button type="button" class="btn btn--quiet" data-close>Close</button></div>
-  <div class="case__body" id="case-body"></div>
+<dialog class="entry entry--case" id="case" aria-labelledby="case-title">
+  <div class="case__bar"><button type="button" class="btn" data-close>Close</button></div>
+  <div id="case-body"></div>
 </dialog>
 
+<script src="assets/map.js" defer></script>
 <script>
 (() => {{
-  const y = document.getElementById('y'); y.textContent = new Date().getFullYear();
-  // hero preview follows the row in hover or focus
-  const prev = document.getElementById('preview'), cap = document.getElementById('preview-cap');
-  document.querySelectorAll('.lead-index tbody tr').forEach((tr) => {{
-    const show = () => {{
-      document.querySelectorAll('.lead-index tbody tr').forEach((r) => r.removeAttribute('aria-current'));
-      tr.setAttribute('aria-current', 'true');
-      prev.src = tr.dataset.preview; prev.width = +tr.dataset.w; prev.height = +tr.dataset.h; prev.alt = tr.dataset.alt + ', drawing excerpt';
-      cap.textContent = tr.children[1].textContent;
-    }};
-    tr.addEventListener('pointerenter', show); tr.addEventListener('focusin', show);
-  }});
-  document.querySelector('.lead-index tbody tr').setAttribute('aria-current', 'true');
+  document.getElementById('y').textContent = new Date().getFullYear();
+  // the pit card follows the pins and the keys
+  const PITS = {pit_data()};
+  const order = Object.keys(PITS);
+  const pins = document.querySelectorAll('.pin');
+  const set = (id) => {{
+    const p = PITS[id]; if (!p) return;
+    pins.forEach((b) => b.toggleAttribute('aria-current', b.dataset.pit === id));
+    for (const [k, v] of [['kind', p.kind], ['size', p.size], ['il', p.il], ['label', p.label], ['cl', p.cl], ['depth', p.depth], ['out', p.outlet]])
+      document.getElementById('pit-' + k).textContent = v;
+  }};
+  pins.forEach((b) => {{ b.addEventListener('click', () => set(b.dataset.pit)); b.addEventListener('pointerenter', () => set(b.dataset.pit)); }});
+  document.querySelectorAll('.key[data-step]').forEach((k) => k.addEventListener('click', () => {{
+    const cur = document.querySelector('.pin[aria-current]')?.dataset.pit || 'p1';
+    set(order[(order.indexOf(cur) + Number(k.dataset.step) + order.length) % order.length]);
+  }}));
+  // pins land once, in order, when the map is in view
+  const hero = document.querySelector('.hero');
+  new IntersectionObserver((es, io) => es.forEach((en) => {{ if (en.isIntersecting) {{ hero.classList.add('is-in'); io.disconnect(); }} }})).observe(hero);
   // filters
-  const chips = document.querySelectorAll('.chip');
-  chips.forEach((c) => c.addEventListener('click', () => {{
-    chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
+  const segs = document.querySelectorAll('.seg button');
+  segs.forEach((c) => c.addEventListener('click', () => {{
+    segs.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
     document.querySelectorAll('.work').forEach((w) => {{ w.hidden = !(c.dataset.cat === 'All' || w.dataset.cat === c.dataset.cat); }});
   }}));
-  // project dialog with a link per project (#p-id)
+  // the project entry, one link per project (#p-id)
   const dlg = document.getElementById('case'), body = document.getElementById('case-body');
   const open = (id) => {{
     const t = document.querySelector(`#p-${{CSS.escape(id)}} template`); if (!t) return;
     body.replaceChildren(t.content.cloneNode(true));
-    body.querySelector('.case__title').id = 'case-title';
-    const fig = body.querySelector('.case__fig');
+    body.querySelector('.entry__title').id = 'case-title';
+    const fig = body.querySelector('.entry__fig');
     fig.addEventListener('click', () => fig.classList.toggle('is-zoomed'));
     if (!dlg.open) dlg.showModal();
     if (location.hash !== '#p-' + id) history.replaceState(null, '', '#p-' + id);

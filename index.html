@@ -10,121 +10,507 @@
 <meta property="og:image" content="assets/work/townhouses-32u-raingarden.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="slab">
-  <div class="container slab__row">
-    <a class="wordmark" href="#top" aria-label="Hannah Pham, home">Hannah Pham<span>civil drainage engineer</span></a>
+<header class="masthead">
+  <div class="container masthead__row">
     <nav aria-label="Main">
-      <ul class="slab__links">
+      <ul class="masthead__links">
         <li><a href="#work">Work</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#numbers">Record</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary slab__act" href="mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry">Email Hannah</a>
+    <a class="wordmark" href="#top" aria-label="Hannah Pham, home">Hannah Pham</a>
+    <a class="btn masthead__act" href="mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry">Email Hannah</a>
   </div>
 </header>
 
 <main id="main">
-<section class="hero">
-  <div class="container hero__grid">
-    <h1 class="hero__head">Stormwater drainage for 35 Victorian councils.</h1>
+<section class="hero" data-map>
+  <canvas class="hero__survey" data-survey="hero" aria-hidden="true"></canvas>
+  <div class="container hero__field">
+    <figure class="plate" aria-label="Diagram: a sample two-unit drainage layout with four pits, OSD and the line to the council pit">
+      <svg class="plate__svg" viewBox="0 0 100 70" aria-hidden="true">
+        <defs>
+          <pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" class="hatch"/></pattern>
+        </defs>
+        <rect class="road" x="0" y="59" width="100" height="11"/>
+        <line class="kerb" x1="0" y1="60.5" x2="100" y2="60.5"/>
+        <path class="drain" d="M0 66.5 C 20 65.5, 40 67.5, 60 66.4 S 90 65.6, 100 66.2"/>
+        <polygon class="lot lot--edge" points="12,3 88,5 86,58 14,58"/>
+        <polygon class="lot" points="12,3 88,5 86,58 14,58"/>
+        <rect class="drive" x="58" y="6" width="14" height="52"/>
+        <rect class="unit" x="20" y="9" width="30" height="18"/>
+        <rect class="unit" x="20" y="35" width="30" height="17"/>
+        <circle class="tank" cx="54" cy="12" r="2.2"/><circle class="tank" cx="54" cy="38" r="2.2"/>
+        <rect class="osd" x="75" y="49" width="8" height="7"/>
+        <polyline class="pipe" points="52,21 64,21 64,53 79,52.5 80,65"/>
+        <text class="plate__name" x="35" y="19">Unit 2</text>
+        <text class="plate__name" x="35" y="44.5">Unit 1</text>
+        <text class="plate__name plate__name--v" x="67.5" y="35" transform="rotate(90 67.5 35)">Driveway</text>
+        <text class="plate__name" x="30" y="64">Street frontage</text>
+        <text class="plate__name plate__name--s" x="79" y="47.5">OSD</text>
+      </svg>
+      <button type="button" class="pin pin--disc" style="--x:52; --y:21; --i:0" data-pit="p3" aria-label="Pit 3, invert out 85.47">
+            <span class="pin__mark" aria-hidden="true"></span><span class="pin__tag">Pit 3 <span class="num">IL 85.47</span></span></button>
+<button type="button" class="pin pin--disc" style="--x:64; --y:31; --i:1" data-pit="p2" aria-label="Pit 2, invert out 85.04">
+            <span class="pin__mark" aria-hidden="true"></span><span class="pin__tag">Pit 2 <span class="num">IL 85.04</span></span></button>
+<button type="button" class="pin pin--disc" style="--x:64; --y:53; --i:2" data-pit="p1" aria-current="true" aria-label="Pit 1, invert out 84.94">
+            <span class="pin__mark" aria-hidden="true"></span><span class="pin__tag">Pit 1 <span class="num">IL 84.94</span></span></button>
+<button type="button" class="pin pin--triangle pin--left" style="--x:80; --y:65; --i:3" data-pit="pa" aria-label="Pit A, invert out 84.75">
+            <span class="pin__mark" aria-hidden="true"></span><span class="pin__tag">Pit A <span class="num">IL 84.75</span></span></button>
+    </figure>
+    <article class="entry entry--pit" aria-live="polite">
+      <div class="entry__head"><span id="pit-kind">Junction pit</span><span id="pit-size">600 × 900</span></div>
+      <div class="entry__fig-num"><span class="entry__big" id="pit-il">84.94</span><span class="entry__unit">invert out, m</span></div>
+      <dl class="cells">
+        <div><dt>Pit</dt><dd id="pit-label">Pit 1</dd></div>
+        <div><dt>Cover level</dt><dd class="num" id="pit-cl">86.00</dd></div>
+        <div><dt>Depth</dt><dd><span class="num" id="pit-depth">1.06</span> m</dd></div>
+        <div><dt>Outlet</dt><dd id="pit-out">150 mm to the OSD</dd></div>
+      </dl>
+      <div class="entry__keys">
+        <button type="button" class="key" data-step="-1" aria-label="Previous pit">Prev</button>
+        <span class="chip chip--green">On the pit schedule</span>
+        <button type="button" class="key" data-step="1" aria-label="Next pit">Next</button>
+      </div>
+    </article>
+  </div>
+  <div class="container hero__base">
+    <h1>Need a drainage plan for council?</h1>
     <div class="hero__side">
-      <p class="lead">Drainage plans, OSD, WSUD and flood reports for builders, architects and engineers.</p>
-      <p class="hero__acts">
+      <p class="lead">Drainage, OSD, WSUD and flood reports, across 35 Victorian councils.</p>
+      <p class="hero__keys">
         <a class="btn btn--primary" href="mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry">Send your plans</a>
-        <a class="textlink" href="#work">See all eighteen projects</a>
+        <a class="btn" href="#work">See the work</a>
       </p>
-    </div>
-    <div class="sheet hero__sheet">
-      <table class="lead-index">
-        <caption class="visually-hidden">Six recent projects with their council area, scope and one outcome</caption>
-        <thead><tr><th scope="col">Project</th><th scope="col">Where</th><th scope="col">Scope</th><th scope="col">Outcome</th></tr></thead>
-        <tbody>
-        <tr data-preview="assets/work/4u-osd-endorsed_th.jpg" data-w="900" data-h="380" data-alt="4-unit development: drainage &amp; OSD (council endorsed)">
-          <th scope="row"><a href="#p-4u-osd-endorsed" data-open="4u-osd-endorsed">4 units</a></th>
-          <td>Bayswater</td>
-          <td>Drainage and OSD</td>
-          <td class="fact">Endorsed for construction</td>
-        </tr>
-<tr data-preview="assets/work/townhouses-32u-raingarden_th.jpg" data-w="900" data-h="357" data-alt="32-townhouse development: WSUD site delineation">
-          <th scope="row"><a href="#p-townhouses-32u-raingarden" data-open="townhouses-32u-raingarden">32 townhouses</a></th>
-          <td>South Kingsville</td>
-          <td>WSUD plan</td>
-          <td class="fact">Raingardens and tanks</td>
-        </tr>
-<tr data-preview="assets/work/warehouse-15-outfall_th.jpg" data-w="900" data-h="318" data-alt="15-warehouse estate: drainage &amp; outfall">
-          <th scope="row"><a href="#p-warehouse-15-outfall" data-open="warehouse-15-outfall">15 warehouses</a></th>
-          <td>Keilor Park</td>
-          <td>Drainage and outfall</td>
-          <td class="fact">Estate-wide pit schedule</td>
-        </tr>
-<tr data-preview="assets/work/childcare_th.jpg" data-w="900" data-h="595" data-alt="Childcare centre: drainage layout &amp; OSD">
-          <th scope="row"><a href="#p-childcare" data-open="childcare">Childcare centre</a></th>
-          <td>South Kingsville</td>
-          <td>OSD in 750 mm pipes</td>
-          <td class="fact"><span class="num">12.41</span> m³ against <span class="num">12.35</span> m³</td>
-        </tr>
-<tr data-preview="assets/work/fia-report_th.jpg" data-w="643" data-h="900" data-alt="Flood Impact Assessment (Melbourne Water referral)">
-          <th scope="row"><a href="#p-fia-report" data-open="fia-report">2 dwellings, LSIO</a></th>
-          <td>Reservoir</td>
-          <td>Flood Impact Assessment</td>
-          <td class="fact"><span class="num">640</span> mm above the 1% AEP level</td>
-        </tr>
-<tr data-preview="assets/work/pump-pit-dual_th.jpg" data-w="900" data-h="603" data-alt="6 units: OSD with dual-pump pit">
-          <th scope="row"><a href="#p-pump-pit-dual" data-open="pump-pit-dual">6 units</a></th>
-          <td>Camberwell</td>
-          <td>OSD with dual pumps</td>
-          <td class="fact"><span class="num">10.33</span> m³ in the pump chamber</td>
-        </tr>
-        </tbody>
-      </table>
-      <figure class="hero__preview">
-        <span class="hero__frame"><img id="preview" src="assets/work/4u-osd-endorsed_th.jpg" width="900" height="380" alt="4-unit development: drainage &amp; OSD (council endorsed), drawing excerpt" fetchpriority="high"></span>
-        <figcaption id="preview-cap">Bayswater, Knox City Council</figcaption>
-      </figure>
+      <p class="hero__note">A sample two-unit layout, drawn for this page. Fixed fee within 24 hours.</p>
     </div>
   </div>
 </section>
 
-<section class="opened" aria-labelledby="opened-h">
+<section class="qa" id="work" aria-labelledby="work-h">
   <div class="container">
-    <div class="split-head">
-      <h2 id="opened-h">Thirty-two townhouses, one WSUD plan.</h2>
-      <p class="lead">Every roof and paved area on a 4,941 m² Hobsons Bay site, sent to a raingarden, a tank or permeable paving for the STORM assessment.</p>
+    <div class="qa__head">
+      <h2 id="work-h">Which jobs have you drawn?</h2>
+      <p class="lead">Eighteen, cropped from issued sets with title blocks and street numbers removed.</p>
     </div>
-    <figure class="drawing">
+    <div class="seg" role="group" aria-label="Filter projects">
+      <button type="button" aria-pressed="true" data-cat="All">All</button>
+      <button type="button" aria-pressed="false" data-cat="Multi-unit">Multi-unit</button>
+      <button type="button" aria-pressed="false" data-cat="Commercial &amp; Industrial">Commercial</button>
+      <button type="button" aria-pressed="false" data-cat="Specialist">Specialist</button>
+      <button type="button" aria-pressed="false" data-cat="Reports">Reports</button>
+    </div>
+    <div class="sheet book">
+      <table class="book__table">
+        <caption class="visually-hidden">Eighteen projects with drawing, title, place and scope</caption>
+        <thead><tr><th scope="col"><span class="visually-hidden">Drawing</span></th><th scope="col">Project</th><th scope="col">Where</th><th scope="col">Scope</th></tr></thead>
+        <tbody>
+<tr class="work" id="p-townhouses-32u-raingarden" data-cat="Multi-unit">
+          <td class="work__pic"><a href="#p-townhouses-32u-raingarden" data-open="townhouses-32u-raingarden" aria-label="Open 32-townhouse development: WSUD site delineation"><img src="assets/work/townhouses-32u-raingarden_th.jpg" width="900" height="357" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">32-townhouse development: WSUD site delineation</h3></th>
+          <td>South Kingsville<span class="work__council">Hobsons Bay</span></td>
+          <td class="work__tags">WSUD, Raingardens, RWT, Multi-unit
+            <template>
+              <div class="entry__head"><span>South Kingsville, Hobsons Bay</span><span>Multi-unit</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/townhouses-32u-raingarden.jpg" width="2000" height="793" alt="32-townhouse development: WSUD site delineation, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">32-townhouse development: WSUD site delineation</h3>
+                  <p>Stormwater treatment strategy for a 4,941 m² site with two rows of 16 townhouses.</p>
+                  <ul class="entry__scope"><li>Site split into roof catchments: 1,145.5 m² of roof (TH1 to 16) to raingardens and 1,317.5 m² (TH17 to 32) to rainwater tanks</li><li>1,430 m² of pervious and permeable paving areas defined</li><li>Untreated impervious areas quantified for the STORM / WSUD assessment</li><li>Drainage layout coordinated with the townhouse grid and the street frontage</li></ul>
+                  <p class="entry__more"><a href="assets/work/townhouses-32u-raingarden.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-4u-osd-endorsed" data-cat="Multi-unit">
+          <td class="work__pic"><a href="#p-4u-osd-endorsed" data-open="4u-osd-endorsed" aria-label="Open 4-unit development: drainage &amp; OSD (council endorsed)"><img src="assets/work/4u-osd-endorsed_th.jpg" width="900" height="380" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">4-unit development: drainage &amp; OSD (council endorsed)</h3><span class="chip chip--green">Endorsed</span></th>
+          <td>Bayswater<span class="work__council">Knox City Council</span></td>
+          <td class="work__tags">OSD, Pit schedule, Easement, Endorsed
+            <template>
+              <div class="entry__head"><span>Bayswater, Knox City Council</span><span>Multi-unit</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/4u-osd-endorsed.jpg" width="2000" height="844" alt="4-unit development: drainage &amp; OSD (council endorsed), drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">4-unit development: drainage &amp; OSD (council endorsed)</h3>
+                  <p>Full drainage and pavement plan, endorsed under the planning permit and issued for construction.</p>
+                  <ul class="entry__scope"><li>Stormwater layout, pit schedule and OSD storage</li><li>Connection via easement drain to the legal point of discharge</li><li>Site-detail table checked against council requirements</li><li>Construction (C1) issue after council endorsement</li></ul>
+                  <p class="entry__more"><a href="assets/work/4u-osd-endorsed.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-pump-pit-dual" data-cat="Specialist">
+          <td class="work__pic"><a href="#p-pump-pit-dual" data-open="pump-pit-dual" aria-label="Open 6 units: OSD with dual-pump pit"><img src="assets/work/pump-pit-dual_th.jpg" width="900" height="603" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">6 units: OSD with dual-pump pit</h3></th>
+          <td>Camberwell<span class="work__council">Boroondara</span></td>
+          <td class="work__tags">Pump-out, OSD, AS/NZS 3500.3
+            <template>
+              <div class="entry__head"><span>Camberwell, Boroondara</span><span>Specialist</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/pump-pit-dual.jpg" width="2000" height="1339" alt="6 units: OSD with dual-pump pit, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">6 units: OSD with dual-pump pit</h3>
+                  <p>Where gravity discharge wasn’t possible, detention storage was combined with a duty/standby pump-out pit.</p>
+                  <ul class="entry__scope"><li>Pump pit section with pump start/stop levels, high-level alarm and overflow</li><li>10.33 m³ OSD storage held within the pump chamber</li><li>Control panel and council inspection notes</li><li>Coordinated with the precast tank manufacturer’s spec</li></ul>
+                  <p class="entry__more"><a href="assets/work/pump-pit-dual.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-basement-3u" data-cat="Specialist">
+          <td class="work__pic"><a href="#p-basement-3u" data-open="basement-3u" aria-label="Open 3 units with basement: drainage &amp; detention"><img src="assets/work/basement-3u_th.jpg" width="900" height="399" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">3 units with basement: drainage &amp; detention</h3></th>
+          <td>Burwood<span class="work__council">Whitehorse</span></td>
+          <td class="work__tags">Basement, Pump, Detention, TPZ
+            <template>
+              <div class="entry__head"><span>Burwood, Whitehorse</span><span>Specialist</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/basement-3u.jpg" width="2000" height="887" alt="3 units with basement: drainage &amp; detention, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">3 units with basement: drainage &amp; detention</h3>
+                  <p>Basement pump-out system combined with gravity site drainage and a detention storage table.</p>
+                  <ul class="entry__scope"><li>Basement grated drains and pump rising main</li><li>Detention storage computation table (pipes and pits)</li><li>New council pit and connection to existing side-entry pit</li><li>Tree-protection-zone aware pipe routing</li></ul>
+                  <p class="entry__more"><a href="assets/work/basement-3u.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-warehouse-15-outfall" data-cat="Commercial &amp; Industrial">
+          <td class="work__pic"><a href="#p-warehouse-15-outfall" data-open="warehouse-15-outfall" aria-label="Open 15-warehouse estate: drainage &amp; outfall"><img src="assets/work/warehouse-15-outfall_th.jpg" width="900" height="318" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">15-warehouse estate: drainage &amp; outfall</h3></th>
+          <td>Keilor Park<span class="work__council">Brimbank</span></td>
+          <td class="work__tags">Industrial, Outfall drain, SQID, Pit schedule
+            <template>
+              <div class="entry__head"><span>Keilor Park, Brimbank</span><span>Commercial &amp; Industrial</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/warehouse-15-outfall.jpg" width="2000" height="707" alt="15-warehouse estate: drainage &amp; outfall, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">15-warehouse estate: drainage &amp; outfall</h3>
+                  <p>Pavement and stormwater design for two rows of warehouses, with an outfall drain to council’s system.</p>
+                  <ul class="entry__scope"><li>Stormwater drainage and pavement plan for the whole estate</li><li>Pit schedule with internal dimensions, cover types and inverts</li><li>Proprietary gross-pollutant / hydrocarbon treatment device</li><li>OSD storage summary and outfall connection details</li></ul>
+                  <p class="entry__more"><a href="assets/work/warehouse-15-outfall.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-childcare" data-cat="Commercial &amp; Industrial">
+          <td class="work__pic"><a href="#p-childcare" data-open="childcare" aria-label="Open Childcare centre: drainage layout &amp; OSD"><img src="assets/work/childcare_th.jpg" width="900" height="595" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">Childcare centre: drainage layout &amp; OSD</h3></th>
+          <td>South Kingsville<span class="work__council">Hobsons Bay</span></td>
+          <td class="work__tags">Childcare, OSD, Pipe storage, RWT
+            <template>
+              <div class="entry__head"><span>South Kingsville, Hobsons Bay</span><span>Commercial &amp; Industrial</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/childcare.jpg" width="2000" height="1322" alt="Childcare centre: drainage layout &amp; OSD, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">Childcare centre: drainage layout &amp; OSD</h3>
+                  <p>On-site detention using oversized 750Ø pipes and volume pits, sized to exceed council’s requirement.</p>
+                  <ul class="entry__scope"><li>12.41 m³ storage provided against 12.35 m³ required</li><li>15,000 L underground rainwater tank</li><li>Connection to the existing council pit at the frontage</li><li>Legal point of discharge and inspection notes</li></ul>
+                  <p class="entry__more"><a href="assets/work/childcare.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-supermarket-carpark" data-cat="Commercial &amp; Industrial">
+          <td class="work__pic"><a href="#p-supermarket-carpark" data-open="supermarket-carpark" aria-label="Open Supermarket carpark: pavement drainage"><img src="assets/work/supermarket-carpark_th.jpg" width="900" height="752" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">Supermarket carpark: pavement drainage</h3></th>
+          <td>Boronia<span class="work__council">Knox</span></td>
+          <td class="work__tags">Carpark, Pavement, Permeable paving
+            <template>
+              <div class="entry__head"><span>Boronia, Knox</span><span>Commercial &amp; Industrial</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/supermarket-carpark.jpg" width="2000" height="1672" alt="Supermarket carpark: pavement drainage, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">Supermarket carpark: pavement drainage</h3>
+                  <p>Regrading and drainage of a shopping-centre carpark, including new permeable concrete paving.</p>
+                  <ul class="entry__scope"><li>Design and existing surface levels with pavement grades</li><li>Grated pits and kerb types (B2/B3/M2)</li><li>Proposed permeable concrete paving areas</li><li>Staging around the operating centre</li></ul>
+                  <p class="entry__more"><a href="assets/work/supermarket-carpark.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-wsud-27u" data-cat="Specialist">
+          <td class="work__pic"><a href="#p-wsud-27u" data-open="wsud-27u" aria-label="Open 27-unit townhouses: WSUD plan"><img src="assets/work/wsud-27u_th.jpg" width="900" height="577" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">27-unit townhouses: WSUD plan</h3></th>
+          <td>Wollert<span class="work__council">Whittlesea</span></td>
+          <td class="work__tags">WSUD, STORM, Townhouses
+            <template>
+              <div class="entry__head"><span>Wollert, Whittlesea</span><span>Specialist</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/wsud-27u.jpg" width="2000" height="1283" alt="27-unit townhouses: WSUD plan, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">27-unit townhouses: WSUD plan</h3>
+                  <p>WSUD plan mapping every roof catchment to rainwater tanks or planter boxes for the STORM assessment.</p>
+                  <ul class="entry__scope"><li>Roof areas per unit directed to RWT or raingarden/planter</li><li>Permeable paving and driveway areas classified</li><li>Legend and area schedule for council’s WSUD response</li></ul>
+                  <p class="entry__more"><a href="assets/work/wsud-27u.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-8u-multiunit" data-cat="Multi-unit">
+          <td class="work__pic"><a href="#p-8u-multiunit" data-open="8u-multiunit" aria-label="Open 8-unit development across two lots"><img src="assets/work/8u-multiunit_th.jpg" width="900" height="199" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">8-unit development across two lots</h3></th>
+          <td>Glenroy<span class="work__council">Merri-bek</span></td>
+          <td class="work__tags">Multi-unit, OSD, Council pits
+            <template>
+              <div class="entry__head"><span>Glenroy, Merri-bek</span><span>Multi-unit</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/8u-multiunit.jpg" width="2000" height="442" alt="8-unit development across two lots, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">8-unit development across two lots</h3>
+                  <p>Long, narrow, through-lot site with discharge to council pits at both street frontages.</p>
+                  <ul class="entry__scope"><li>Drainage layout across a combined two-lot site</li><li>Reconstructed junction pits in the council drain</li><li>Stormwater pit schedule and OSD summary per catchment</li></ul>
+                  <p class="entry__more"><a href="assets/work/8u-multiunit.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-2u-osd-kerb" data-cat="Multi-unit">
+          <td class="work__pic"><a href="#p-2u-osd-kerb" data-open="2u-osd-kerb" aria-label="Open Dual occupancy: OSD to kerb &amp; channel"><img src="assets/work/2u-osd-kerb_th.jpg" width="900" height="329" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">Dual occupancy: OSD to kerb &amp; channel</h3></th>
+          <td>Hadfield<span class="work__council">Merri-bek</span></td>
+          <td class="work__tags">2U, OSD, Kerb outlet
+            <template>
+              <div class="entry__head"><span>Hadfield, Merri-bek</span><span>Multi-unit</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/2u-osd-kerb.jpg" width="2000" height="731" alt="Dual occupancy: OSD to kerb &amp; channel, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">Dual occupancy: OSD to kerb &amp; channel</h3>
+                  <p>A typical 2U package: OSD storage for each dwelling and a kerb-adaptor outlet to the street.</p>
+                  <ul class="entry__scope"><li>6.3 m³ storage per dwelling with 3,000 L rainwater tanks</li><li>Kerb &amp; channel connection detail</li><li>Pit schedule and tree protection zones</li></ul>
+                  <p class="entry__more"><a href="assets/work/2u-osd-kerb.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-dispersion-trench" data-cat="Specialist">
+          <td class="work__pic"><a href="#p-dispersion-trench" data-open="dispersion-trench" aria-label="Open Rural warehouse: dispersion trench (council approved)"><img src="assets/work/dispersion-trench_th.jpg" width="900" height="248" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">Rural warehouse: dispersion trench (council approved)</h3><span class="chip chip--green">Council approved</span></th>
+          <td>Hazelwood North<span class="work__council">Latrobe</span></td>
+          <td class="work__tags">Soakage, Dispersion trench, Regional
+            <template>
+              <div class="entry__head"><span>Hazelwood North, Latrobe</span><span>Specialist</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/dispersion-trench.jpg" width="2000" height="551" alt="Rural warehouse: dispersion trench (council approved), drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">Rural warehouse: dispersion trench (council approved)</h3>
+                  <p>No piped LPOD, so stormwater is released through dispersion trenches sized to the site.</p>
+                  <ul class="entry__scope"><li>Dispersion trench and silt-pit details</li><li>Long-section through the trench system</li><li>Sediment control notes for construction</li></ul>
+                  <p class="entry__more"><a href="assets/work/dispersion-trench.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-box-gutter-roof" data-cat="Specialist">
+          <td class="work__pic"><a href="#p-box-gutter-roof" data-open="box-gutter-roof" aria-label="Open 8 townhouses: box gutter &amp; rainhead design"><img src="assets/work/box-gutter-roof_th.jpg" width="900" height="565" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">8 townhouses: box gutter &amp; rainhead design</h3></th>
+          <td>Bayswater<span class="work__council">Knox</span></td>
+          <td class="work__tags">Roof drainage, Box gutter, AS/NZS 3500.3
+            <template>
+              <div class="entry__head"><span>Bayswater, Knox</span><span>Specialist</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/box-gutter-roof.jpg" width="2000" height="1256" alt="8 townhouses: box gutter &amp; rainhead design, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">8 townhouses: box gutter &amp; rainhead design</h3>
+                  <p>Roof drainage design for terraces and box gutters, with rainheads and overflow sizing.</p>
+                  <ul class="entry__scope"><li>First-floor roof drainage plan with catchment areas</li><li>Box gutter width, depth and fall</li><li>Rainhead and high-capacity overflow schedule</li><li>Downpipe sizing to AS/NZS 3500.3</li></ul>
+                  <p class="entry__more"><a href="assets/work/box-gutter-roof.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-fia-report" data-cat="Reports">
+          <td class="work__pic"><a href="#p-fia-report" data-open="fia-report" aria-label="Open Flood Impact Assessment (Melbourne Water referral)"><img src="assets/work/fia-report_th.jpg" width="643" height="900" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">Flood Impact Assessment (Melbourne Water referral)</h3></th>
+          <td>Reservoir<span class="work__council">Darebin</span></td>
+          <td class="work__tags">FIA, LSIO, 1% AEP, Melbourne Water
+            <template>
+              <div class="entry__head"><span>Reservoir, Darebin</span><span>Reports</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/fia-report.jpg" width="1301" height="1820" alt="Flood Impact Assessment (Melbourne Water referral), drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">Flood Impact Assessment (Melbourne Water referral)</h3>
+                  <p>FIA for a two-dwelling site in the Edgars Creek flood extent (LSIO), written in response to a Melbourne Water objection.</p>
+                  <ul class="entry__scope"><li>Habitable FFL 76.75 mAHD gives about 640 mm freeboard over the 1% AEP level (RL 76.11)</li><li>Sub-floor construction avoids fill displacement, giving net-positive floodplain storage</li><li>Louvre floodway fencing to keep the flow path open</li><li>Flood emergency response plan</li></ul>
+                  <p class="entry__more"><a href="assets/work/fia-report.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-rural-dispersion" data-cat="Specialist">
+          <td class="work__pic"><a href="#p-rural-dispersion" data-open="rural-dispersion" aria-label="Open Rural dwelling: drainage &amp; dispersion trench"><img src="assets/work/rural-dispersion_th.jpg" width="900" height="520" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">Rural dwelling: drainage &amp; dispersion trench</h3></th>
+          <td>Wedderburn<span class="work__council">Loddon</span></td>
+          <td class="work__tags">Rural, Dispersion trench, Charged lines
+            <template>
+              <div class="entry__head"><span>Wedderburn, Loddon</span><span>Specialist</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/rural-dispersion.jpg" width="2000" height="1155" alt="Rural dwelling: drainage &amp; dispersion trench, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">Rural dwelling: drainage &amp; dispersion trench</h3>
+                  <p>Site drainage on a large rural lot, discharged to a dispersion trench away from the building.</p>
+                  <ul class="entry__scope"><li>Silt pits and charged downpipe lines</li><li>Dispersion trench sized and located per council requirements</li><li>Grade-away-from-structure and LPOD notes</li></ul>
+                  <p class="entry__more"><a href="assets/work/rural-dispersion.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-apartment-camberwell" data-cat="Commercial &amp; Industrial">
+          <td class="work__pic"><a href="#p-apartment-camberwell" data-open="apartment-camberwell" aria-label="Open Apartment building: siteworks &amp; drainage"><img src="assets/work/apartment-camberwell_th.jpg" width="900" height="559" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">Apartment building: siteworks &amp; drainage</h3></th>
+          <td>Camberwell<span class="work__council">Boroondara</span></td>
+          <td class="work__tags">Apartments, OSD, Council RFI
+            <template>
+              <div class="entry__head"><span>Camberwell, Boroondara</span><span>Commercial &amp; Industrial</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/apartment-camberwell.jpg" width="2000" height="1243" alt="Apartment building: siteworks &amp; drainage, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">Apartment building: siteworks &amp; drainage</h3>
+                  <p>Siteworks and stormwater documentation for an apartment development, revised to council comments.</p>
+                  <ul class="entry__scope"><li>Site drainage and OSD layout</li><li>Specification and detail sheets</li><li>Revisions to council and client comments</li></ul>
+                  <p class="entry__more"><a href="assets/work/apartment-camberwell.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-industrial-osd-filter" data-cat="Commercial &amp; Industrial">
+          <td class="work__pic"><a href="#p-industrial-osd-filter" data-open="industrial-osd-filter" aria-label="Open Industrial development: OSD &amp; stormwater filter"><img src="assets/work/industrial-osd-filter_th.jpg" width="900" height="559" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">Industrial development: OSD &amp; stormwater filter</h3></th>
+          <td>Tottenham<span class="work__council">Maribyrnong</span></td>
+          <td class="work__tags">Industrial, OSD, Filter
+            <template>
+              <div class="entry__head"><span>Tottenham, Maribyrnong</span><span>Commercial &amp; Industrial</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/industrial-osd-filter.jpg" width="2000" height="1243" alt="Industrial development: OSD &amp; stormwater filter, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">Industrial development: OSD &amp; stormwater filter</h3>
+                  <p>Drainage layout for an industrial site with on-site detention and a proprietary filtration system.</p>
+                  <ul class="entry__scope"><li>Drainage layout and pavement notes</li><li>OSD storage and outlet control</li><li>Proprietary stormwater filter selection</li></ul>
+                  <p class="entry__more"><a href="assets/work/industrial-osd-filter.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-nsw-6u" data-cat="Multi-unit">
+          <td class="work__pic"><a href="#p-nsw-6u" data-open="nsw-6u" aria-label="Open 6-unit development (NSW)"><img src="assets/work/nsw-6u_th.jpg" width="900" height="559" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">6-unit development (NSW)</h3></th>
+          <td>Lurnea<span class="work__council">NSW</span></td>
+          <td class="work__tags">Interstate, Multi-unit, OSD
+            <template>
+              <div class="entry__head"><span>Lurnea, NSW</span><span>Multi-unit</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/nsw-6u.jpg" width="2000" height="1243" alt="6-unit development (NSW), drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">6-unit development (NSW)</h3>
+                  <p>Interstate multi-unit drainage across two lots, prepared to NSW council requirements.</p>
+                  <ul class="entry__scope"><li>Stormwater drainage design across two lots</li><li>OSD and pit layout</li><li>Notes and details for NSW council</li></ul>
+                  <p class="entry__more"><a href="assets/work/nsw-6u.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+<tr class="work" id="p-crossover-pavement" data-cat="Specialist">
+          <td class="work__pic"><a href="#p-crossover-pavement" data-open="crossover-pavement" aria-label="Open Vehicle crossover &amp; external pavement"><img src="assets/work/crossover-pavement_th.jpg" width="900" height="559" loading="lazy" alt=""></a></td>
+          <th scope="row"><h3 class="work__title">Vehicle crossover &amp; external pavement</h3></th>
+          <td>Abbotsford<span class="work__council">Yarra</span></td>
+          <td class="work__tags">Crossover, Pavement, Levels
+            <template>
+              <div class="entry__head"><span>Abbotsford, Yarra</span><span>Specialist</span></div>
+              <div class="entry__body">
+                <figure class="entry__fig"><img src="assets/work/crossover-pavement.jpg" width="2000" height="1243" alt="Vehicle crossover &amp; external pavement, drawing excerpt"></figure>
+                <div class="entry__text">
+                  <h3 class="entry__title">Vehicle crossover &amp; external pavement</h3>
+                  <p>Crossover and external pavement levels for an infill site next to a rail corridor.</p>
+                  <ul class="entry__scope"><li>Crossover profile and grades</li><li>External pavement plan and levels</li><li>Council (City of Yarra) requirements</li></ul>
+                  <p class="entry__more"><a href="assets/work/crossover-pavement.jpg">Open the full drawing</a></p>
+                </div>
+              </div>
+            </template>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="qa qa--services" id="services" aria-labelledby="svc-h">
+  <div class="container qa__split">
+    <div class="qa__head">
+      <h2 id="svc-h">What do you prepare?</h2>
+      <p class="lead">Whatever the permit or the council’s LPOD letter asks for, drawn to AS/NZS 3500.3.</p>
+    </div>
+    <ul class="marks">
+<li class="mark mark--disc"><b>The permit asks for an engineered drainage plan</b><span>Layout, pit schedule, long-sections and computations to AS/NZS 3500.3.</span></li>
+<li class="mark mark--diamond"><b>Two or more dwellings on the lot</b><span>OSD by OSD4 or the council’s method, in tanks, pipes, pits or a pump-out.</span></li>
+<li class="mark mark--triangle"><b>No piped point of discharge</b><span>A soakage pit or dispersion trench sized to the site.</span></li>
+<li class="mark mark--disc"><b>The lot is in a flood overlay</b><span>A Flood Impact Assessment for the Melbourne Water referral.</span></li>
+<li class="mark mark--diamond"><b>Council wants a WSUD response</b><span>A STORM report with raingardens, tanks and treatment.</span></li>
+<li class="mark mark--triangle"><b>Roofs, crossovers and carparks</b><span>Box gutters, charged pipes, levels, kerbs, permeable paving and a clean civil base drawing.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="qa qa--case" aria-labelledby="case-h">
+  <div class="container">
+    <div class="qa__head">
+      <h2 id="case-h">What does a finished job look like?</h2>
+      <p class="lead">Thirty-two townhouses in Hobsons Bay: every roof and paved area sent to a raingarden, a tank or permeable paving for the STORM assessment.</p>
+    </div>
+    <figure class="folded">
       <a href="#p-townhouses-32u-raingarden" data-open="townhouses-32u-raingarden"><img src="assets/work/townhouses-32u-raingarden.jpg" width="2000" height="793" loading="lazy" alt="WSUD site delineation for 32 townhouses: roof catchments, raingardens, tanks and permeable paving"></a>
     </figure>
     <dl class="facts">
-      <div><dt>Roof to raingardens</dt><dd><span class="num">1,145.5</span> m², townhouses 1 to 16</dd></div>
-      <div><dt>Roof to rainwater tanks</dt><dd><span class="num">1,317.5</span> m², townhouses 17 to 32</dd></div>
-      <div><dt>Pervious and permeable paving</dt><dd><span class="num">1,430</span> m²</dd></div>
+      <div><dt>Site</dt><dd><span class="num">4,941</span> m²</dd></div>
+      <div><dt>Roof to raingardens</dt><dd><span class="num">1,145.5</span> m²</dd></div>
+      <div><dt>Roof to rainwater tanks</dt><dd><span class="num">1,317.5</span> m²</dd></div>
+      <div><dt>Pervious and permeable</dt><dd><span class="num">1,430</span> m²</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="record" id="numbers" aria-labelledby="record-h">
+<section class="qa qa--record" id="numbers" aria-labelledby="record-h">
   <div class="container">
-    <div class="split-head">
-      <h2 id="record-h">580 jobs since 2019.</h2>
-      <p class="lead">Counted from my own job folders: 35+ Victorian council areas, plus NSW and QLD, and 100+ council RFIs answered.</p>
+    <div class="qa__head">
+      <h2 id="record-h">How many jobs, and where?</h2>
+      <p class="lead">580 since 2019, counted from my own job folders, across 35+ council areas with 100+ council RFIs answered.</p>
     </div>
     <div class="record__grid">
       <figure class="sheet record__chart">
         <svg class="chart" viewBox="0 0 1000 380" role="img" aria-label="Chart: jobs opened per year, 2019 to 2026, rising from 8 to a peak of 155 in 2022 and 138 in 2026">
-      <line class="chart__grid" x1="56" x2="976" y1="328.0" y2="328.0"/><text class="chart__axis" x="46" y="332.0" text-anchor="end">0</text><line class="chart__grid" x1="56" x2="976" y1="239.2" y2="239.2"/><text class="chart__axis" x="46" y="243.2" text-anchor="end">50</text><line class="chart__grid" x1="56" x2="976" y1="150.5" y2="150.5"/><text class="chart__axis" x="46" y="154.5" text-anchor="end">100</text><line class="chart__grid" x1="56" x2="976" y1="61.8" y2="61.8"/><text class="chart__axis" x="46" y="65.8" text-anchor="end">150</text><polyline class="chart__series" points="56.0,313.8 187.4,306.7 318.9,276.5 450.3,52.9 581.7,106.1 713.1,228.6 844.6,225.0 976.0,83.0"/><circle class="chart__pt" cx="56.0" cy="313.8" r="4"/><text class="chart__val" x="56.0" y="301.8" text-anchor="middle">8</text><text class="chart__axis" x="56.0" y="364" text-anchor="middle">2019</text><circle class="chart__pt" cx="187.4" cy="306.7" r="4"/><text class="chart__val" x="187.4" y="294.7" text-anchor="middle">12</text><text class="chart__axis" x="187.4" y="364" text-anchor="middle">2020</text><circle class="chart__pt" cx="318.9" cy="276.5" r="4"/><text class="chart__val" x="318.9" y="264.5" text-anchor="middle">29</text><text class="chart__axis" x="318.9" y="364" text-anchor="middle">2021</text><circle class="chart__pt" cx="450.3" cy="52.9" r="4"/><text class="chart__val" x="450.3" y="40.9" text-anchor="middle">155</text><text class="chart__axis" x="450.3" y="364" text-anchor="middle">2022</text><circle class="chart__pt" cx="581.7" cy="106.1" r="4"/><text class="chart__val" x="581.7" y="94.1" text-anchor="middle">125</text><text class="chart__axis" x="581.7" y="364" text-anchor="middle">2023</text><circle class="chart__pt" cx="713.1" cy="228.6" r="4"/><text class="chart__val" x="713.1" y="216.6" text-anchor="middle">56</text><text class="chart__axis" x="713.1" y="364" text-anchor="middle">2024</text><circle class="chart__pt" cx="844.6" cy="225.0" r="4"/><text class="chart__val" x="844.6" y="213.0" text-anchor="middle">58</text><text class="chart__axis" x="844.6" y="364" text-anchor="middle">2025</text><circle class="chart__pt" cx="976.0" cy="83.0" r="4"/><text class="chart__val" x="976.0" y="71.0" text-anchor="middle">138</text><text class="chart__axis" x="976.0" y="364" text-anchor="middle">2026</text></svg>
-        <figcaption>Jobs opened each year. The 2022 peak and the 2026 climb are the two busiest stretches.</figcaption>
+      <line class="chart__grid" x1="56" x2="972" y1="328.0" y2="328.0"/><text class="chart__axis" x="44" y="333.0" text-anchor="end">0</text><line class="chart__grid" x1="56" x2="972" y1="240.5" y2="240.5"/><text class="chart__axis" x="44" y="245.5" text-anchor="end">50</text><line class="chart__grid" x1="56" x2="972" y1="153.0" y2="153.0"/><text class="chart__axis" x="44" y="158.0" text-anchor="end">100</text><line class="chart__grid" x1="56" x2="972" y1="65.5" y2="65.5"/><text class="chart__axis" x="44" y="70.5" text-anchor="end">150</text><polygon class="chart__area" points="56.0,328 56.0,314.0 186.9,307.0 317.7,277.2 448.6,56.8 579.4,109.2 710.3,230.0 841.1,226.5 972.0,86.5 972.0,328"/><polyline class="chart__series" points="56.0,314.0 186.9,307.0 317.7,277.2 448.6,56.8 579.4,109.2 710.3,230.0 841.1,226.5 972.0,86.5"/><circle class="chart__pt" cx="56.0" cy="314.0" r="4.5"/><text class="chart__val" x="56.0" y="298.0" text-anchor="middle">8</text><text class="chart__axis" x="56.0" y="362" text-anchor="middle">2019</text><circle class="chart__pt" cx="186.9" cy="307.0" r="4.5"/><text class="chart__val" x="186.9" y="291.0" text-anchor="middle">12</text><text class="chart__axis" x="186.9" y="362" text-anchor="middle">2020</text><circle class="chart__pt" cx="317.7" cy="277.2" r="4.5"/><text class="chart__val" x="317.7" y="261.2" text-anchor="middle">29</text><text class="chart__axis" x="317.7" y="362" text-anchor="middle">2021</text><circle class="chart__pt" cx="448.6" cy="56.8" r="4.5"/><text class="chart__val" x="448.6" y="40.8" text-anchor="middle">155</text><text class="chart__axis" x="448.6" y="362" text-anchor="middle">2022</text><circle class="chart__pt" cx="579.4" cy="109.2" r="4.5"/><text class="chart__val" x="579.4" y="93.2" text-anchor="middle">125</text><text class="chart__axis" x="579.4" y="362" text-anchor="middle">2023</text><circle class="chart__pt" cx="710.3" cy="230.0" r="4.5"/><text class="chart__val" x="710.3" y="214.0" text-anchor="middle">56</text><text class="chart__axis" x="710.3" y="362" text-anchor="middle">2024</text><circle class="chart__pt" cx="841.1" cy="226.5" r="4.5"/><text class="chart__val" x="841.1" y="210.5" text-anchor="middle">58</text><text class="chart__axis" x="841.1" y="362" text-anchor="middle">2025</text><circle class="chart__pt chart__pt--now" cx="972.0" cy="86.5" r="7"/><text class="chart__val" x="972.0" y="70.5" text-anchor="middle">138</text><text class="chart__axis" x="972.0" y="362" text-anchor="middle">2026</text></svg>
+        <figcaption>Jobs opened each year, 2019 to 2026.</figcaption>
       </figure>
       <div class="sheet record__table">
-        <table>
+        <table class="ruled">
           <caption class="visually-hidden">Council areas with the most jobs</caption>
           <thead><tr><th scope="col">Council area</th><th scope="col" class="num">Jobs</th></tr></thead>
           <tbody><tr><th scope="row">Merri-bek</th><td class="num">42</td></tr>
@@ -142,384 +528,13 @@
   </div>
 </section>
 
-<section class="worklist" id="work" aria-labelledby="work-h">
-  <div class="container">
-    <div class="worklist__head">
-      <h2 id="work-h">Eighteen projects, cropped from issued sets.</h2>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button type="button" class="chip" aria-pressed="true" data-cat="All">All</button>
-        <button type="button" class="chip" aria-pressed="false" data-cat="Multi-unit">Multi-unit</button>
-        <button type="button" class="chip" aria-pressed="false" data-cat="Commercial &amp; Industrial">Commercial and industrial</button>
-        <button type="button" class="chip" aria-pressed="false" data-cat="Specialist">Specialist</button>
-        <button type="button" class="chip" aria-pressed="false" data-cat="Reports">Reports</button>
-      </div>
+<section class="qa qa--about" aria-labelledby="about-h">
+  <div class="container qa__split">
+    <div class="qa__head">
+      <h2 id="about-h">Who does the drawing?</h2>
+      <p class="lead">Hannah Pham, BEng (Civil), seven years on Australian drainage.</p>
     </div>
-    <ul class="works">
-<li class="work" id="p-townhouses-32u-raingarden" data-cat="Multi-unit">
-        <a class="work__link" href="#p-townhouses-32u-raingarden" data-open="townhouses-32u-raingarden">
-          <span class="work__pic"><img src="assets/work/townhouses-32u-raingarden_th.jpg" width="900" height="357" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">32-townhouse development: WSUD site delineation</h3>
-          <span class="work__where">South Kingsville, Hobsons Bay</span></span>
-          <span class="work__tags">WSUD, Raingardens, RWT, Multi-unit</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/townhouses-32u-raingarden.jpg" width="2000" height="793" alt="32-townhouse development: WSUD site delineation, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">South Kingsville, Hobsons Bay</p>
-            <h3 class="case__title">32-townhouse development: WSUD site delineation</h3>
-            <p>Stormwater treatment strategy for a 4,941 m² site with two rows of 16 townhouses.</p>
-            <ul class="case__scope"><li>Site split into roof catchments: 1,145.5 m² of roof (TH1 to 16) to raingardens and 1,317.5 m² (TH17 to 32) to rainwater tanks</li><li>1,430 m² of pervious and permeable paving areas defined</li><li>Untreated impervious areas quantified for the STORM / WSUD assessment</li><li>Drainage layout coordinated with the townhouse grid and the street frontage</li></ul>
-            <p class="case__tags">WSUD, Raingardens, RWT, Multi-unit</p>
-            <p class="case__more"><a href="assets/work/townhouses-32u-raingarden.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-4u-osd-endorsed" data-cat="Multi-unit">
-        <a class="work__link" href="#p-4u-osd-endorsed" data-open="4u-osd-endorsed">
-          <span class="work__pic"><img src="assets/work/4u-osd-endorsed_th.jpg" width="900" height="380" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">4-unit development: drainage &amp; OSD (council endorsed)</h3>
-          <span class="work__where">Bayswater, Knox City Council</span></span>
-          <span class="work__tags">OSD, Pit schedule, Easement, Endorsed</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/4u-osd-endorsed.jpg" width="2000" height="844" alt="4-unit development: drainage &amp; OSD (council endorsed), drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Bayswater, Knox City Council</p>
-            <h3 class="case__title">4-unit development: drainage &amp; OSD (council endorsed)</h3>
-            <p>Full drainage and pavement plan, endorsed under the planning permit and issued for construction.</p>
-            <ul class="case__scope"><li>Stormwater layout, pit schedule and OSD storage</li><li>Connection via easement drain to the legal point of discharge</li><li>Site-detail table checked against council requirements</li><li>Construction (C1) issue after council endorsement</li></ul>
-            <p class="case__tags">OSD, Pit schedule, Easement, Endorsed</p>
-            <p class="case__more"><a href="assets/work/4u-osd-endorsed.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-pump-pit-dual" data-cat="Specialist">
-        <a class="work__link" href="#p-pump-pit-dual" data-open="pump-pit-dual">
-          <span class="work__pic"><img src="assets/work/pump-pit-dual_th.jpg" width="900" height="603" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">6 units: OSD with dual-pump pit</h3>
-          <span class="work__where">Camberwell, Boroondara</span></span>
-          <span class="work__tags">Pump-out, OSD, AS/NZS 3500.3</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/pump-pit-dual.jpg" width="2000" height="1339" alt="6 units: OSD with dual-pump pit, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Camberwell, Boroondara</p>
-            <h3 class="case__title">6 units: OSD with dual-pump pit</h3>
-            <p>Where gravity discharge wasn’t possible, detention storage was combined with a duty/standby pump-out pit.</p>
-            <ul class="case__scope"><li>Pump pit section with pump start/stop levels, high-level alarm and overflow</li><li>10.33 m³ OSD storage held within the pump chamber</li><li>Control panel and council inspection notes</li><li>Coordinated with the precast tank manufacturer’s spec</li></ul>
-            <p class="case__tags">Pump-out, OSD, AS/NZS 3500.3</p>
-            <p class="case__more"><a href="assets/work/pump-pit-dual.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-basement-3u" data-cat="Specialist">
-        <a class="work__link" href="#p-basement-3u" data-open="basement-3u">
-          <span class="work__pic"><img src="assets/work/basement-3u_th.jpg" width="900" height="399" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">3 units with basement: drainage &amp; detention</h3>
-          <span class="work__where">Burwood, Whitehorse</span></span>
-          <span class="work__tags">Basement, Pump, Detention, TPZ</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/basement-3u.jpg" width="2000" height="887" alt="3 units with basement: drainage &amp; detention, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Burwood, Whitehorse</p>
-            <h3 class="case__title">3 units with basement: drainage &amp; detention</h3>
-            <p>Basement pump-out system combined with gravity site drainage and a detention storage table.</p>
-            <ul class="case__scope"><li>Basement grated drains and pump rising main</li><li>Detention storage computation table (pipes and pits)</li><li>New council pit and connection to existing side-entry pit</li><li>Tree-protection-zone aware pipe routing</li></ul>
-            <p class="case__tags">Basement, Pump, Detention, TPZ</p>
-            <p class="case__more"><a href="assets/work/basement-3u.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-warehouse-15-outfall" data-cat="Commercial &amp; Industrial">
-        <a class="work__link" href="#p-warehouse-15-outfall" data-open="warehouse-15-outfall">
-          <span class="work__pic"><img src="assets/work/warehouse-15-outfall_th.jpg" width="900" height="318" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">15-warehouse estate: drainage &amp; outfall</h3>
-          <span class="work__where">Keilor Park, Brimbank</span></span>
-          <span class="work__tags">Industrial, Outfall drain, SQID, Pit schedule</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/warehouse-15-outfall.jpg" width="2000" height="707" alt="15-warehouse estate: drainage &amp; outfall, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Keilor Park, Brimbank</p>
-            <h3 class="case__title">15-warehouse estate: drainage &amp; outfall</h3>
-            <p>Pavement and stormwater design for two rows of warehouses, with an outfall drain to council’s system.</p>
-            <ul class="case__scope"><li>Stormwater drainage and pavement plan for the whole estate</li><li>Pit schedule with internal dimensions, cover types and inverts</li><li>Proprietary gross-pollutant / hydrocarbon treatment device</li><li>OSD storage summary and outfall connection details</li></ul>
-            <p class="case__tags">Industrial, Outfall drain, SQID, Pit schedule</p>
-            <p class="case__more"><a href="assets/work/warehouse-15-outfall.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-childcare" data-cat="Commercial &amp; Industrial">
-        <a class="work__link" href="#p-childcare" data-open="childcare">
-          <span class="work__pic"><img src="assets/work/childcare_th.jpg" width="900" height="595" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">Childcare centre: drainage layout &amp; OSD</h3>
-          <span class="work__where">South Kingsville, Hobsons Bay</span></span>
-          <span class="work__tags">Childcare, OSD, Pipe storage, RWT</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/childcare.jpg" width="2000" height="1322" alt="Childcare centre: drainage layout &amp; OSD, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">South Kingsville, Hobsons Bay</p>
-            <h3 class="case__title">Childcare centre: drainage layout &amp; OSD</h3>
-            <p>On-site detention using oversized 750Ø pipes and volume pits, sized to exceed council’s requirement.</p>
-            <ul class="case__scope"><li>12.41 m³ storage provided against 12.35 m³ required</li><li>15,000 L underground rainwater tank</li><li>Connection to the existing council pit at the frontage</li><li>Legal point of discharge and inspection notes</li></ul>
-            <p class="case__tags">Childcare, OSD, Pipe storage, RWT</p>
-            <p class="case__more"><a href="assets/work/childcare.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-supermarket-carpark" data-cat="Commercial &amp; Industrial">
-        <a class="work__link" href="#p-supermarket-carpark" data-open="supermarket-carpark">
-          <span class="work__pic"><img src="assets/work/supermarket-carpark_th.jpg" width="900" height="752" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">Supermarket carpark: pavement drainage</h3>
-          <span class="work__where">Boronia, Knox</span></span>
-          <span class="work__tags">Carpark, Pavement, Permeable paving</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/supermarket-carpark.jpg" width="2000" height="1672" alt="Supermarket carpark: pavement drainage, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Boronia, Knox</p>
-            <h3 class="case__title">Supermarket carpark: pavement drainage</h3>
-            <p>Regrading and drainage of a shopping-centre carpark, including new permeable concrete paving.</p>
-            <ul class="case__scope"><li>Design and existing surface levels with pavement grades</li><li>Grated pits and kerb types (B2/B3/M2)</li><li>Proposed permeable concrete paving areas</li><li>Staging around the operating centre</li></ul>
-            <p class="case__tags">Carpark, Pavement, Permeable paving</p>
-            <p class="case__more"><a href="assets/work/supermarket-carpark.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-wsud-27u" data-cat="Specialist">
-        <a class="work__link" href="#p-wsud-27u" data-open="wsud-27u">
-          <span class="work__pic"><img src="assets/work/wsud-27u_th.jpg" width="900" height="577" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">27-unit townhouses: WSUD plan</h3>
-          <span class="work__where">Wollert, Whittlesea</span></span>
-          <span class="work__tags">WSUD, STORM, Townhouses</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/wsud-27u.jpg" width="2000" height="1283" alt="27-unit townhouses: WSUD plan, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Wollert, Whittlesea</p>
-            <h3 class="case__title">27-unit townhouses: WSUD plan</h3>
-            <p>WSUD plan mapping every roof catchment to rainwater tanks or planter boxes for the STORM assessment.</p>
-            <ul class="case__scope"><li>Roof areas per unit directed to RWT or raingarden/planter</li><li>Permeable paving and driveway areas classified</li><li>Legend and area schedule for council’s WSUD response</li></ul>
-            <p class="case__tags">WSUD, STORM, Townhouses</p>
-            <p class="case__more"><a href="assets/work/wsud-27u.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-8u-multiunit" data-cat="Multi-unit">
-        <a class="work__link" href="#p-8u-multiunit" data-open="8u-multiunit">
-          <span class="work__pic"><img src="assets/work/8u-multiunit_th.jpg" width="900" height="199" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">8-unit development across two lots</h3>
-          <span class="work__where">Glenroy, Merri-bek</span></span>
-          <span class="work__tags">Multi-unit, OSD, Council pits</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/8u-multiunit.jpg" width="2000" height="442" alt="8-unit development across two lots, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Glenroy, Merri-bek</p>
-            <h3 class="case__title">8-unit development across two lots</h3>
-            <p>Long, narrow, through-lot site with discharge to council pits at both street frontages.</p>
-            <ul class="case__scope"><li>Drainage layout across a combined two-lot site</li><li>Reconstructed junction pits in the council drain</li><li>Stormwater pit schedule and OSD summary per catchment</li></ul>
-            <p class="case__tags">Multi-unit, OSD, Council pits</p>
-            <p class="case__more"><a href="assets/work/8u-multiunit.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-2u-osd-kerb" data-cat="Multi-unit">
-        <a class="work__link" href="#p-2u-osd-kerb" data-open="2u-osd-kerb">
-          <span class="work__pic"><img src="assets/work/2u-osd-kerb_th.jpg" width="900" height="329" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">Dual occupancy: OSD to kerb &amp; channel</h3>
-          <span class="work__where">Hadfield, Merri-bek</span></span>
-          <span class="work__tags">2U, OSD, Kerb outlet</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/2u-osd-kerb.jpg" width="2000" height="731" alt="Dual occupancy: OSD to kerb &amp; channel, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Hadfield, Merri-bek</p>
-            <h3 class="case__title">Dual occupancy: OSD to kerb &amp; channel</h3>
-            <p>A typical 2U package: OSD storage for each dwelling and a kerb-adaptor outlet to the street.</p>
-            <ul class="case__scope"><li>6.3 m³ storage per dwelling with 3,000 L rainwater tanks</li><li>Kerb &amp; channel connection detail</li><li>Pit schedule and tree protection zones</li></ul>
-            <p class="case__tags">2U, OSD, Kerb outlet</p>
-            <p class="case__more"><a href="assets/work/2u-osd-kerb.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-dispersion-trench" data-cat="Specialist">
-        <a class="work__link" href="#p-dispersion-trench" data-open="dispersion-trench">
-          <span class="work__pic"><img src="assets/work/dispersion-trench_th.jpg" width="900" height="248" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">Rural warehouse: dispersion trench (council approved)</h3>
-          <span class="work__where">Hazelwood North, Latrobe</span></span>
-          <span class="work__tags">Soakage, Dispersion trench, Regional</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/dispersion-trench.jpg" width="2000" height="551" alt="Rural warehouse: dispersion trench (council approved), drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Hazelwood North, Latrobe</p>
-            <h3 class="case__title">Rural warehouse: dispersion trench (council approved)</h3>
-            <p>No piped LPOD, so stormwater is released through dispersion trenches sized to the site.</p>
-            <ul class="case__scope"><li>Dispersion trench and silt-pit details</li><li>Long-section through the trench system</li><li>Sediment control notes for construction</li></ul>
-            <p class="case__tags">Soakage, Dispersion trench, Regional</p>
-            <p class="case__more"><a href="assets/work/dispersion-trench.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-box-gutter-roof" data-cat="Specialist">
-        <a class="work__link" href="#p-box-gutter-roof" data-open="box-gutter-roof">
-          <span class="work__pic"><img src="assets/work/box-gutter-roof_th.jpg" width="900" height="565" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">8 townhouses: box gutter &amp; rainhead design</h3>
-          <span class="work__where">Bayswater, Knox</span></span>
-          <span class="work__tags">Roof drainage, Box gutter, AS/NZS 3500.3</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/box-gutter-roof.jpg" width="2000" height="1256" alt="8 townhouses: box gutter &amp; rainhead design, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Bayswater, Knox</p>
-            <h3 class="case__title">8 townhouses: box gutter &amp; rainhead design</h3>
-            <p>Roof drainage design for terraces and box gutters, with rainheads and overflow sizing.</p>
-            <ul class="case__scope"><li>First-floor roof drainage plan with catchment areas</li><li>Box gutter width, depth and fall</li><li>Rainhead and high-capacity overflow schedule</li><li>Downpipe sizing to AS/NZS 3500.3</li></ul>
-            <p class="case__tags">Roof drainage, Box gutter, AS/NZS 3500.3</p>
-            <p class="case__more"><a href="assets/work/box-gutter-roof.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-fia-report" data-cat="Reports">
-        <a class="work__link" href="#p-fia-report" data-open="fia-report">
-          <span class="work__pic"><img src="assets/work/fia-report_th.jpg" width="643" height="900" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">Flood Impact Assessment (Melbourne Water referral)</h3>
-          <span class="work__where">Reservoir, Darebin</span></span>
-          <span class="work__tags">FIA, LSIO, 1% AEP, Melbourne Water</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/fia-report.jpg" width="1301" height="1820" alt="Flood Impact Assessment (Melbourne Water referral), drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Reservoir, Darebin</p>
-            <h3 class="case__title">Flood Impact Assessment (Melbourne Water referral)</h3>
-            <p>FIA for a two-dwelling site in the Edgars Creek flood extent (LSIO), written in response to a Melbourne Water objection.</p>
-            <ul class="case__scope"><li>Habitable FFL 76.75 mAHD gives about 640 mm freeboard over the 1% AEP level (RL 76.11)</li><li>Sub-floor construction avoids fill displacement, giving net-positive floodplain storage</li><li>Louvre floodway fencing to keep the flow path open</li><li>Flood emergency response plan</li></ul>
-            <p class="case__tags">FIA, LSIO, 1% AEP, Melbourne Water</p>
-            <p class="case__more"><a href="assets/work/fia-report.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-rural-dispersion" data-cat="Specialist">
-        <a class="work__link" href="#p-rural-dispersion" data-open="rural-dispersion">
-          <span class="work__pic"><img src="assets/work/rural-dispersion_th.jpg" width="900" height="520" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">Rural dwelling: drainage &amp; dispersion trench</h3>
-          <span class="work__where">Wedderburn, Loddon</span></span>
-          <span class="work__tags">Rural, Dispersion trench, Charged lines</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/rural-dispersion.jpg" width="2000" height="1155" alt="Rural dwelling: drainage &amp; dispersion trench, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Wedderburn, Loddon</p>
-            <h3 class="case__title">Rural dwelling: drainage &amp; dispersion trench</h3>
-            <p>Site drainage on a large rural lot, discharged to a dispersion trench away from the building.</p>
-            <ul class="case__scope"><li>Silt pits and charged downpipe lines</li><li>Dispersion trench sized and located per council requirements</li><li>Grade-away-from-structure and LPOD notes</li></ul>
-            <p class="case__tags">Rural, Dispersion trench, Charged lines</p>
-            <p class="case__more"><a href="assets/work/rural-dispersion.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-apartment-camberwell" data-cat="Commercial &amp; Industrial">
-        <a class="work__link" href="#p-apartment-camberwell" data-open="apartment-camberwell">
-          <span class="work__pic"><img src="assets/work/apartment-camberwell_th.jpg" width="900" height="559" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">Apartment building: siteworks &amp; drainage</h3>
-          <span class="work__where">Camberwell, Boroondara</span></span>
-          <span class="work__tags">Apartments, OSD, Council RFI</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/apartment-camberwell.jpg" width="2000" height="1243" alt="Apartment building: siteworks &amp; drainage, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Camberwell, Boroondara</p>
-            <h3 class="case__title">Apartment building: siteworks &amp; drainage</h3>
-            <p>Siteworks and stormwater documentation for an apartment development, revised to council comments.</p>
-            <ul class="case__scope"><li>Site drainage and OSD layout</li><li>Specification and detail sheets</li><li>Revisions to council and client comments</li></ul>
-            <p class="case__tags">Apartments, OSD, Council RFI</p>
-            <p class="case__more"><a href="assets/work/apartment-camberwell.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-industrial-osd-filter" data-cat="Commercial &amp; Industrial">
-        <a class="work__link" href="#p-industrial-osd-filter" data-open="industrial-osd-filter">
-          <span class="work__pic"><img src="assets/work/industrial-osd-filter_th.jpg" width="900" height="559" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">Industrial development: OSD &amp; stormwater filter</h3>
-          <span class="work__where">Tottenham, Maribyrnong</span></span>
-          <span class="work__tags">Industrial, OSD, Filter</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/industrial-osd-filter.jpg" width="2000" height="1243" alt="Industrial development: OSD &amp; stormwater filter, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Tottenham, Maribyrnong</p>
-            <h3 class="case__title">Industrial development: OSD &amp; stormwater filter</h3>
-            <p>Drainage layout for an industrial site with on-site detention and a proprietary filtration system.</p>
-            <ul class="case__scope"><li>Drainage layout and pavement notes</li><li>OSD storage and outlet control</li><li>Proprietary stormwater filter selection</li></ul>
-            <p class="case__tags">Industrial, OSD, Filter</p>
-            <p class="case__more"><a href="assets/work/industrial-osd-filter.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-nsw-6u" data-cat="Multi-unit">
-        <a class="work__link" href="#p-nsw-6u" data-open="nsw-6u">
-          <span class="work__pic"><img src="assets/work/nsw-6u_th.jpg" width="900" height="559" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">6-unit development (NSW)</h3>
-          <span class="work__where">Lurnea, NSW</span></span>
-          <span class="work__tags">Interstate, Multi-unit, OSD</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/nsw-6u.jpg" width="2000" height="1243" alt="6-unit development (NSW), drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Lurnea, NSW</p>
-            <h3 class="case__title">6-unit development (NSW)</h3>
-            <p>Interstate multi-unit drainage across two lots, prepared to NSW council requirements.</p>
-            <ul class="case__scope"><li>Stormwater drainage design across two lots</li><li>OSD and pit layout</li><li>Notes and details for NSW council</li></ul>
-            <p class="case__tags">Interstate, Multi-unit, OSD</p>
-            <p class="case__more"><a href="assets/work/nsw-6u.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-<li class="work" id="p-crossover-pavement" data-cat="Specialist">
-        <a class="work__link" href="#p-crossover-pavement" data-open="crossover-pavement">
-          <span class="work__pic"><img src="assets/work/crossover-pavement_th.jpg" width="900" height="559" loading="lazy" alt=""></span>
-          <span class="work__text"><h3 class="work__title">Vehicle crossover &amp; external pavement</h3>
-          <span class="work__where">Abbotsford, Yarra</span></span>
-          <span class="work__tags">Crossover, Pavement, Levels</span>
-        </a>
-        <template>
-          <figure class="case__fig"><img src="assets/work/crossover-pavement.jpg" width="2000" height="1243" alt="Vehicle crossover &amp; external pavement, drawing excerpt"></figure>
-          <div class="case__text">
-            <p class="case__where">Abbotsford, Yarra</p>
-            <h3 class="case__title">Vehicle crossover &amp; external pavement</h3>
-            <p>Crossover and external pavement levels for an infill site next to a rail corridor.</p>
-            <ul class="case__scope"><li>Crossover profile and grades</li><li>External pavement plan and levels</li><li>Council (City of Yarra) requirements</li></ul>
-            <p class="case__tags">Crossover, Pavement, Levels</p>
-            <p class="case__more"><a href="assets/work/crossover-pavement.jpg">Open the full drawing</a></p>
-          </div>
-        </template>
-      </li>
-    </ul>
-    <p class="note">Title blocks, client names and street numbers are removed. Each project opens with its scope and a full-size drawing.</p>
-  </div>
-</section>
-
-<section class="when band-2" id="services" aria-labelledby="when-h">
-  <div class="container when__grid">
-    <h2 id="when-h">When council asks for drainage.</h2>
-    <dl class="when__rows">
-      <div><dt>The permit asks for an engineered drainage plan</dt><dd>Layout, pit schedule, long-sections and computations to AS/NZS 3500.3.</dd></div>
-      <div><dt>Two or more dwellings on the lot</dt><dd>OSD by OSD4 or the council’s method, in tanks, pipes, pits or a pump-out.</dd></div>
-      <div><dt>No piped point of discharge</dt><dd>A soakage pit or dispersion trench sized to the site.</dd></div>
-      <div><dt>The lot is in a flood overlay</dt><dd>A Flood Impact Assessment for the Melbourne Water referral.</dd></div>
-      <div><dt>Council wants a WSUD response</dt><dd>A STORM report with raingardens, tanks and treatment.</dd></div>
-      <div><dt>Roofs, crossovers and carparks</dt><dd>Box gutters, charged pipes, levels, kerbs, permeable paving and a clean civil base drawing.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="about" aria-labelledby="about-h">
-  <div class="container about__grid">
-    <div>
-      <h2 id="about-h">Seven years on Australian drainage.</h2>
+    <div class="about__body">
       <ol class="timeline">
         <li><span class="yr">2022 to now</span><span>Freelance drainage design for Victorian builders, designers and civil consultancies</span></li>
         <li><span class="yr">2023 to now</span><span>Drainage and civil engineer, Melbourne civil and structural consultancy</span></li>
@@ -527,24 +542,24 @@
         <li><span class="yr">2018</span><span>Structural engineering drafter, Australian housing</span></li>
         <li><span class="yr">2017</span><span>Bachelor of Civil Engineering, Ho Chi Minh City University of Technology</span></li>
       </ol>
+      <dl class="tools">
+        <div><dt>Software</dt><dd>AutoCAD, Civil 3D, OSD4, STORM, Insite Water, Revit, Bluebeam, Excel calculation sheets</dd></div>
+        <div><dt>Standards</dt><dd>AS/NZS 3500.3:2021, council LPOD and OSD policies, BoM IFD and ARR, DELWP 2019 flood guidelines</dd></div>
+        <div><dt>Methods</dt><dd>Rational method, Manning, Hazen-Williams, hydraulic grade line checks</dd></div>
+      </dl>
     </div>
-    <dl class="tools">
-      <div><dt>Software</dt><dd>AutoCAD, Civil 3D, OSD4, STORM, Insite Water, Revit, Bluebeam and Excel calculation sheets.</dd></div>
-      <div><dt>Standards</dt><dd>AS/NZS 3500.3:2021, council LPOD and OSD policies, BoM IFD and ARR, DELWP 2019 flood guidelines, WSUD Engineering Procedures.</dd></div>
-      <div><dt>Methods</dt><dd>Rational method, Manning, Hazen-Williams and hydraulic grade line checks.</dd></div>
-    </dl>
   </div>
 </section>
 
-<section class="close band-ink" id="contact" aria-labelledby="contact-h">
+<section class="close" id="contact" aria-labelledby="contact-h" data-map>
+  <canvas class="close__survey" data-survey="close" aria-hidden="true"></canvas>
   <div class="container close__grid">
     <div>
-      <h2 id="contact-h">Plans tonight, a fixed fee within 24 hours.</h2>
-      <p class="lead">Fee and turnaround confirmed by email. Trial jobs are welcome.</p>
+      <h2 id="contact-h">What should I send?</h2>
+      <p class="lead">Plans tonight, a fixed fee within 24 hours. Trial jobs are welcome.</p>
       <p class="close__mail"><a href="mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry">hannah.civil.engineering@gmail.com</a></p>
     </div>
     <div id="process">
-      <h3>What to send</h3>
       <ul class="sendlist">
         <li>Architectural plans, PDF or DWG</li>
         <li>Feature and level survey, DWG</li>
@@ -557,52 +572,59 @@
 </section>
 </main>
 
-<footer class="mast">
-  <div class="container">
-    <p class="mast__word">Hannah Pham</p>
-    <ul class="mast__links">
+<footer class="colophon">
+  <div class="container colophon__row">
+    <p class="colophon__word">Hannah Pham</p>
+    <ul class="colophon__links">
       <li><a href="#work">Work</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#numbers">Record</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <p class="mast__legal">&copy; <span id="y">2026</span> Hannah Pham. Drawing excerpts are shown for portfolio purposes only and are not for construction. Projects were delivered within engineering teams and certified by the responsible engineers. Client names and title blocks have been removed.</p>
+    <p class="colophon__legal">&copy; <span id="y">2026</span> Hannah Pham. Drawing excerpts are shown for portfolio purposes only and are not for construction. Projects were delivered within engineering teams and certified by the responsible engineers. Client names and title blocks have been removed.</p>
   </div>
 </footer>
 
-<dialog class="case" id="case" aria-labelledby="case-title">
-  <div class="case__bar"><button type="button" class="btn btn--quiet" data-close>Close</button></div>
-  <div class="case__body" id="case-body"></div>
+<dialog class="entry entry--case" id="case" aria-labelledby="case-title">
+  <div class="case__bar"><button type="button" class="btn" data-close>Close</button></div>
+  <div id="case-body"></div>
 </dialog>
 
+<script src="assets/map.js" defer></script>
 <script>
 (() => {
-  const y = document.getElementById('y'); y.textContent = new Date().getFullYear();
-  // hero preview follows the row in hover or focus
-  const prev = document.getElementById('preview'), cap = document.getElementById('preview-cap');
-  document.querySelectorAll('.lead-index tbody tr').forEach((tr) => {
-    const show = () => {
-      document.querySelectorAll('.lead-index tbody tr').forEach((r) => r.removeAttribute('aria-current'));
-      tr.setAttribute('aria-current', 'true');
-      prev.src = tr.dataset.preview; prev.width = +tr.dataset.w; prev.height = +tr.dataset.h; prev.alt = tr.dataset.alt + ', drawing excerpt';
-      cap.textContent = tr.children[1].textContent;
-    };
-    tr.addEventListener('pointerenter', show); tr.addEventListener('focusin', show);
-  });
-  document.querySelector('.lead-index tbody tr').setAttribute('aria-current', 'true');
+  document.getElementById('y').textContent = new Date().getFullYear();
+  // the pit card follows the pins and the keys
+  const PITS = {"p3": {"label": "Pit 3", "kind": "Grated pit", "size": "450 × 450", "cl": "86.35", "il": "85.47", "depth": "0.88", "outlet": "100 mm to Pit 2"}, "p2": {"label": "Pit 2", "kind": "Grated pit", "size": "450 × 450", "cl": "86.10", "il": "85.04", "depth": "1.06", "outlet": "150 mm to Pit 1"}, "p1": {"label": "Pit 1", "kind": "Junction pit", "size": "600 × 900", "cl": "86.00", "il": "84.94", "depth": "1.06", "outlet": "150 mm to the OSD"}, "pa": {"label": "Pit A", "kind": "Council side-entry pit", "size": "existing", "cl": "85.95", "il": "84.75", "depth": "1.20", "outlet": "Legal point of discharge"}};
+  const order = Object.keys(PITS);
+  const pins = document.querySelectorAll('.pin');
+  const set = (id) => {
+    const p = PITS[id]; if (!p) return;
+    pins.forEach((b) => b.toggleAttribute('aria-current', b.dataset.pit === id));
+    for (const [k, v] of [['kind', p.kind], ['size', p.size], ['il', p.il], ['label', p.label], ['cl', p.cl], ['depth', p.depth], ['out', p.outlet]])
+      document.getElementById('pit-' + k).textContent = v;
+  };
+  pins.forEach((b) => { b.addEventListener('click', () => set(b.dataset.pit)); b.addEventListener('pointerenter', () => set(b.dataset.pit)); });
+  document.querySelectorAll('.key[data-step]').forEach((k) => k.addEventListener('click', () => {
+    const cur = document.querySelector('.pin[aria-current]')?.dataset.pit || 'p1';
+    set(order[(order.indexOf(cur) + Number(k.dataset.step) + order.length) % order.length]);
+  }));
+  // pins land once, in order, when the map is in view
+  const hero = document.querySelector('.hero');
+  new IntersectionObserver((es, io) => es.forEach((en) => { if (en.isIntersecting) { hero.classList.add('is-in'); io.disconnect(); } })).observe(hero);
   // filters
-  const chips = document.querySelectorAll('.chip');
-  chips.forEach((c) => c.addEventListener('click', () => {
-    chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
+  const segs = document.querySelectorAll('.seg button');
+  segs.forEach((c) => c.addEventListener('click', () => {
+    segs.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
     document.querySelectorAll('.work').forEach((w) => { w.hidden = !(c.dataset.cat === 'All' || w.dataset.cat === c.dataset.cat); });
   }));
-  // project dialog with a link per project (#p-id)
+  // the project entry, one link per project (#p-id)
   const dlg = document.getElementById('case'), body = document.getElementById('case-body');
   const open = (id) => {
     const t = document.querySelector(`#p-${CSS.escape(id)} template`); if (!t) return;
     body.replaceChildren(t.content.cloneNode(true));
-    body.querySelector('.case__title').id = 'case-title';
-    const fig = body.querySelector('.case__fig');
+    body.querySelector('.entry__title').id = 'case-title';
+    const fig = body.querySelector('.entry__fig');
     fig.addEventListener('click', () => fig.classList.toggle('is-zoomed'));
     if (!dlg.open) dlg.showModal();
     if (location.hash !== '#p-' + id) history.replaceState(null, '', '#p-' + id);
