@@ -111,7 +111,7 @@ def chart():
       {grid}<polygon class="chart__area" points="{area}"/><polyline class="chart__series" points="{pts}"/>{marks}</svg>'''
 
 council_rows = "\n".join(f'<tr><th scope="row">{c}<span class="bar" style="--w:{n/COUNCILS[0][1]*100:.0f}%" aria-hidden="true"></span></th><td class="num">{n}</td></tr>' for c, n in COUNCILS)
-case = byid["townhouses-32u-raingarden"]; cw, ch = size("townhouses-32u-raingarden.jpg")
+case = byid["4u-osd-endorsed"]; cw, ch = size("4u-osd-endorsed-case.jpg")
 SHAPES = ["disc", "diamond", "triangle", "disc", "diamond", "triangle"]
 
 SERVICES = [
@@ -257,16 +257,16 @@ page = f'''<!doctype html>
   <div class="container">
     <div class="qa__head">
       <h2 id="case-h">What does a finished job look like?</h2>
-      <p class="lead">Thirty-two townhouses in Hobsons Bay: every roof and paved area sent to a raingarden, a tank or permeable paving for the STORM assessment.</p>
+      <p class="lead">Four dwellings in Bayswater: detention held in pipes, pits and tanks, released through one orifice pit, and endorsed by council.</p>
     </div>
     <figure class="folded">
-      <a href="#p-townhouses-32u-raingarden" data-open="townhouses-32u-raingarden"><img src="assets/work/townhouses-32u-raingarden.jpg" width="{cw}" height="{ch}" loading="lazy" alt="WSUD site delineation for 32 townhouses: roof catchments, raingardens, tanks and permeable paving"></a>
+      <a href="#p-4u-osd-endorsed" data-open="4u-osd-endorsed"><img src="assets/work/4u-osd-endorsed-case.jpg" width="{cw}" height="{ch}" loading="lazy" alt="Drainage plan for four dwellings: detention pipes in red, numbered pits, rainwater tanks and the outlet to the council pit"></a>
     </figure>
     <dl class="facts">
-      <div><dt>Site</dt><dd><span class="num">4,941</span> m²</dd></div>
-      <div><dt>Roof to raingardens</dt><dd><span class="num">1,145.5</span> m²</dd></div>
-      <div><dt>Roof to rainwater tanks</dt><dd><span class="num">1,317.5</span> m²</dd></div>
-      <div><dt>Pervious and permeable</dt><dd><span class="num">1,430</span> m²</dd></div>
+      <div><dt>Site</dt><dd><span class="num">988</span> m²</dd></div>
+      <div><dt>Detention required</dt><dd><span class="num">20.81</span> m³</dd></div>
+      <div><dt>Detention provided</dt><dd><span class="num">20.90</span> m³</dd></div>
+      <div><dt>Discharge limit</dt><dd><span class="num">4.1</span> L/s</dd></div>
     </dl>
   </div>
 </section>
