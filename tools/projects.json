@@ -1,5 +1,87 @@
 [
  {
+  "id": "basement-house-main",
+  "sheets": [
+   [
+    "basement-house-main",
+    "Basement plan"
+   ],
+   [
+    "basement-house-main-ground",
+    "Ground floor plan"
+   ],
+   [
+    "basement-house-main-pump",
+    "Basement pump pit detail"
+   ],
+   [
+    "basement-house-main-tank",
+    "20,000 L pump tank detail"
+   ]
+  ],
+  "cat": "Specialist",
+  "title": "Large house with basement: two pump systems and a 20,000 L tank",
+  "loc": "Brighton · Bayside",
+  "blurb": "A 1,563 m² site with a basement, a ramp and a pool. The basement and ramp have their own pump pit, and a separate tank under the driveway holds the detention.",
+  "scope": [
+   "Basement pump pit: dual pumps at 3.0 L/s each, 3.0 m³ storage, with alarms",
+   "20,000 L pump tank under the driveway: dual pumps at 7.26 L/s each",
+   "19.58 m³ detention provided against 17.87 m³ required",
+   "Orifice pit near the front boundary, then two 100 mm pipes to the kerb and channel",
+   "Overland flow path around the house and drains behind the retaining walls"
+  ],
+  "tags": [
+   "Basement",
+   "Pump",
+   "OSD",
+   "TPZ",
+   "2026"
+  ],
+  "brief": "The basement floor sits about 0.8 m below the design groundwater level, so it has to be fully waterproofed, and no groundwater may be sent to the council kerb and channel.",
+  "timing": "The revised construction set followed three days after the first construction issue."
+ },
+ {
+  "id": "basement-house-small",
+  "sheets": [
+   [
+    "basement-house-small",
+    "Basement plan"
+   ],
+   [
+    "basement-house-small-ground",
+    "Ground floor plan"
+   ],
+   [
+    "basement-house-small-pump",
+    "Basement pump pit detail"
+   ],
+   [
+    "basement-house-small-tank",
+    "13,000 L pump tank detail"
+   ]
+  ],
+  "cat": "Specialist",
+  "title": "House with basement: pump pit and 13,000 L pumped detention",
+  "loc": "Brighton · Bayside",
+  "blurb": "A 1,089 m² site with a basement ramp, a sunken courtyard and a lift. Low areas drain to a basement pump pit, and a separate tank in the front garden holds the detention.",
+  "scope": [
+   "Basement pump pit: dual pumps at 3.0 L/s each, 3.0 m³ storage, with alarms",
+   "13,000 L pump tank in the front garden: dual pumps at 5.04 L/s each",
+   "11.96 m³ detention provided against 11.17 m³ required",
+   "Orifice pit with a 64 mm orifice, then a gravity pipe to the kerb and channel",
+   "Pipes and pits set out with the tree protection zones shown on the plan"
+  ],
+  "tags": [
+   "Basement",
+   "Pump",
+   "OSD",
+   "TPZ",
+   "2026"
+  ],
+  "brief": "The basement floor sits about 0.8 m below the design groundwater level, so it has to be fully waterproofed, and no groundwater may be sent to the council kerb and channel.",
+  "timing": "The revised construction set followed three days after the first construction issue."
+ },
+ {
   "id": "hotel-basement",
   "sheets": [
    [
