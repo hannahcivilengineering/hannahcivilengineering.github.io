@@ -60,11 +60,18 @@ def rows():
     out = []
     for p in P:
         w, h = size(p["id"] + "_th.jpg")
-        W, H = size(p["id"] + ".jpg")
         chip = f'<span class="chip chip--green">{APPROVED[p["id"]]}</span>' if p["id"] in APPROVED else ""
         scope = "".join(f"<li>{e(s)}</li>" for s in p["scope"])
         facts = "".join(f"<dt>{lab}</dt><dd>{e(p[k])}</dd>" for k, lab in (("brief", "Requirement"), ("timing", "Timing")) if p.get(k))
         facts = f'<dl class="entry__facts">{facts}</dl>' if facts else ""
+        # "sheets": optional list of [file stem, label]; the first is the thumbnail drawing
+        sheets = p.get("sheets") or [[p["id"], ""]]
+        figs, links = "", ""
+        for f, lab in sheets:
+            W, H = size(f + ".jpg")
+            cap = f'<p class="entry__sheet">{e(lab)}</p>' if lab else ""
+            figs += f'{cap}<figure class="entry__fig"><img src="assets/work/{f}.jpg" width="{W}" height="{H}" alt="{e(p["title"])}, {e(lab.lower() or "drawing excerpt")}"></figure>'
+            links += f' <a href="assets/work/{f}.jpg">Open the {e(lab.lower() or "full drawing")}</a>'
         out.append(f'''<tr class="work" id="p-{p['id']}" data-cat="{e(p['cat'])}">
           <td class="work__pic"><a href="#p-{p['id']}" data-open="{p['id']}" aria-label="Open {e(p['title'])}"><img src="assets/work/{p['id']}_th.jpg" width="{w}" height="{h}" loading="lazy" alt=""></a></td>
           <th scope="row"><h3 class="work__title">{e(p['title'])}</h3>{chip}</th>
@@ -73,13 +80,13 @@ def rows():
             <template>
               <div class="entry__head"><span>{e(p['place'])}, {e(p['council'])}</span><span>{e(p['cat'])}</span></div>
               <div class="entry__body">
-                <figure class="entry__fig"><img src="assets/work/{p['id']}.jpg" width="{W}" height="{H}" alt="{e(p['title'])}, drawing excerpt"></figure>
+                <div class="entry__figs">{figs}</div>
                 <div class="entry__text">
                   <h3 class="entry__title">{e(p['title'])}</h3>
                   <p>{e(p['blurb'])}</p>
                   {facts}
                   <ul class="entry__scope">{scope}</ul>
-                  <p class="entry__more"><a class="btn btn--primary" href="#enquiry" data-cta="case" data-like="{e(p['title'])}">Price a job like this</a> <a href="assets/work/{p['id']}.jpg">Open the full drawing</a></p>
+                  <p class="entry__more"><a class="btn btn--primary" href="#enquiry" data-cta="case" data-like="{e(p['title'])}">Price a job like this</a>{links}</p>
                 </div>
               </div>
             </template>
@@ -430,8 +437,7 @@ page = f'''<!doctype html>
     const t = document.querySelector(`#p-${{CSS.escape(id)}} template`); if (!t) return;
     body.replaceChildren(t.content.cloneNode(true));
     body.querySelector('.entry__title').id = 'case-title';
-    const fig = body.querySelector('.entry__fig');
-    fig.addEventListener('click', () => fig.classList.toggle('is-zoomed'));
+    body.querySelectorAll('.entry__fig').forEach((fig) => fig.addEventListener('click', () => fig.classList.toggle('is-zoomed')));
     if (!dlg.open) dlg.showModal();
     if (location.hash !== '#p-' + id) history.replaceState(null, '', '#p-' + id);
   }};

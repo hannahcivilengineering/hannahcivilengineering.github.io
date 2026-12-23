@@ -1,6 +1,16 @@
 [
  {
   "id": "basement-6u",
+  "sheets": [
+   [
+    "basement-6u",
+    "Basement plan"
+   ],
+   [
+    "basement-6u-ground",
+    "Ground floor plan"
+   ]
+  ],
   "cat": "Multi-unit",
   "title": "6 units over two basements: OSD and pump-out",
   "loc": "Pascoe Vale · Merri-bek",
