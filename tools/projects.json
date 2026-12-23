@@ -36,6 +36,39 @@
   "timing": "The construction set was issued within days of the updated survey arriving."
  },
  {
+  "id": "3u-music-wsud",
+  "sheets": [
+   [
+    "3u-music-wsud",
+    "WSUD plan"
+   ],
+   [
+    "3u-music-wsud-model",
+    "MUSIC model and results (by the modeller)"
+   ]
+  ],
+  "cat": "Multi-unit",
+  "title": "3 units: raingardens and tanks backed by a MUSIC model",
+  "loc": "Moe · Latrobe",
+  "blurb": "A 1,017 m² site where council wanted stormwater quality proven in MUSIC. Roof water goes to re-use tanks and the driveway drains to two small raingardens.",
+  "scope": [
+   "428 m² of roof to three rainwater tanks, each with 2,000 L kept for re-use",
+   "167 m² of driveway to two raingardens, 5 m² and 2 m²",
+   "Modelled reductions: suspended solids 81.7%, phosphorus 64.4%, nitrogen 59.2%, gross pollutants 95.2%",
+   "Raingarden section and maintenance schedule on the drawings",
+   "MUSIC model run by a specialist modeller, with the drainage and WSUD drawings prepared to match"
+  ],
+  "tags": [
+   "WSUD",
+   "MUSIC",
+   "Raingarden",
+   "RWT",
+   "2026"
+  ],
+  "brief": "Council asked how the development would meet best practice for stormwater treatment. It would not accept a Blue Factor report and required MUSIC.",
+  "timing": "The updated drawing set went back within three days of the final MUSIC results."
+ },
+ {
   "id": "basement-6u",
   "sheets": [
    [

@@ -70,8 +70,8 @@ def rows():
         for f, lab in sheets:
             W, H = size(f + ".jpg")
             cap = f'<p class="entry__sheet">{e(lab)}</p>' if lab else ""
-            figs += f'{cap}<figure class="entry__fig"><img src="assets/work/{f}.jpg" width="{W}" height="{H}" alt="{e(p["title"])}, {e(lab.lower() or "drawing excerpt")}"></figure>'
-            links += f' <a href="assets/work/{f}.jpg">Open the {e(lab.lower() or "full drawing")}</a>'
+            figs += f'{cap}<figure class="entry__fig"><img src="assets/work/{f}.jpg" width="{W}" height="{H}" alt="{e(p["title"])}, {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "drawing excerpt")}"></figure>'
+            links += f' <a href="assets/work/{f}.jpg">Open the {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "full drawing")}</a>'
         out.append(f'''<tr class="work" id="p-{p['id']}" data-cat="{e(p['cat'])}">
           <td class="work__pic"><a href="#p-{p['id']}" data-open="{p['id']}" aria-label="Open {e(p['title'])}"><img src="assets/work/{p['id']}_th.jpg" width="{w}" height="{h}" loading="lazy" alt=""></a></td>
           <th scope="row"><h3 class="work__title">{e(p['title'])}</h3>{chip}</th>
@@ -220,7 +220,7 @@ page = f'''<!doctype html>
   <div class="container">
     <div class="qa__head">
       <h2 id="work-h">Which jobs have you drawn?</h2>
-      <p class="lead">Twenty-eight, with the 2026 jobs first. Drawings are cropped from issued sets.</p>
+      <p class="lead">Twenty-nine, with the 2026 jobs first. Drawings are cropped from issued sets.</p>
     </div>
     <div class="seg" role="group" aria-label="Filter projects">
       <button type="button" aria-pressed="true" data-cat="All">All</button>
@@ -231,7 +231,7 @@ page = f'''<!doctype html>
     </div>
     <div class="sheet book">
       <table class="book__table">
-        <caption class="visually-hidden">Twenty-eight projects with drawing, title, place and scope</caption>
+        <caption class="visually-hidden">Twenty-nine projects with drawing, title, place and scope</caption>
         <thead><tr><th scope="col"><span class="visually-hidden">Drawing</span></th><th scope="col">Project</th><th scope="col">Where</th><th scope="col">Scope</th></tr></thead>
         <tbody>
 {rows()}
