@@ -107,7 +107,7 @@ def chart():
     pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
     area = f"{xs[0]:.1f},{H-B} " + pts + f" {xs[-1]:.1f},{H-B}"
     grid = "".join(f'<line class="chart__grid" x1="{L}" x2="{W-R}" y1="{T + (1 - v/mx)*(H-T-B):.1f}" y2="{T + (1 - v/mx)*(H-T-B):.1f}"/><text class="chart__axis" x="{L-12}" y="{T + (1 - v/mx)*(H-T-B)+5:.1f}" text-anchor="end">{v}</text>' for v in (0, 50, 100, 150, 200))
-    marks = "".join(f'<circle class="chart__pt{" chart__pt--now" if yr == 2026 else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{7 if yr == 2026 else 4.5}"/><text class="chart__val" x="{x:.1f}" y="{y-16:.1f}" text-anchor="middle">{n}</text><text class="chart__axis" x="{x:.1f}" y="{H-18}" text-anchor="middle">{yr}</text>' for (yr, n), x, y in zip(YEARS, xs, ys))
+    marks = "".join(f'<circle class="chart__pt{" chart__pt--now" if yr == 2026 else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{7 if yr == 2026 else 4.5}"/><text class="chart__val" x="{x + {2021: -20, 2024: 12}.get(yr, 0):.1f}" y="{y-16:.1f}" text-anchor="middle">{n}</text><text class="chart__axis" x="{x:.1f}" y="{H-18}" text-anchor="middle">{yr}</text>' for (yr, n), x, y in zip(YEARS, xs, ys))
     return f'''<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Chart: jobs opened per year, 2019 to 2026, rising from 8 to a peak of 202 in 2022 and 154 in 2026">
       {grid}<polygon class="chart__area" points="{area}"/><polyline class="chart__series" points="{pts}"/>{marks}</svg>'''
 

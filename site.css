@@ -188,6 +188,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .chart__pt { fill: var(--color-ink); }
 .chart__pt--now { fill: var(--color-accent); stroke: var(--color-ink); stroke-width: 2; }
 .chart__val { font: 500 22px var(--font-outlier); fill: var(--color-ink); }
+.chart__val { paint-order: stroke; stroke: var(--color-sheet); stroke-width: 8px; stroke-linejoin: round; }
 .chart__axis { font: 400 18px var(--font-outlier); fill: var(--color-muted); }
 .record__chart figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
 .record__table { padding: var(--space-lg); }
