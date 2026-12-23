@@ -96,19 +96,21 @@ def rows():
 
 # civil and drainage jobs per year: job folders of every client plus HP jobs on the Matrix civil list, 23 Dec 2026 (sum 986)
 YEARS = [(2019, 36), (2020, 88), (2021, 93), (2022, 257), (2023, 184), (2024, 88), (2025, 86), (2026, 154)]
+# the chart shows the running total; the caption must say so
+TOTALS = [(yr, sum(n for y, n in YEARS if y <= yr)) for yr, _ in YEARS]
 COUNCILS = [("Merri-bek", 42), ("Moonee Valley", 38), ("Darebin", 22), ("Hobsons Bay", 22), ("Manningham", 18), ("Hume", 17), ("Boroondara", 16), ("Maribyrnong", 14)]
 ALSO = ["Kingston", "Mornington Peninsula", "Glen Eira", "Latrobe", "Greater Geelong", "Brimbank", "Frankston", "Banyule", "Bayside", "Yarra Ranges", "Knox", "Monash", "Stonnington", "Greater Dandenong", "Yarra", "Wyndham", "Whittlesea", "Casey", "Surf Coast", "Whitehorse", "Melton", "Maroondah", "Mitchell", "Port Phillip", "Nillumbik", "Melbourne", "Cardinia", "Mount Alexander", "Loddon", "Mansfield", "Ballarat"]
 
 def chart():
     W, H, L, R, T, B = 1000, 380, 56, 28, 48, 52
-    mx = 300
+    mx = 1100
     xs = [L + i * (W - L - R) / (len(YEARS) - 1) for i in range(len(YEARS))]
-    ys = [T + (1 - n / mx) * (H - T - B) for _, n in YEARS]
+    ys = [T + (1 - n / mx) * (H - T - B) for _, n in TOTALS]
     pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
     area = f"{xs[0]:.1f},{H-B} " + pts + f" {xs[-1]:.1f},{H-B}"
-    grid = "".join(f'<line class="chart__grid" x1="{L}" x2="{W-R}" y1="{T + (1 - v/mx)*(H-T-B):.1f}" y2="{T + (1 - v/mx)*(H-T-B):.1f}"/><text class="chart__axis" x="{L-12}" y="{T + (1 - v/mx)*(H-T-B)+5:.1f}" text-anchor="end">{v}</text>' for v in (0, 100, 200, 300))
-    marks = "".join(f'<circle class="chart__pt{" chart__pt--now" if yr == 2026 else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{7 if yr == 2026 else 4.5}"/><text class="chart__val" x="{x + {2019: 14, 2021: -20, 2023: 16, 2024: 12}.get(yr, 0):.1f}" y="{y-16:.1f}" text-anchor="middle">{n}</text><text class="chart__axis" x="{x:.1f}" y="{H-18}" text-anchor="middle">{yr}</text>' for (yr, n), x, y in zip(YEARS, xs, ys))
-    return f'''<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Chart: jobs opened per year, 2019 to 2026, rising from 36 to a peak of 257 in 2022, then 154 in 2026">
+    grid = "".join(f'<line class="chart__grid" x1="{L}" x2="{W-R}" y1="{T + (1 - v/mx)*(H-T-B):.1f}" y2="{T + (1 - v/mx)*(H-T-B):.1f}"/><text class="chart__axis" x="{L-12}" y="{T + (1 - v/mx)*(H-T-B)+5:.1f}" text-anchor="end">{v}</text>' for v in (0, 250, 500, 750, 1000))
+    marks = "".join(f'<circle class="chart__pt{" chart__pt--now" if yr == 2026 else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{7 if yr == 2026 else 4.5}"/><text class="chart__val" x="{x + (14 if yr == 2019 else -12):.1f}" y="{y-16:.1f}" text-anchor="middle">{n}</text><text class="chart__axis" x="{x:.1f}" y="{H-18}" text-anchor="middle">{yr}</text>' for (yr, n), x, y in zip(TOTALS, xs, ys))
+    return f'''<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Chart: running total of jobs since 2019, from {TOTALS[0][1]} at the end of 2019 to {TOTALS[-1][1]} in 2026">
       {grid}<polygon class="chart__area" points="{area}"/><polyline class="chart__series" points="{pts}"/>{marks}</svg>'''
 
 council_rows = "\n".join(f'<tr><th scope="row">{c}<span class="bar" style="--w:{n/COUNCILS[0][1]*100:.0f}%" aria-hidden="true"></span></th><td class="num">{n}</td></tr>' for c, n in COUNCILS)
@@ -289,7 +291,7 @@ page = f'''<!doctype html>
     <div class="record__grid">
       <figure class="sheet record__chart">
         {chart()}
-        <figcaption>Jobs opened each year, 2019 to 2026.</figcaption>
+        <figcaption>Total jobs since 2019, added up year by year.</figcaption>
       </figure>
       <div class="sheet record__table">
         <table class="ruled">
