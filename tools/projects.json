@@ -53,6 +53,37 @@
   "timing": "Drawings were ready for review about two weeks after the go-ahead."
  },
  {
+  "id": "6u-modular-tank",
+  "sheets": [
+   [
+    "6u-modular-tank",
+    "Drainage plan"
+   ],
+   [
+    "6u-modular-tank-detail",
+    "Detention tank detail"
+   ]
+  ],
+  "cat": "Multi-unit",
+  "title": "6 dwellings: modular detention tank under the driveway",
+  "loc": "Wantirna · Knox",
+  "blurb": "A 726 m² lot with the detention in a modular tank under the shared driveway. Council approved an earlier version with storage in oversized pipes, and the design was then revised to suit site conditions.",
+  "scope": [
+   "104 detention modules in a 7.8 × 3.2 m tank, wrapped in a PVC liner and geotextile",
+   "10.91 m³ detention provided against 10.60 m³ required",
+   "Orifice pit with a 49 mm opening, limiting discharge to 3.5 L/s",
+   "455 m² of roof directed to an 8,500 L underground tank for reuse"
+  ],
+  "tags": [
+   "OSD",
+   "Modular tank",
+   "RWT",
+   "2026"
+  ],
+  "brief": "The council discharge report limits the whole site to 3.5 L/s in a 5% AEP storm. The planning permit asks for detention that is easy to reach and maintain, with no net increase in stormwater leaving the site.",
+  "timing": "Go-ahead on a Saturday, with plans needed by Tuesday. The first set and computations went out on the Monday. Five council comments on the first design were answered the same day they arrived."
+ },
+ {
   "id": "worship-carpark-pump",
   "cat": "Commercial & Industrial",
   "title": "Place of worship: carpark drainage with pump pits",
