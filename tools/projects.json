@@ -1,5 +1,41 @@
 [
  {
+  "id": "hotel-basement",
+  "sheets": [
+   [
+    "hotel-basement",
+    "Basement plan"
+   ],
+   [
+    "hotel-basement-ground",
+    "Ground floor plan"
+   ],
+   [
+    "hotel-basement-elevation",
+    "West elevation (by the project architect)"
+   ]
+  ],
+  "cat": "Commercial & Industrial",
+  "title": "Ten-storey hotel: basement drainage and pumped detention",
+  "loc": "Cremorne · Yarra",
+  "blurb": "A 310 m² inner-city lot, built boundary to boundary over a basement. One underground tank below the basement floor holds both the detention and the reuse water.",
+  "scope": [
+   "Basement spoon drains and 100 mm pipes falling to a single pump tank",
+   "3.0 m³ detention provided against 2.65 m³ required, limiting discharge to 4.6 L/s",
+   "Dual submersible pumps and a rising main to a ground floor pit, then gravity to the council pit",
+   "Long section of the outfall past existing telecom conduits"
+  ],
+  "tags": [
+   "Basement",
+   "Pump",
+   "OSD",
+   "Hotel",
+   "2026"
+  ],
+  "brief": "Council asked for a long section of the outfall showing levels and clearances to existing services, and for site and impervious areas on the plans. The discharge to council has to run by gravity, so the pumped line stops at a pit inside the site.",
+  "timing": "The construction set was issued within days of the updated survey arriving."
+ },
+ {
   "id": "basement-6u",
   "sheets": [
    [
@@ -270,6 +306,16 @@
  },
  {
   "id": "pump-pit-dual",
+  "sheets": [
+   [
+    "pump-pit-dual",
+    "Pump pit detail"
+   ],
+   [
+    "pump-pit-dual-ground",
+    "Ground floor plan"
+   ]
+  ],
   "cat": "Specialist",
   "title": "6 units: OSD with dual-pump pit",
   "loc": "Camberwell · Boroondara",
@@ -288,6 +334,16 @@
  },
  {
   "id": "basement-3u",
+  "sheets": [
+   [
+    "basement-3u",
+    "Ground floor plan"
+   ],
+   [
+    "basement-3u-basement",
+    "Basement plan"
+   ]
+  ],
   "cat": "Specialist",
   "title": "3 units with basement: drainage & detention",
   "loc": "Burwood · Whitehorse",
@@ -470,6 +526,16 @@
  },
  {
   "id": "apartment-camberwell",
+  "sheets": [
+   [
+    "apartment-camberwell",
+    "Ground floor plan"
+   ],
+   [
+    "apartment-camberwell-basement",
+    "Basement plan"
+   ]
+  ],
   "cat": "Commercial & Industrial",
   "title": "Apartment building: siteworks & drainage",
   "loc": "Camberwell · Boroondara",
@@ -477,12 +543,14 @@
   "scope": [
    "Site drainage and OSD layout",
    "Specification and detail sheets",
-   "Revisions to council and client comments"
+   "Revisions to council and client comments",
+   "Basement strip drains, pits and a pumped rising main to ground level"
   ],
   "tags": [
    "Apartments",
    "OSD",
-   "Council RFI"
+   "Council RFI",
+   "Basement"
   ]
  },
  {
