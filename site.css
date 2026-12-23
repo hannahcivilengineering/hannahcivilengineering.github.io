@@ -289,14 +289,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 /* the project entry */
 .entry--case { width: min(1280px, calc(100% - 2 * var(--space-lg))); max-height: calc(100dvh - 2 * var(--space-lg)); padding: 0; border: 0; color: var(--color-ink); }
 .entry--case::backdrop { background: color-mix(in oklab, var(--color-ink) 64%, transparent); }
+html:has(dialog[open]) { overflow: hidden; }
+.entry--case[open] { display: flex; flex-direction: column; }
+.case__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; outline: none; }
+.entry--case .entry__head { position: sticky; top: 0; z-index: 1; align-items: center; min-height: 52px; }
 .case__bar { position: absolute; top: var(--space-2xs); right: var(--space-xs); z-index: var(--z-raised); }
 .case__bar .btn { min-height: 44px; }
 .entry__body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-xl); padding: var(--space-lg); }
-.entry__fig { margin: 0; overflow: auto; max-height: 74dvh; cursor: zoom-in; border-radius: 4px; box-shadow: 0 0 0 1px var(--color-rule); background: var(--color-sheet); }
+.entry__fig { margin: 0; overflow: hidden; cursor: zoom-in; border-radius: 4px; box-shadow: 0 0 0 1px var(--color-rule); background: var(--color-sheet); }
 .entry__fig img { width: 100%; }
 .entry__sheet { margin: 0 0 var(--space-xs); font-weight: 600; color: var(--color-ink); }
 .entry__fig + .entry__sheet { margin-top: var(--space-lg); }
-.entry__fig.is-zoomed { cursor: zoom-out; }
+.entry__fig.is-zoomed { overflow: auto; max-height: 74dvh; cursor: zoom-out; }
 .entry__fig.is-zoomed img { width: 220%; max-width: none; }
 .entry__title { margin-bottom: var(--space-md); }
 .entry__text p { color: var(--color-ink-2); }
@@ -307,6 +311,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .entry__scope li + li { margin-top: var(--space-xs); }
 .entry__more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-lg); }
 .entry--case .entry__head { padding-right: 120px; }
+
+/* the full drawing, over the project */
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-sheet); color: var(--color-ink); }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-xs) var(--space-sm); background: var(--color-ink); color: var(--color-paper-2); }
+.viewer__bar .btn { min-height: 44px; padding: 0 var(--space-md); }
+.viewer__title { flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-sm); }
+.viewer__pan { flex: 1 1 auto; min-height: 0; display: flex; overflow: auto; overscroll-behavior: contain; }
+.viewer__pan:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.viewer__pan img { flex: none; width: auto; height: auto; max-width: 100%; max-height: 100%; margin: auto; cursor: zoom-in; }
+.viewer__pan.is-zoomed img { width: max(200%, 1400px); max-width: none; max-height: none; cursor: zoom-out; }
 
 /* responsive */
 @media (max-width: 75rem) {

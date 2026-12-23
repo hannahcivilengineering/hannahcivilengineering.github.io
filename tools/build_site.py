@@ -71,7 +71,7 @@ def rows():
             W, H = size(f + ".jpg")
             cap = f'<p class="entry__sheet">{e(lab)}</p>' if lab else ""
             figs += f'{cap}<figure class="entry__fig"><img src="assets/work/{f}.jpg" width="{W}" height="{H}" alt="{e(p["title"])}, {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "drawing excerpt")}"></figure>'
-            links += f' <a href="assets/work/{f}.jpg">Open the {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "full drawing")}</a>'
+            links += f' <a href="assets/work/{f}.jpg" data-view>Open the {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "full drawing")}</a>'
         out.append(f'''<tr class="work" id="p-{p['id']}" data-cat="{e(p['cat'])}">
           <td class="work__pic"><a href="#p-{p['id']}" data-open="{p['id']}" aria-label="Open {e(p['title'])}"><img src="assets/work/{p['id']}_th.jpg" width="{w}" height="{h}" loading="lazy" alt=""></a></td>
           <th scope="row"><h3 class="work__title">{e(p['title'])}</h3>{chip}</th>
@@ -402,7 +402,16 @@ page = f'''<!doctype html>
 
 <dialog class="entry entry--case" id="case" aria-labelledby="case-title">
   <div class="case__bar"><button type="button" class="btn" data-close>Close</button></div>
-  <div id="case-body"></div>
+  <div class="case__scroll" id="case-body" tabindex="-1"></div>
+</dialog>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer__bar">
+    <button type="button" class="btn" data-back>Back to project</button>
+    <p class="viewer__title" id="viewer-title"></p>
+    <button type="button" class="btn" data-zoom aria-pressed="false">Zoom in</button>
+  </div>
+  <div class="viewer__pan" tabindex="0" role="region" aria-label="Drawing, scroll to move around"><img id="viewer-img" alt=""></div>
 </dialog>
 
 <script src="assets/map.js?v={ver("assets/map.js")}" defer></script>
@@ -442,6 +451,7 @@ page = f'''<!doctype html>
     body.querySelector('.entry__title').id = 'case-title';
     body.querySelectorAll('.entry__fig').forEach((fig) => fig.addEventListener('click', () => fig.classList.toggle('is-zoomed')));
     if (!dlg.open) dlg.showModal();
+    body.scrollTop = 0;
     if (location.hash !== '#p-' + id) history.replaceState(null, '', '#p-' + id);
   }};
   document.addEventListener('click', (ev) => {{
@@ -451,6 +461,29 @@ page = f'''<!doctype html>
   dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (ev) => {{ if (ev.target === dlg) dlg.close(); }});
   dlg.addEventListener('close', () => {{ if (location.hash.startsWith('#p-')) history.replaceState(null, '', '#work'); }});
+  // the full drawing opens over the project; the button, Esc and the browser back key all return to it
+  const view = document.getElementById('viewer'), pan = view.querySelector('.viewer__pan'), pic = document.getElementById('viewer-img'), zoomKey = view.querySelector('[data-zoom]');
+  const zoom = (on, fx = 0.5, fy = 0.5) => {{
+    pan.classList.toggle('is-zoomed', on);
+    zoomKey.setAttribute('aria-pressed', String(on));
+    zoomKey.textContent = on ? 'Zoom out' : 'Zoom in';
+    pan.scrollTo(on ? fx * pan.scrollWidth - pan.clientWidth / 2 : 0, on ? fy * pan.scrollHeight - pan.clientHeight / 2 : 0);
+  }};
+  body.addEventListener('click', (ev) => {{
+    const a = ev.target.closest('[data-view]'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const label = a.textContent.replace(/^Open the /, '');
+    pic.src = a.getAttribute('href');
+    pic.alt = body.querySelector('.entry__title').textContent + ', ' + label;
+    document.getElementById('viewer-title').textContent = label.charAt(0).toUpperCase() + label.slice(1);
+    view.showModal(); zoom(false);
+    history.pushState({{ view: true }}, '');
+  }});
+  view.querySelector('[data-back]').addEventListener('click', () => view.close());
+  zoomKey.addEventListener('click', () => zoom(!pan.classList.contains('is-zoomed')));
+  pic.addEventListener('click', (ev) => {{ const r = pic.getBoundingClientRect(); zoom(!pan.classList.contains('is-zoomed'), (ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height); }});
+  view.addEventListener('close', () => {{ pic.removeAttribute('src'); if (history.state && history.state.view) history.back(); }});
+  addEventListener('popstate', () => {{ if (view.open) view.close(); }});
   if (location.hash.startsWith('#p-')) open(location.hash.slice(3));
 }})();
 </script>
