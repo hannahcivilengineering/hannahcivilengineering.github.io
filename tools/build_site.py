@@ -94,20 +94,21 @@ def rows():
         </tr>''')
     return "\n".join(out)
 
-YEARS = [(2019, 8), (2020, 12), (2021, 29), (2022, 155), (2023, 125), (2024, 56), (2025, 58), (2026, 138)]
+# civil and drainage job folders per year, every client, recounted 23 Dec 2026 (sum 765)
+YEARS = [(2019, 8), (2020, 16), (2021, 30), (2022, 202), (2023, 181), (2024, 88), (2025, 86), (2026, 154)]
 COUNCILS = [("Merri-bek", 42), ("Moonee Valley", 38), ("Darebin", 22), ("Hobsons Bay", 22), ("Manningham", 18), ("Hume", 17), ("Boroondara", 16), ("Maribyrnong", 14)]
 ALSO = ["Kingston", "Mornington Peninsula", "Glen Eira", "Latrobe", "Greater Geelong", "Brimbank", "Frankston", "Banyule", "Bayside", "Yarra Ranges", "Knox", "Monash", "Stonnington", "Greater Dandenong", "Yarra", "Wyndham", "Whittlesea", "Casey", "Surf Coast", "Whitehorse", "Melton", "Maroondah", "Mitchell", "Port Phillip", "Nillumbik", "Melbourne", "Cardinia", "Mount Alexander", "Loddon", "Mansfield", "Ballarat"]
 
 def chart():
     W, H, L, R, T, B = 1000, 380, 56, 28, 48, 52
-    mx = 160
+    mx = 210
     xs = [L + i * (W - L - R) / (len(YEARS) - 1) for i in range(len(YEARS))]
     ys = [T + (1 - n / mx) * (H - T - B) for _, n in YEARS]
     pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
     area = f"{xs[0]:.1f},{H-B} " + pts + f" {xs[-1]:.1f},{H-B}"
-    grid = "".join(f'<line class="chart__grid" x1="{L}" x2="{W-R}" y1="{T + (1 - v/mx)*(H-T-B):.1f}" y2="{T + (1 - v/mx)*(H-T-B):.1f}"/><text class="chart__axis" x="{L-12}" y="{T + (1 - v/mx)*(H-T-B)+5:.1f}" text-anchor="end">{v}</text>' for v in (0, 50, 100, 150))
+    grid = "".join(f'<line class="chart__grid" x1="{L}" x2="{W-R}" y1="{T + (1 - v/mx)*(H-T-B):.1f}" y2="{T + (1 - v/mx)*(H-T-B):.1f}"/><text class="chart__axis" x="{L-12}" y="{T + (1 - v/mx)*(H-T-B)+5:.1f}" text-anchor="end">{v}</text>' for v in (0, 50, 100, 150, 200))
     marks = "".join(f'<circle class="chart__pt{" chart__pt--now" if yr == 2026 else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{7 if yr == 2026 else 4.5}"/><text class="chart__val" x="{x:.1f}" y="{y-16:.1f}" text-anchor="middle">{n}</text><text class="chart__axis" x="{x:.1f}" y="{H-18}" text-anchor="middle">{yr}</text>' for (yr, n), x, y in zip(YEARS, xs, ys))
-    return f'''<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Chart: jobs opened per year, 2019 to 2026, rising from 8 to a peak of 155 in 2022 and 138 in 2026">
+    return f'''<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Chart: jobs opened per year, 2019 to 2026, rising from 8 to a peak of 202 in 2022 and 154 in 2026">
       {grid}<polygon class="chart__area" points="{area}"/><polyline class="chart__series" points="{pts}"/>{marks}</svg>'''
 
 council_rows = "\n".join(f'<tr><th scope="row">{c}<span class="bar" style="--w:{n/COUNCILS[0][1]*100:.0f}%" aria-hidden="true"></span></th><td class="num">{n}</td></tr>' for c, n in COUNCILS)
@@ -132,7 +133,7 @@ page = f'''<!doctype html>
 <title>Hannah Pham, stormwater and civil drainage design in Victoria</title>
 <meta name="description" content="Civil drainage engineer preparing council-ready stormwater plans, OSD, WSUD, soakage and flood impact reports for Victorian developments.">
 <meta property="og:title" content="Hannah Pham, stormwater and civil drainage design">
-<meta property="og:description" content="580+ jobs since 2019 across 35+ Victorian council areas: drainage plans, OSD, WSUD, flood reports, roof drainage.">
+<meta property="og:description" content="760+ jobs since 2019 across 35+ Victorian council areas: drainage plans, OSD, WSUD, flood reports, roof drainage.">
 <meta property="og:image" content="assets/work/townhouses-32u-raingarden.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -206,7 +207,7 @@ page = f'''<!doctype html>
   <div class="container hero__base">
     <h1>Need a drainage plan for council?</h1>
     <div class="hero__side">
-      <p class="lead">Drainage, OSD, WSUD and flood reports: 580 jobs since 2019.</p>
+      <p class="lead">Drainage, OSD, WSUD and flood reports: 760 jobs since 2019.</p>
       <p class="hero__keys">
         <a class="btn btn--primary" href="#enquiry" data-cta="hero">Get a fixed fee</a>
         <a class="btn" href="{MAIL}" data-cta="hero-email">Email your plans</a>
@@ -280,7 +281,7 @@ page = f'''<!doctype html>
       <p class="lead">Counted from my own job folders, 2019 to 2026.</p>
     </div>
     <dl class="figures">
-      <div><dt>Jobs since 2019</dt><dd class="fig">580+</dd></div>
+      <div><dt>Jobs since 2019</dt><dd class="fig">760+</dd></div>
       <div><dt>Council areas</dt><dd class="fig">35+</dd></div>
       <div><dt>Council RFIs answered</dt><dd class="fig">100+</dd></div>
       <div><dt>Years on Australian drainage</dt><dd class="fig">7</dd></div>
