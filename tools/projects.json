@@ -1,5 +1,158 @@
 [
  {
+  "id": "basement-6u",
+  "cat": "Multi-unit",
+  "title": "6 units over two basements: OSD and pump-out",
+  "loc": "Pascoe Vale · Merri-bek",
+  "blurb": "A 1,300 m² site where both basements sit below the kerb outlet, so gravity detention and pumped drainage run side by side.",
+  "scope": [
+   "Two basement pump pits with rising mains and backflow prevention",
+   "8.37 m³ detention provided against 8.35 m³ required, in 375 mm pipes, pits and rainwater tanks",
+   "Orifice pit controlling discharge to the kerb and channel",
+   "Pipes and pits set out around tree protection zones"
+  ],
+  "tags": [
+   "Basement",
+   "Pump",
+   "OSD",
+   "TPZ",
+   "2026"
+  ]
+ },
+ {
+  "id": "worship-carpark-pump",
+  "cat": "Commercial & Industrial",
+  "title": "Place of worship: carpark drainage with pump pits",
+  "loc": "Mickleham · Hume",
+  "blurb": "A 1.2 ha site that falls away from the street, so carpark runoff is pumped back up to the council pit.",
+  "scope": [
+   "2,380 m² catchment drained to pump storage",
+   "Two large-diameter pump pits in series with rising mains",
+   "150 mm heavy duty concrete pavement with joint layout",
+   "Proposed surface levels and grades across the carpark"
+  ],
+  "tags": [
+   "Carpark",
+   "Pump",
+   "Pavement",
+   "2026"
+  ]
+ },
+ {
+  "id": "church-pavement",
+  "cat": "Commercial & Industrial",
+  "title": "Church redevelopment: drainage and asphalt pavement",
+  "loc": "Traralgon · Latrobe",
+  "blurb": "Drainage and pavement plan for a church, a refurbished shed and new parking on a 3,700 m² site.",
+  "scope": [
+   "Asphalt pavement over crushed rock, with design levels and grades",
+   "225 and 300 mm drains to an existing council pit",
+   "Spoon drain and inlet pit collecting the car park",
+   "Existing sewer, stormwater and overhead services shown on the plan"
+  ],
+  "tags": [
+   "Pavement",
+   "Carpark",
+   "Council pit",
+   "2026"
+  ]
+ },
+ {
+  "id": "warehouse-6",
+  "cat": "Commercial & Industrial",
+  "title": "Six warehouses: drainage and pavement",
+  "loc": "Traralgon East · Latrobe",
+  "blurb": "Stormwater and pavement plan for six warehouses with shared parking and driveways.",
+  "scope": [
+   "13 grated pits with Class D covers",
+   "Drains stepping up from 150 to 450 mm to the council pit",
+   "Suspended roof drainage along the boundary wall",
+   "150 mm concrete pavement with joint layout"
+  ],
+  "tags": [
+   "Industrial",
+   "Pavement",
+   "Pit schedule",
+   "2026"
+  ]
+ },
+ {
+  "id": "6u-pipe-storage",
+  "cat": "Multi-unit",
+  "title": "6 units on a narrow lot: detention in pipes",
+  "loc": "Altona North · Hobsons Bay",
+  "blurb": "A 663 m² lot where the detention sits in oversized pipes along the driveway.",
+  "scope": [
+   "5.57 m³ detention provided against 5.23 m³ required",
+   "375 mm pipes and four pits, with an orifice pit at the outlet",
+   "394 m² of roof directed to 12,000 L of rainwater storage",
+   "Discharge to the council drain in the street"
+  ],
+  "tags": [
+   "OSD",
+   "Pipe storage",
+   "RWT",
+   "2026"
+  ]
+ },
+ {
+  "id": "2u-flood-area",
+  "cat": "Multi-unit",
+  "title": "New dwelling behind an existing house, in a flood area",
+  "loc": "Coburg North · Merri-bek",
+  "blurb": "Second dwelling on a flood-affected lot, with floor levels set to the Melbourne Water conditions.",
+  "scope": [
+   "New dwelling floor at RL 67.32, 300 mm above the RL 67.02 flood level",
+   "2.05 m³ detention provided against 2.04 m³ required",
+   "Detention shared between a 300 mm pipe, two pits and the rainwater tank",
+   "Connection to an existing side-entry pit"
+  ],
+  "tags": [
+   "Flood",
+   "OSD",
+   "Melbourne Water",
+   "2026"
+  ]
+ },
+ {
+  "id": "2u-pump-osd",
+  "cat": "Specialist",
+  "title": "Dual occupancy: pumped detention to the kerb",
+  "loc": "Pascoe Vale · Merri-bek",
+  "blurb": "The lot falls away from the street, so each dwelling collects its stormwater in a pump pit and lifts it to the kerb.",
+  "scope": [
+   "One 1,800 mm dual-pump pit per dwelling",
+   "6.0 m³ provided in the wet wells against 2.75 m³ required",
+   "Rising mains to junction pits, then gravity to the kerb and channel",
+   "4,000 L rainwater tank for each dwelling"
+  ],
+  "tags": [
+   "Pump",
+   "OSD",
+   "Kerb outlet",
+   "2026"
+  ]
+ },
+ {
+  "id": "fia-gold-coast",
+  "cat": "Reports",
+  "title": "Flood Impact Assessment (Gold Coast)",
+  "loc": "Paradise Point · Gold Coast",
+  "blurb": "FIA for two attached villas on a storm-tide affected lot, written to the City Plan flood overlay code.",
+  "scope": [
+   "Habitable floors at RL 2.65, 300 mm above the RL 2.35 designated flood level",
+   "Probable maximum flood of RL 3.20 checked, with a first floor refuge at RL 5.75",
+   "Floodplain storage loss assessed",
+   "Flood emergency response plan"
+  ],
+  "tags": [
+   "FIA",
+   "Queensland",
+   "PMF",
+   "2026"
+  ]
+ },
+ {
   "id": "townhouses-32u-raingarden",
   "cat": "Multi-unit",
   "title": "32-townhouse development: WSUD site delineation",
