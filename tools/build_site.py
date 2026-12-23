@@ -407,7 +407,7 @@ page = f'''<!doctype html>
 
 <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
   <div class="viewer__bar">
-    <button type="button" class="btn" data-back>Back to project</button>
+    <button type="button" class="btn" data-back aria-label="Back to project">Back<span class="viewer__more"> to project</span></button>
     <p class="viewer__title" id="viewer-title"></p>
     <button type="button" class="btn" data-zoom aria-pressed="false">Zoom in</button>
   </div>

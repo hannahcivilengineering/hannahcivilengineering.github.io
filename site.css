@@ -235,6 +235,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .sendlist { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--color-accent-ink); }
 .sendlist li { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-accent-ink); font-weight: 500; }
 .close__after { margin-top: var(--space-lg); }
+.close__after:has(+ .sendlist) { margin-bottom: var(--space-sm); }
 
 /* the enquiry card on the tangerine band */
 .enquiry { position: relative; color: var(--color-ink); }
@@ -353,10 +354,17 @@ html:has(dialog[open]) { overflow: hidden; }
   .work__pic { grid-row: 1 / 4; width: auto; }
   .work__pic img { width: 120px; height: 76px; }
   .work__tags { width: auto; }
+  .entry__text { order: -1; }
 }
 @media (max-width: 40rem) {
-  .facts { grid-template-columns: minmax(0, 1fr); }
-  .facts > div { padding-left: 0; border-left: 0; }
+  .facts > div { padding-inline: 0; border-left: 0; }
+  .facts { column-gap: var(--space-md); }
+  .plate .pin[data-pit="p1"] { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%); }
+  .entry--case { width: calc(100% - 2 * var(--space-sm)); max-height: calc(100dvh - 2 * var(--space-sm)); }
+  .entry--case .entry__head { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding-right: 104px; }
+  .entry--case .entry__body { padding: var(--space-md); gap: var(--space-lg); }
+  .viewer__more { display: none; }
+  .viewer__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.25; }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .colophon__row { grid-template-columns: minmax(0, 1fr); }
 }
