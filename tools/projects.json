@@ -73,6 +73,39 @@
   "timing": "The updated drawing set went back within three days of the final MUSIC results."
  },
  {
+  "id": "subdivision-2lot",
+  "sheets": [
+   [
+    "subdivision-2lot",
+    "Drainage plan"
+   ],
+   [
+    "subdivision-2lot-tank",
+    "Detention tank detail"
+   ]
+  ],
+  "cat": "Specialist",
+  "title": "Two-lot subdivision: separate drainage for each lot",
+  "loc": "Traralgon · Latrobe",
+  "blurb": "A 957 m² site split into a front lot with the existing house and a rear lot on an access handle. Each lot has its own tank, pit and point of discharge, so no new easement is needed.",
+  "scope": [
+   "Lot 1 (443 m²) drains to the kerb and channel at the front",
+   "Lot 2 (514 m²) drains to the existing council drain at the rear",
+   "A 2,000 L slimline tank with an orifice outlet on each lot, kept clear of the easements",
+   "Lot 2 detention sized for a future house covering 60% of the lot, as the permit requires",
+   "Report explaining why two separate discharge points suit the site"
+  ],
+  "tags": [
+   "Subdivision",
+   "OSD",
+   "RWT",
+   "Easement",
+   "2026"
+  ],
+  "brief": "The planning permit asked for each lot to drain separately to its own legal point of discharge, with detention holding runoff to pre-development rates.",
+  "timing": "Review comments arrived on a Wednesday evening and the updated drawings and report went back by Friday morning."
+ },
+ {
   "id": "basement-6u",
   "sheets": [
    [
