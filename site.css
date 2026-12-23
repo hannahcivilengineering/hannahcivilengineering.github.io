@@ -9,8 +9,8 @@
 /* Hallmark · added #enquiry · the owner asked for an enquiry form wired to a sheet, email and Telegram; it posts to a real Apps Script endpoint and falls back to a prefilled email */
 /* Hallmark · dropped #process · the process link left the nav; the stages now sit in the contact close at #contact */
 /* Hallmark · reworded "Council-ready stormwater design for Victorian developments." to "Need a drainage plan for council?" · the Conversational FAQ shape opens on the visitor's question */
-@import url("./tokens.css?v=0a154e58");
-@import url("./base.css?v=ee0aea0a");
+@import url("./tokens.css?v=378e71c0");
+@import url("./base.css?v=92cfb7a9");
 
 :root {
   --nav-h: 72px;
@@ -292,6 +292,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .entry__fig.is-zoomed img { width: 220%; max-width: none; }
 .entry__title { margin-bottom: var(--space-md); }
 .entry__text p { color: var(--color-ink-2); }
+.entry__facts { margin: var(--space-md) 0 0; }
+.entry__facts dt { font-weight: 600; color: var(--color-ink); }
+.entry__facts dd { margin: 0 0 var(--space-sm); color: var(--color-ink-2); }
 .entry__scope { margin: var(--space-md) 0 0; padding-left: var(--space-lg); color: var(--color-ink-2); }
 .entry__scope li + li { margin-top: var(--space-xs); }
 .entry__more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-lg); }

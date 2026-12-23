@@ -63,6 +63,8 @@ def rows():
         W, H = size(p["id"] + ".jpg")
         chip = f'<span class="chip chip--green">{APPROVED[p["id"]]}</span>' if p["id"] in APPROVED else ""
         scope = "".join(f"<li>{e(s)}</li>" for s in p["scope"])
+        facts = "".join(f"<dt>{lab}</dt><dd>{e(p[k])}</dd>" for k, lab in (("brief", "Requirement"), ("timing", "Timing")) if p.get(k))
+        facts = f'<dl class="entry__facts">{facts}</dl>' if facts else ""
         out.append(f'''<tr class="work" id="p-{p['id']}" data-cat="{e(p['cat'])}">
           <td class="work__pic"><a href="#p-{p['id']}" data-open="{p['id']}" aria-label="Open {e(p['title'])}"><img src="assets/work/{p['id']}_th.jpg" width="{w}" height="{h}" loading="lazy" alt=""></a></td>
           <th scope="row"><h3 class="work__title">{e(p['title'])}</h3>{chip}</th>
@@ -75,6 +77,7 @@ def rows():
                 <div class="entry__text">
                   <h3 class="entry__title">{e(p['title'])}</h3>
                   <p>{e(p['blurb'])}</p>
+                  {facts}
                   <ul class="entry__scope">{scope}</ul>
                   <p class="entry__more"><a class="btn btn--primary" href="#enquiry" data-cta="case" data-like="{e(p['title'])}">Price a job like this</a> <a href="assets/work/{p['id']}.jpg">Open the full drawing</a></p>
                 </div>

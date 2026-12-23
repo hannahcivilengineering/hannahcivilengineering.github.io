@@ -8,7 +8,7 @@
   "scope": [
    "Two basement pump pits with rising mains and backflow prevention",
    "8.37 m³ detention provided against 8.35 m³ required, in 375 mm pipes, pits and rainwater tanks",
-   "Orifice pit controlling discharge to the kerb and channel",
+   "Orifice pit limiting discharge to 12.05 L/s",
    "Pipes and pits set out around tree protection zones"
   ],
   "tags": [
@@ -17,7 +17,9 @@
    "OSD",
    "TPZ",
    "2026"
-  ]
+  ],
+  "brief": "Council assesses the detention design before it will approve a connection. The basements need their own pumped system, and pipes and pits have to work around the tree protection zones.",
+  "timing": "When the architect changed the basement walls, the updated civil set went back within a day."
  },
  {
   "id": "worship-carpark-pump",
@@ -36,7 +38,9 @@
    "Pump",
    "Pavement",
    "2026"
-  ]
+  ],
+  "brief": "Runoff has to reach a council pit at the front of the site, uphill of the carpark. The pump wells are sized for a 10-year, two-hour storm: 29.88 m³ provided against 28.68 m³ required.",
+  "timing": "The client confirmed the council pit levels on a Friday and wanted the plans as soon as possible. Drawings and the pump pit detail went back over that weekend."
  },
  {
   "id": "church-pavement",
@@ -55,7 +59,9 @@
    "Carpark",
    "Council pit",
    "2026"
-  ]
+  ],
+  "brief": "The planning permit calls for a site drainage plan with levels and full computations for a 10% AEP storm, approved before any work starts. The existing 300 mm outlet pipe had to be shown to have enough capacity.",
+  "timing": "The reviewer’s comments arrived on a Saturday. The revised set went back on the Monday."
  },
  {
   "id": "warehouse-6",
@@ -74,7 +80,9 @@
    "Pavement",
    "Pit schedule",
    "2026"
-  ]
+  ],
+  "brief": "The planning permit calls for a drainage plan and computations for a 10% AEP storm, approved before any work starts. The design also allows for the rear of the site to be developed later.",
+  "timing": "A late question about detention was answered the next day, with updated drawings and a capacity check of the council drain."
  },
  {
   "id": "6u-pipe-storage",
@@ -93,7 +101,9 @@
    "Pipe storage",
    "RWT",
    "2026"
-  ]
+  ],
+  "brief": "A redesign, after council raised the risk of dwellings flooding in a high-intensity storm. The permit holds the 20% AEP discharge to the pre-development rate, with storage for a 10% AEP storm.",
+  "timing": "The client needed the redesign within the week, and the first set was drawn up by that Friday. A later council query on crossover levels was answered in under 90 minutes."
  },
  {
   "id": "2u-flood-area",
@@ -112,7 +122,9 @@
    "OSD",
    "Melbourne Water",
    "2026"
-  ]
+  ],
+  "brief": "Melbourne Water conditions: dwelling floors no lower than RL 67.32, garage no lower than RL 67.02, minimal fill, and setbacks kept clear for overland flow.",
+  "timing": "Drawings and computations were ready for review six days after the go-ahead."
  },
  {
   "id": "2u-pump-osd",
@@ -131,7 +143,9 @@
    "OSD",
    "Kerb outlet",
    "2026"
-  ]
+  ],
+  "brief": "Council nominated the kerb and channel as the discharge point and required detention, on a lot that falls to the rear. Permit conditions set dwelling floors no lower than RL 73.68, 300 mm above the flood level.",
+  "timing": "Drawings and computations were ready for review within a week of the architectural plans arriving."
  },
  {
   "id": "fia-gold-coast",
@@ -150,7 +164,9 @@
    "Queensland",
    "PMF",
    "2026"
-  ]
+  ],
+  "brief": "The report had to address the flood overlay code and safe refuge in an extreme flood. Council had no probable maximum flood model for the site and gave an estimated level of RL 3.20.",
+  "timing": "Report issued about two weeks after the go-ahead, including a response to the planner’s question on flood refuge."
  },
  {
   "id": "townhouses-32u-raingarden",
@@ -315,7 +331,9 @@
    "Multi-unit",
    "OSD",
    "Council pits"
-  ]
+  ],
+  "brief": "Two lots, each with its own legal point of discharge to a council pit in an easement. Council assesses the detention design before it will approve a connection.",
+  "timing": "Drawings were ready for review about two weeks after the go-ahead."
  },
  {
   "id": "2u-osd-kerb",
@@ -386,7 +404,9 @@
    "LSIO",
    "1% AEP",
    "Melbourne Water"
-  ]
+  ],
+  "brief": "Melbourne Water’s concerns had to be answered before the application could move ahead.",
+  "timing": "Requested on a Friday and issued the following Monday. A later design change was updated in three days."
  },
  {
   "id": "rural-dispersion",
