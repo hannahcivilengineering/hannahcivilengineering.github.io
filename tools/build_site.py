@@ -220,18 +220,20 @@ page = f'''<!doctype html>
   <div class="container">
     <div class="qa__head">
       <h2 id="work-h">Which jobs have you drawn?</h2>
-      <p class="lead">Thirty, with the 2026 jobs first. Drawings are cropped from issued sets.</p>
+      <p class="lead">Thirty-one, with the 2026 jobs first. Drawings are cropped from issued sets.</p>
     </div>
     <div class="seg" role="group" aria-label="Filter projects">
       <button type="button" aria-pressed="true" data-cat="All">All</button>
       <button type="button" aria-pressed="false" data-cat="Multi-unit">Multi-unit</button>
       <button type="button" aria-pressed="false" data-cat="Commercial &amp; Industrial">Commercial</button>
+      <button type="button" aria-pressed="false" data-cat="Subdivision">Subdivision</button>
+      <button type="button" aria-pressed="false" data-cat="Hydrant &amp; Hose Reel">Hydrant &amp; hose reel</button>
       <button type="button" aria-pressed="false" data-cat="Specialist">Specialist</button>
       <button type="button" aria-pressed="false" data-cat="Reports">Reports</button>
     </div>
     <div class="sheet book">
       <table class="book__table">
-        <caption class="visually-hidden">Thirty projects with drawing, title, place and scope</caption>
+        <caption class="visually-hidden">Thirty-one projects with drawing, title, place and scope</caption>
         <thead><tr><th scope="col"><span class="visually-hidden">Drawing</span></th><th scope="col">Project</th><th scope="col">Where</th><th scope="col">Scope</th></tr></thead>
         <tbody>
 {rows()}

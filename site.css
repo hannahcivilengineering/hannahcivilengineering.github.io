@@ -129,6 +129,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .seg button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .seg button:disabled { opacity: 0.55; cursor: not-allowed; }
 .seg button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-accent-ink); }
+@media (max-width: 900px) {
+  .seg { display: flex; gap: var(--space-xs); border: 0; border-radius: 0; overflow: visible; background: transparent; }
+  .seg button, .seg button:last-child { border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-paper-2); }
+  .seg button[aria-pressed="true"] { background: var(--color-accent); }
+}
 .sheet { background: var(--color-sheet); border-radius: 3px; box-shadow: var(--shadow-card); }
 .book { padding: var(--space-md) var(--space-lg) var(--space-lg); }
 .book__table { width: 100%; border-collapse: collapse; }

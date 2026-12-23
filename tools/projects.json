@@ -84,7 +84,7 @@
     "Detention tank detail"
    ]
   ],
-  "cat": "Specialist",
+  "cat": "Subdivision",
   "title": "Two-lot subdivision: separate drainage for each lot",
   "loc": "Traralgon · Latrobe",
   "blurb": "A 957 m² site split into a front lot with the existing house and a rear lot on an access handle. Each lot has its own tank, pit and point of discharge, so no new easement is needed.",
@@ -104,6 +104,39 @@
   ],
   "brief": "The planning permit asked for each lot to drain separately to its own legal point of discharge, with detention holding runoff to pre-development rates.",
   "timing": "Review comments arrived on a Wednesday evening and the updated drawings and report went back by Friday morning."
+ },
+ {
+  "id": "hydrant-hose-reel",
+  "sheets": [
+   [
+    "hydrant-hose-reel",
+    "Hydrant and hose reel plan"
+   ],
+   [
+    "hydrant-hose-reel-detail",
+    "Wall mounted hose reel detail"
+   ]
+  ],
+  "cat": "Hydrant & Hose Reel",
+  "title": "535 m² shed: fire hydrant and hose reel design",
+  "loc": "Hazelwood North · Latrobe",
+  "blurb": "A fire services plan and calculation report for a new steel shed. The calculations show the town main can do the job, so no on-site hydrant, pump or tank is proposed.",
+  "scope": [
+   "Existing street hydrant: 631 kPa calculated at 10 L/s, against 200 kPa required",
+   "Hydrant hose and spray run of 65 m to the far corner, within the 70 m allowed",
+   "One 36 m hose reel covering the whole shed, 624 kPa calculated against 220 kPa required",
+   "Hand calculations cross-checked in EPANET",
+   "Meter, backflow prevention and isolation valves shown on the plan, with a field flow test to confirm the street hydrant"
+  ],
+  "tags": [
+   "Hydrant",
+   "Hose reel",
+   "EPANET",
+   "AS 2419.1",
+   "AS 2441",
+   "2026"
+  ],
+  "brief": "The shed is over 500 m², so the building code calls for hydrant coverage and a fire hose reel."
  },
  {
   "id": "basement-6u",
