@@ -139,6 +139,20 @@
  },
  {
   "id": "8u-multiunit",
+  "sheets": [
+   [
+    "8u-multiunit",
+    "Drainage plan"
+   ],
+   [
+    "8u-multiunit-orifice1",
+    "Orifice pit detail, Units 1 to 4"
+   ],
+   [
+    "8u-multiunit-orifice2",
+    "Orifice pit detail, Units 5 to 8"
+   ]
+  ],
   "cat": "Multi-unit",
   "title": "8 units across two lots: split detention",
   "loc": "Glenroy · Merri-bek",
@@ -146,7 +160,7 @@
   "scope": [
    "8.38 m³ detention provided against 8.08 m³ required, split between Units 1 to 4 and Units 5 to 8",
    "Storage in 225 to 375 mm pipes, pits and eight rainwater tanks",
-   "Two orifice pits, one for each outlet",
+   "Two orifice pits: 69 mm opening for 8.31 L/s (Units 1 to 4) and 73 mm for 8.80 L/s (Units 5 to 8)",
    "Two council junction pits to be rebuilt to the Merri-bek standard drawing"
   ],
   "tags": [
