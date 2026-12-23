@@ -22,6 +22,27 @@
   "timing": "When the architect changed the basement walls, the updated civil set went back within a day."
  },
  {
+  "id": "8u-multiunit",
+  "cat": "Multi-unit",
+  "title": "8 units across two lots: split detention",
+  "loc": "Glenroy · Merri-bek",
+  "blurb": "A 1,862 m² site made of two back-to-back lots. Each lot has its own detention system and its own connection to a council pit in an easement.",
+  "scope": [
+   "8.38 m³ detention provided against 8.08 m³ required, split between Units 1 to 4 and Units 5 to 8",
+   "Storage in 225 to 375 mm pipes, pits and eight rainwater tanks",
+   "Two orifice pits, one for each outlet",
+   "Two council junction pits to be rebuilt to the Merri-bek standard drawing"
+  ],
+  "tags": [
+   "Multi-unit",
+   "OSD",
+   "Council pits",
+   "2026"
+  ],
+  "brief": "Two lots, each with its own legal point of discharge to a council pit in an easement. Council assesses the detention design before it will approve a connection.",
+  "timing": "Drawings were ready for review about two weeks after the go-ahead."
+ },
+ {
   "id": "worship-carpark-pump",
   "cat": "Commercial & Industrial",
   "title": "Place of worship: carpark drainage with pump pits",
@@ -315,25 +336,6 @@
    "STORM",
    "Townhouses"
   ]
- },
- {
-  "id": "8u-multiunit",
-  "cat": "Multi-unit",
-  "title": "8-unit development across two lots",
-  "loc": "Glenroy · Merri-bek",
-  "blurb": "Long, narrow, through-lot site with discharge to council pits at both street frontages.",
-  "scope": [
-   "Drainage layout across a combined two-lot site",
-   "Reconstructed junction pits in the council drain",
-   "Stormwater pit schedule and OSD summary per catchment"
-  ],
-  "tags": [
-   "Multi-unit",
-   "OSD",
-   "Council pits"
-  ],
-  "brief": "Two lots, each with its own legal point of discharge to a council pit in an easement. Council assesses the detention design before it will approve a connection.",
-  "timing": "Drawings were ready for review about two weeks after the go-ahead."
  },
  {
   "id": "2u-osd-kerb",

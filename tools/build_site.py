@@ -213,7 +213,7 @@ page = f'''<!doctype html>
   <div class="container">
     <div class="qa__head">
       <h2 id="work-h">Which jobs have you drawn?</h2>
-      <p class="lead">Twenty-six, with the 2026 jobs first. Drawings are cropped from issued sets with names, title blocks and street numbers removed.</p>
+      <p class="lead">Twenty-six, with the 2026 jobs first. Drawings are cropped from issued sets.</p>
     </div>
     <div class="seg" role="group" aria-label="Filter projects">
       <button type="button" aria-pressed="true" data-cat="All">All</button>
