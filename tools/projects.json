@@ -320,20 +320,30 @@
  },
  {
   "id": "4u-osd-endorsed",
+  "sheets": [
+   [
+    "4u-osd-endorsed",
+    "Drainage plan"
+   ],
+   [
+    "4u-osd-endorsed-orifice",
+    "Orifice pit detail"
+   ]
+  ],
   "cat": "Multi-unit",
   "title": "4-unit development: drainage & OSD (council endorsed)",
   "loc": "Bayswater · Knox City Council",
-  "blurb": "Full drainage and pavement plan, endorsed under the planning permit and issued for construction.",
+  "blurb": "Full drainage and pavement plan for four dwellings, issued for construction and then endorsed by council under the planning permit.",
   "scope": [
-   "Stormwater layout, pit schedule and OSD storage",
-   "Connection via easement drain to the legal point of discharge",
-   "Site-detail table checked against council requirements",
-   "Construction (C1) issue after council endorsement"
+   "20.90 m³ detention provided against 20.81 m³ required, in 450 and 600 mm pipes, pits and four rainwater tanks",
+   "Orifice pit with a 48 mm opening, limiting discharge to 4.1 L/s",
+   "4,500 L rainwater tank for each dwelling, 1,500 L of it for detention",
+   "Outlet from the orifice pit to the existing council pit"
   ],
   "tags": [
    "OSD",
-   "Pit schedule",
-   "Easement",
+   "Orifice pit",
+   "RWT",
    "Endorsed"
   ]
  },
