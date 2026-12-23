@@ -94,15 +94,19 @@ def rows():
         </tr>''')
     return "\n".join(out)
 
-# civil and drainage jobs per year: job folders of every client plus HP jobs on the Matrix civil list, 23 Dec 2026 (sum 986)
-YEARS = [(2019, 36), (2020, 88), (2021, 93), (2022, 257), (2023, 184), (2024, 88), (2025, 86), (2026, 154)]
+# civil and drainage jobs per year: job folders of every client plus HP jobs on the Matrix civil list, 23 Dec 2026 (sum 978, repeats and quote folders removed)
+YEARS = [(2019, 36), (2020, 88), (2021, 93), (2022, 257), (2023, 179), (2024, 88), (2025, 85), (2026, 152)]
 # the chart shows the running total; the caption must say so
 TOTALS = [(yr, sum(n for y, n in YEARS if y <= yr)) for yr, _ in YEARS]
-COUNCILS = [("Merri-bek", 42), ("Moonee Valley", 38), ("Darebin", 22), ("Hobsons Bay", 22), ("Manningham", 18), ("Hume", 17), ("Boroondara", 16), ("Maribyrnong", 14)]
-ALSO = ["Kingston", "Mornington Peninsula", "Glen Eira", "Latrobe", "Greater Geelong", "Brimbank", "Frankston", "Banyule", "Bayside", "Yarra Ranges", "Knox", "Monash", "Stonnington", "Greater Dandenong", "Yarra", "Wyndham", "Whittlesea", "Casey", "Surf Coast", "Whitehorse", "Melton", "Maroondah", "Mitchell", "Port Phillip", "Nillumbik", "Melbourne", "Cardinia", "Mount Alexander", "Loddon", "Mansfield", "Ballarat"]
+# council of every job, from the suburb in the folder name or in the job files; same job list as YEARS
+COUNCILS = [["Merri-bek", 71], ["Moonee Valley", 69], ["Whittlesea", 41], ["Wyndham", 40], ["Brimbank", 39], ["Darebin", 39], ["Hume", 39], ["Hobsons Bay", 38], ["Kingston", 35], ["Mornington Peninsula", 33], ["Manningham", 32], ["Greater Geelong", 31], ["Boroondara", 30], ["Knox", 28], ["Glen Eira", 27], ["Monash", 27], ["Yarra Ranges", 26], ["Melton", 25], ["Frankston", 24], ["Maribyrnong", 22], ["Whitehorse", 22], ["Banyule", 20], ["Greater Dandenong", 16], ["Maroondah", 16], ["Bayside", 15], ["Stonnington", 15], ["Casey", 14], ["Latrobe", 13], ["Yarra", 11], ["Mitchell", 8], ["Cardinia", 5], ["Greater Bendigo", 5], ["Macedon Ranges", 5], ["Port Phillip", 4], ["Surf Coast", 4], ["Ballarat", 3], ["East Gippsland", 3], ["Hepburn", 3], ["Moorabool", 3], ["Nillumbik", 3], ["Bass Coast", 2], ["Golden Plains", 2], ["Greater Shepparton", 2], ["Mansfield", 2], ["Melbourne", 2], ["Strathbogie", 2], ["Baw Baw", 1], ["Benalla", 1], ["Colac Otway", 1], ["Loddon", 1], ["Mount Alexander", 1], ["Moyne", 1], ["Murrindindi", 1], ["Warrnambool", 1], ["Wellington", 1]]
+INTERSTATE, UNRECORDED = 12, 41
+TOP = 8
+assert sum(n for _, n in COUNCILS) + INTERSTATE + UNRECORDED == sum(n for _, n in YEARS)
+ALSO = [c for c, _ in COUNCILS[TOP:]]
 
 def chart():
-    W, H, L, R, T, B = 1000, 380, 56, 28, 48, 52
+    W, H, L, R, T, B = 1000, 600, 56, 28, 48, 52
     mx = 1100
     xs = [L + i * (W - L - R) / (len(YEARS) - 1) for i in range(len(YEARS))]
     ys = [T + (1 - n / mx) * (H - T - B) for _, n in TOTALS]
@@ -113,7 +117,7 @@ def chart():
     return f'''<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Chart: running total of jobs since 2019, from {TOTALS[0][1]} at the end of 2019 to {TOTALS[-1][1]} in 2026">
       {grid}<polygon class="chart__area" points="{area}"/><polyline class="chart__series" points="{pts}"/>{marks}</svg>'''
 
-council_rows = "\n".join(f'<tr><th scope="row">{c}<span class="bar" style="--w:{n/COUNCILS[0][1]*100:.0f}%" aria-hidden="true"></span></th><td class="num">{n}</td></tr>' for c, n in COUNCILS)
+council_rows = "\n".join(f'<tr><th scope="row">{c}<span class="bar" style="--w:{n/COUNCILS[0][1]*100:.0f}%" aria-hidden="true"></span></th><td class="num">{n}</td></tr>' for c, n in COUNCILS[:TOP])
 case = byid["4u-osd-endorsed"]; cw, ch = size("4u-osd-endorsed-case.jpg")
 SHAPES = ["disc", "diamond", "triangle", "disc", "diamond", "triangle"]
 
@@ -135,7 +139,7 @@ page = f'''<!doctype html>
 <title>Hannah Pham, stormwater and civil drainage design in Victoria</title>
 <meta name="description" content="Civil drainage engineer preparing council-ready stormwater plans, OSD, WSUD, soakage and flood impact reports for Victorian developments.">
 <meta property="og:title" content="Hannah Pham, stormwater and civil drainage design">
-<meta property="og:description" content="980+ jobs since 2019 across 35+ Victorian council areas: drainage plans, OSD, WSUD, flood reports, roof drainage.">
+<meta property="og:description" content="970+ jobs since 2019 across 50+ Victorian council areas: drainage plans, OSD, WSUD, flood reports, roof drainage.">
 <meta property="og:image" content="assets/work/townhouses-32u-raingarden.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -209,7 +213,7 @@ page = f'''<!doctype html>
   <div class="container hero__base">
     <h1>Need a drainage plan for council?</h1>
     <div class="hero__side">
-      <p class="lead">Drainage, OSD, WSUD and flood reports: 980 jobs since 2019.</p>
+      <p class="lead">Drainage, OSD, WSUD and flood reports: more than 970 jobs since 2019.</p>
       <p class="hero__keys">
         <a class="btn btn--primary" href="#enquiry" data-cta="hero">Get a fixed fee</a>
         <a class="btn" href="{MAIL}" data-cta="hero-email">Email your plans</a>
@@ -283,23 +287,31 @@ page = f'''<!doctype html>
       <p class="lead">Counted from my own job folders and job lists, 2019 to 2026.</p>
     </div>
     <dl class="figures">
-      <div><dt>Jobs since 2019</dt><dd class="fig">980+</dd></div>
-      <div><dt>Council areas</dt><dd class="fig">35+</dd></div>
+      <div><dt>Jobs since 2019</dt><dd class="fig">970+</dd></div>
+      <div><dt>Council areas</dt><dd class="fig">50+</dd></div>
       <div><dt>Council RFIs answered</dt><dd class="fig">100+</dd></div>
       <div><dt>Years on Australian drainage</dt><dd class="fig">7</dd></div>
     </dl>
     <div class="record__grid">
-      <figure class="sheet record__chart">
+      <div class="sheet record__chart">
+      <figure>
         {chart()}
         <figcaption>Total jobs since 2019, added up year by year.</figcaption>
       </figure>
+      <p class="record__also">The other council areas: {", ".join(ALSO)}. Interstate: NSW, QLD, SA and the ACT.</p>
+      </div>
       <div class="sheet record__table">
         <table class="ruled">
           <caption class="visually-hidden">Council areas with the most jobs</caption>
           <thead><tr><th scope="col">Council area</th><th scope="col" class="num">Jobs</th></tr></thead>
           <tbody>{council_rows}</tbody>
+          <tfoot>
+            <tr><th scope="row">{len(ALSO)} other Victorian council areas</th><td class="num">{sum(n for _, n in COUNCILS[TOP:])}</td></tr>
+            <tr><th scope="row">Interstate</th><td class="num">{INTERSTATE}</td></tr>
+            <tr><th scope="row">Council not recorded</th><td class="num">{UNRECORDED}</td></tr>
+            <tr class="ruled__total"><th scope="row">All jobs since 2019</th><td class="num">{TOTALS[-1][1]}</td></tr>
+          </tfoot>
         </table>
-        <p class="record__also">Also in {", ".join(ALSO)}, and interstate in NSW and QLD.</p>
       </div>
     </div>
   </div>
