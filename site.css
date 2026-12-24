@@ -314,7 +314,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .entry__facts dd { margin: 0 0 var(--space-sm); color: var(--color-ink-2); }
 .entry__scope { margin: var(--space-md) 0 0; padding-left: var(--space-lg); color: var(--color-ink-2); }
 .entry__scope li + li { margin-top: var(--space-xs); }
-.entry__more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-lg); }
+.entry__more { display: flex; flex-direction: column; align-items: flex-start; margin-top: var(--space-lg); }
+.entry__more .btn { align-self: stretch; margin-bottom: var(--space-sm); }
+.entry__more a:not(.btn) { padding-block: var(--space-xs); line-height: 1.4; }
 .entry--case .entry__head { padding-right: 120px; }
 
 /* the full drawing, over the project */
