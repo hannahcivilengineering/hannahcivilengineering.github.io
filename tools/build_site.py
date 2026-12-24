@@ -317,6 +317,38 @@ page = f'''<!doctype html>
   </div>
 </section>
 
+<!-- word for word from Hannah's Upwork profile; source copy in 06 - TESTIMONIALS/upwork-reviews.md -->
+<section class="qa qa--reviews" id="reviews" aria-labelledby="reviews-h">
+  <div class="container">
+    <div class="qa__head">
+      <h2 id="reviews-h">What do clients say?</h2>
+      <p class="lead">Reviews from my Upwork clients, word for word. Every job they rated got 5.0. Huyen is my Vietnamese name.</p>
+    </div>
+    <div class="reviews">
+      <figure class="sheet review review--lead">
+        <p class="review__score">5.0 out of 5</p>
+        <blockquote><p>&ldquo;Hannah is really great to work with, has a good focus on detail. She is also happy to challenge items I suggest that may be incorrect. I find that as a good quality in an engineer&rdquo;</p></blockquote>
+        <figcaption>Stormwater design for a shed<span>Upwork client, August 2026</span></figcaption>
+      </figure>
+      <figure class="sheet review">
+        <p class="review__score">5.0 out of 5</p>
+        <blockquote><p>&ldquo;Fantastic work from Huyen, she is very professional&rdquo;</p></blockquote>
+        <figcaption>Verandah design plans<span>Upwork client, April 2026</span></figcaption>
+      </figure>
+      <figure class="sheet review">
+        <p class="review__score">5.0 out of 5</p>
+        <blockquote><p>&ldquo;Huyen is the best in the business&rdquo;</p></blockquote>
+        <figcaption>Drafting<span>Upwork client, April 2026</span></figcaption>
+      </figure>
+      <figure class="sheet review">
+        <p class="review__score">5.0 out of 5</p>
+        <blockquote><p>&ldquo;Number 1 draftsperson&rdquo;</p></blockquote>
+        <figcaption>Drafting<span>Upwork client, April 2026</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="qa qa--about" aria-labelledby="about-h">
   <div class="container qa__split">
     <div class="qa__head">
