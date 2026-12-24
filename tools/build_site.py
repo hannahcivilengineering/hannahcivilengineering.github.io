@@ -94,7 +94,7 @@ def rows():
         </tr>''')
     return "\n".join(out)
 
-# civil and drainage jobs per year: job folders of every client plus HP jobs on the Matrix civil list, 23 Dec 2026 (sum 978, repeats and quote folders removed)
+# civil and drainage jobs per year: job folders of every client plus own jobs on earlier team job lists, 23 Dec 2026 (sum 978, repeats and quote folders removed)
 YEARS = [(2019, 36), (2020, 88), (2021, 93), (2022, 257), (2023, 179), (2024, 88), (2025, 85), (2026, 152)]
 # the chart shows the running total; the caption must say so
 TOTALS = [(yr, sum(n for y, n in YEARS if y <= yr)) for yr, _ in YEARS]
