@@ -766,20 +766,69 @@
  },
  {
   "id": "box-gutter-roof",
+  "sheets": [
+   [
+    "box-gutter-roof",
+    "Roof level drainage plan"
+   ],
+   [
+    "box-gutter-roof-second",
+    "Second floor drainage plan"
+   ],
+   [
+    "box-gutter-roof-first",
+    "First floor drainage plan"
+   ],
+   [
+    "box-gutter-roof-ground",
+    "Ground floor drainage plan"
+   ],
+   [
+    "box-gutter-roof-details",
+    "Sump, rainwater head, planter and strip drain details"
+   ],
+   [
+    "box-gutter-roof-comp1",
+    "Computation: box gutter BG1"
+   ],
+   [
+    "box-gutter-roof-comp2",
+    "Computation: box gutter BG2"
+   ],
+   [
+    "box-gutter-roof-comp3",
+    "Computation: box gutter BG3"
+   ],
+   [
+    "box-gutter-roof-comp4",
+    "Computation: box gutter BG4"
+   ],
+   [
+    "box-gutter-roof-comp5",
+    "Computation: box gutter BG5"
+   ],
+   [
+    "box-gutter-roof-comp6",
+    "Computation: box gutter BG6"
+   ]
+  ],
   "cat": "Specialist",
   "title": "8 townhouses: box gutter & rainhead design",
   "loc": "Bayswater · Knox",
-  "blurb": "Roof drainage design for terraces and box gutters, with rainheads and overflow sizing.",
+  "blurb": "Full roof drainage set for a stepped row of eight: every level from the top roof down to the ground, with a calculation for each box gutter.",
   "scope": [
-   "First-floor roof drainage plan with catchment areas",
-   "Box gutter width, depth and fall",
-   "Rainhead and high-capacity overflow schedule",
-   "Downpipe sizing to AS/NZS 3500.3"
+   "Drainage plans for the roof, second floor, first floor and ground floor",
+   "Six box gutter types, 300 to 400 mm wide at 1:200 fall",
+   "Sumps with a high-capacity overflow on two types, rainwater heads on the other four",
+   "Terraces drained by strip drains, floor wastes and planter box outlets",
+   "Computation to AS/NZS 3500.3:2021 for each type: the 1 in 100 year storm at 187 mm/hr, up to 3.7 L/s at one downpipe"
   ],
   "tags": [
    "Roof drainage",
    "Box gutter",
-   "AS/NZS 3500.3"
+   "AS/NZS 3500.3",
+   "Computation",
+   "2024"
   ]
  },
  {
