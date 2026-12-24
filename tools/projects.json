@@ -948,5 +948,37 @@
    "Pavement",
    "Levels"
   ]
+ },
+ {
+  "id": "crossover-townhouses",
+  "sheets": [
+   [
+    "crossover-townhouses",
+    "Crossover plan"
+   ],
+   [
+    "crossover-townhouses-sections",
+    "Section details"
+   ]
+  ],
+  "cat": "Specialist",
+  "title": "5 townhouses: two new crossovers and one modified",
+  "loc": "Abbotsford · Yarra",
+  "blurb": "Crossover plan and sections for a corner site with garages on one street and a carpark on the other.",
+  "scope": [
+   "Two new 6.6 m wide crossovers, each serving two garages",
+   "Existing crossover narrowed to 3.0 m to suit the new carpark",
+   "Three sections with design and existing levels from the garage or carpark to the road",
+   "150 mm reinforced concrete to the council standard YSD601",
+   "Footpath regraded on both sides to 1 in 20 or flatter"
+  ],
+  "tags": [
+   "Crossover",
+   "Levels",
+   "Council standard",
+   "2025"
+  ],
+  "brief": "The new crossovers had to follow the council’s standard profile, and the existing one had to be made narrower.",
+  "timing": "The client’s comments on the first issue were answered with a revised set the next day."
  }
 ]
