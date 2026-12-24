@@ -17,6 +17,10 @@
    [
     "basement-house-main-tank",
     "20,000 L pump tank detail"
+   ],
+   [
+    "basement-house-3d",
+    "3D view by the project architect, this house on the left"
    ]
   ],
   "cat": "Specialist",
@@ -58,6 +62,10 @@
    [
     "basement-house-small-tank",
     "13,000 L pump tank detail"
+   ],
+   [
+    "basement-house-3d",
+    "3D view by the project architect, this house on the right"
    ]
   ],
   "cat": "Specialist",
