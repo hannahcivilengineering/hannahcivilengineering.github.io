@@ -1,5 +1,50 @@
 [
  {
+  "id": "roof-drainage-4bg",
+  "sheets": [
+   [
+    "roof-drainage-4bg",
+    "Roof drainage plan, box gutter schedule and sump details"
+   ],
+   [
+    "roof-drainage-4bg-comp1",
+    "Computation: box gutter BG1"
+   ],
+   [
+    "roof-drainage-4bg-comp2",
+    "Computation: box gutter BG2"
+   ],
+   [
+    "roof-drainage-4bg-comp3",
+    "Computation: box gutter BG3"
+   ],
+   [
+    "roof-drainage-4bg-comp4",
+    "Computation: box gutter BG4"
+   ]
+  ],
+  "cat": "Specialist",
+  "title": "Commercial building: roof drainage plan with box gutter computation",
+  "loc": "Brunswick East · Merri-bek",
+  "blurb": "Two parallel pitched roofs drained by four box gutters, each sized by its own calculation to AS/NZS 3500.3:2025.",
+  "scope": [
+   "Roof split into catchments, with rain blown onto the walls and slopes included",
+   "Four box gutters at 1:200 fall: two 600 mm wide and two 400 mm wide, 75 to 85 mm deep at the high point",
+   "Eight sumps, each with a 100 mm downpipe and a separate 100 mm overflow pipe",
+   "Designed for the 1 in 100 year storm at 187 mm/hr, up to 5.8 L/s at one sump",
+   "Full computation for every gutter: catchment, flow, gutter depth, sump depth and overflow"
+  ],
+  "tags": [
+   "Roof drainage",
+   "Box gutter",
+   "AS/NZS 3500.3",
+   "Computation",
+   "2026"
+  ],
+  "brief": "The client sent a new sump layout after the first design. The roof drainage and the calculations had to be updated to suit, with pipes suspended where possible so that fewer run under the concrete.",
+  "timing": "The new layout arrived on a Monday evening. The updated plan and computation were sent two days later."
+ },
+ {
   "id": "flood-smp-4villas",
   "sheets": [
    [

@@ -227,7 +227,7 @@ page = f'''<!doctype html>
   <div class="container">
     <div class="qa__head">
       <h2 id="work-h">Which jobs have you drawn?</h2>
-      <p class="lead">Thirty-four, with the 2026 jobs first. Drawings are cropped from issued sets.</p>
+      <p class="lead">Thirty-five, with the 2026 jobs first. Drawings are cropped from issued sets.</p>
     </div>
     <div class="seg" role="group" aria-label="Filter projects">
       <button type="button" aria-pressed="true" data-cat="All">All</button>
@@ -240,7 +240,7 @@ page = f'''<!doctype html>
     </div>
     <div class="sheet book">
       <table class="book__table">
-        <caption class="visually-hidden">Thirty-four projects with drawing, title, place and scope</caption>
+        <caption class="visually-hidden">Thirty-five projects with drawing, title, place and scope</caption>
         <thead><tr><th scope="col"><span class="visually-hidden">Drawing</span></th><th scope="col">Project</th><th scope="col">Where</th><th scope="col">Scope</th></tr></thead>
         <tbody>
 {rows()}
