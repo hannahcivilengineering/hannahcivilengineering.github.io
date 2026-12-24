@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=3022a6fb">
+<link rel="stylesheet" href="site.css?v=6a6fc9b1">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
@@ -975,11 +975,16 @@
 
 <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
   <div class="viewer__bar">
-    <button type="button" class="btn" data-back aria-label="Back to project">Back<span class="viewer__more"> to project</span></button>
+    <button type="button" class="btn" data-back aria-label="Back to project">Back<span class="viewer__more">to project</span></button>
     <p class="viewer__title" id="viewer-title"></p>
     <button type="button" class="btn" data-zoom aria-pressed="false">Zoom in</button>
   </div>
   <div class="viewer__pan" tabindex="0" role="region" aria-label="Drawing, scroll to move around"><img id="viewer-img" alt=""></div>
+  <div class="viewer__nav" id="viewer-nav">
+    <button type="button" class="btn" data-turn="-1" aria-label="Previous drawing">Prev</button>
+    <p class="viewer__count num" id="viewer-count" aria-live="polite"></p>
+    <button type="button" class="btn" data-turn="1" aria-label="Next drawing">Next</button>
+  </div>
 </dialog>
 
 <script src="assets/map.js?v=ff53a24f" defer></script>
@@ -1037,19 +1042,49 @@
     zoomKey.textContent = on ? 'Zoom out' : 'Zoom in';
     pan.scrollTo(on ? fx * pan.scrollWidth - pan.clientWidth / 2 : 0, on ? fy * pan.scrollHeight - pan.clientHeight / 2 : 0);
   };
-  body.addEventListener('click', (ev) => {
-    const a = ev.target.closest('[data-view]'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-    ev.preventDefault();
-    const label = a.textContent.replace(/^Open the /, '');
+  // the drawings of the open project: Prev and Next, the arrow keys, or a sideways swipe
+  let drawings = [], at = 0;
+  const show = (i) => {
+    at = (i + drawings.length) % drawings.length;
+    const a = drawings[at], label = a.textContent.replace(/^Open the /, '');
+    zoom(false);
     pic.src = a.getAttribute('href');
     pic.alt = body.querySelector('.entry__title').textContent + ', ' + label;
     document.getElementById('viewer-title').textContent = label.charAt(0).toUpperCase() + label.slice(1);
-    view.showModal(); zoom(false);
+    document.getElementById('viewer-count').textContent = (at + 1) + ' of ' + drawings.length;
+    document.getElementById('viewer-nav').hidden = drawings.length < 2;
+    if (drawings.length > 1) [1, -1].forEach((d) => { new Image().src = drawings[(at + d + drawings.length) % drawings.length].getAttribute('href'); });
+  };
+  const turn = (d) => { if (drawings.length > 1) show(at + d); };
+  view.querySelectorAll('[data-turn]').forEach((b) => b.addEventListener('click', () => turn(Number(b.dataset.turn))));
+  view.addEventListener('keydown', (ev) => {
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
+    if (!d || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    if (pan.classList.contains('is-zoomed')) pan.scrollBy(d * 160, 0); else turn(d);
+  });
+  // fitted: no scroll gesture, so a swipe never goes back a page; pinched: free to move around
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => pan.classList.toggle('is-pinched', visualViewport.scale > 1.01));
+  let from = null;
+  pan.addEventListener('touchstart', (ev) => { from = ev.touches.length === 1 && !pan.classList.contains('is-zoomed') && !(window.visualViewport && visualViewport.scale > 1.01) ? [ev.touches[0].clientX, ev.touches[0].clientY] : null; }, { passive: true });
+  pan.addEventListener('touchend', (ev) => {
+    if (!from) return;
+    const dx = ev.changedTouches[0].clientX - from[0], dy = ev.changedTouches[0].clientY - from[1]; from = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+    // a tap right after a swipe gets no click event in Chrome, so taps on the fitted drawing are read here
+    else if (ev.target === pic && ev.cancelable && Math.hypot(dx, dy) < 10) { ev.preventDefault(); zoomAt(ev.changedTouches[0]); }
+  });
+  body.addEventListener('click', (ev) => {
+    const a = ev.target.closest('[data-view]'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    drawings = [...body.querySelectorAll('[data-view]')];
+    view.showModal(); show(drawings.indexOf(a));
     history.pushState({ view: true }, '');
   });
   view.querySelector('[data-back]').addEventListener('click', () => view.close());
   zoomKey.addEventListener('click', () => zoom(!pan.classList.contains('is-zoomed')));
-  pic.addEventListener('click', (ev) => { const r = pic.getBoundingClientRect(); zoom(!pan.classList.contains('is-zoomed'), (ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height); });
+  const zoomAt = (pt) => { const r = pic.getBoundingClientRect(); zoom(!pan.classList.contains('is-zoomed'), (pt.clientX - r.left) / r.width, (pt.clientY - r.top) / r.height); };
+  pic.addEventListener('click', zoomAt);
   view.addEventListener('close', () => { pic.removeAttribute('src'); if (history.state && history.state.view) history.back(); });
   addEventListener('popstate', () => { if (view.open) view.close(); });
   if (location.hash.startsWith('#p-')) open(location.hash.slice(3));
