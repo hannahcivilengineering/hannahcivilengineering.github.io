@@ -304,6 +304,110 @@
   "timing": "The new layout arrived on a Monday evening. The updated plan and computation were sent two days later."
  },
  {
+  "id": "soakage-2u-approved",
+  "sheets": [
+   [
+    "soakage-2u-approved",
+    "Drainage plan"
+   ],
+   [
+    "soakage-2u-approved-tank",
+    "Soakage tank section"
+   ],
+   [
+    "soakage-2u-approved-comp",
+    "Soakage computation"
+   ]
+  ],
+  "cat": "Specialist",
+  "title": "Dual occupancy: soakage tank under the front yard (council approved)",
+  "loc": "Capel Sound · Mornington Peninsula",
+  "blurb": "All stormwater from two dwellings soaks into sandy soil through one tank between the driveways.",
+  "scope": [
+   "Soakage tank 6.85 x 2.45 x 1.31 m, 22.0 m³",
+   "Sized for the 1% AEP storm, with 113% of the storage needed",
+   "Empties in 8 hours, under the 12-hour limit",
+   "Six pits, with silt traps ahead of the tank",
+   "3,000 L and 4,000 L rainwater tanks"
+  ],
+  "tags": [
+   "Soakage",
+   "Council approved",
+   "1% AEP",
+   "2023"
+  ],
+  "brief": "The planning permit called for stormwater to be held on site and drained to a soakage system.",
+  "timing": "Council approved the plans two days after the revised set that answered its comments."
+ },
+ {
+  "id": "soakage-2dwellings",
+  "sheets": [
+   [
+    "soakage-2dwellings",
+    "Ground floor drainage plan"
+   ],
+   [
+    "soakage-2dwellings-tank",
+    "Soakage tank section"
+   ],
+   [
+    "soakage-2dwellings-comp",
+    "Soakage computation"
+   ]
+  ],
+  "cat": "Specialist",
+  "title": "2 dwellings on a sloping site: one soakage tank each",
+  "loc": "Sorrento · Mornington Peninsula",
+  "blurb": "Each dwelling drains to its own soakage tank at the low end of the site.",
+  "scope": [
+   "Two soakage tanks, 4.11 x 2.04 x 0.88 m each",
+   "Sized for the 1% AEP storm using the site percolation test",
+   "Each tank empties in about 1 hour",
+   "2,500 L rainwater tank under the deck for each dwelling"
+  ],
+  "tags": [
+   "Soakage",
+   "Sloping site",
+   "1% AEP",
+   "2023"
+  ],
+  "brief": "Council asked for the 1% AEP storm to be kept on the property, based on a soil percolation test."
+ },
+ {
+  "id": "soakage-foreshore",
+  "sheets": [
+   [
+    "soakage-foreshore",
+    "Drainage plan"
+   ],
+   [
+    "soakage-foreshore-tank",
+    "Soakage tank section"
+   ],
+   [
+    "soakage-foreshore-comp",
+    "Soakage computation"
+   ]
+  ],
+  "cat": "Specialist",
+  "title": "Beachfront house: soakage tank in dune sand",
+  "loc": "Carrum · Kingston",
+  "blurb": "Council has no drain on record near this lot, so the house drains to a soakage tank on the beach side.",
+  "scope": [
+   "Soakage tank 6.85 x 1.63 x 0.88 m, 9.8 m³",
+   "Sized for the 10% AEP storm, with 112% of the storage needed",
+   "Empties in 4 hours, under the 12-hour limit",
+   "2,500 L bladder rainwater tank and trench grates"
+  ],
+  "tags": [
+   "Soakage",
+   "Beachfront",
+   "10% AEP",
+   "2024"
+  ],
+  "brief": "Council set an on-site infiltration system as the point of discharge, subject to soil conditions."
+ },
+ {
   "id": "3u-music-wsud",
   "sheets": [
    [
