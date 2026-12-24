@@ -1,5 +1,39 @@
 [
  {
+  "id": "flood-smp-4villas",
+  "sheets": [
+   [
+    "flood-smp-4villas",
+    "Flood levels, from the Flood Impact Assessment"
+   ],
+   [
+    "flood-smp-4villas-plan",
+    "Concept drainage plan, from the Stormwater Management Plan"
+   ]
+  ],
+  "cat": "Reports",
+  "title": "4 villas over a basement: flood report and stormwater management plan",
+  "loc": "Mermaid Beach · Gold Coast",
+  "blurb": "Two reports for one development application on an 820 m² beachside site, where the design flood sits about 0.7 m above the ground and the basement is well below it.",
+  "scope": [
+   "Flood Impact Assessment: habitable floors at RL 4.31, above the RL 4.30 minimum (flood level RL 4.00 plus 300 mm)",
+   "Basement protected by a watertight concrete box and a flood barrier across the ramp",
+   "Flood emergency response plan for the residents",
+   "Stormwater Management Plan: 7.1 m³ detention with a two-stage outlet, holding the 1% AEP peak to the pre-development 45.5 L/s",
+   "Two lined bioretention basins, 18.8 m² in total, tested in a MUSIC model"
+  ],
+  "tags": [
+   "FIA",
+   "SMP",
+   "Queensland",
+   "Basement",
+   "MUSIC",
+   "2026"
+  ],
+  "brief": "The site is in the Gold Coast flood overlay, so the application needed a flood report. The stormwater plan answers the Healthy waters code on both flow and water quality.",
+  "timing": "Council's flood level certificate was dated a Friday, and the updated flood report was issued the following Monday."
+ },
+ {
   "id": "basement-house-main",
   "sheets": [
    [
