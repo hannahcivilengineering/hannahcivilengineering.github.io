@@ -67,10 +67,10 @@ def rows():
         # "sheets": optional list of [file stem, label]; the first is the thumbnail drawing
         sheets = p.get("sheets") or [[p["id"], ""]]
         figs, links = "", ""
-        for f, lab in sheets:
+        for n, (f, lab) in enumerate(sheets):
             W, H = size(f + ".jpg")
             cap = f'<p class="entry__sheet">{e(lab)}</p>' if lab else ""
-            figs += f'{cap}<figure class="entry__fig"><img src="assets/work/{f}.jpg" width="{W}" height="{H}" alt="{e(p["title"])}, {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "drawing excerpt")}"></figure>'
+            figs += f'{cap}<div class="entry__frame"><figure class="entry__fig"><img src="assets/work/{f}.jpg" width="{W}" height="{H}" alt="{e(p["title"])}, {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "drawing excerpt")}"></figure><button type="button" class="entry__full" data-full="{n}" aria-label="Full screen: {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "drawing")}" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>'
             links += f' <a href="assets/work/{f}.jpg" data-view>Open the {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "full drawing")}</a>'
         out.append(f'''<tr class="work" id="p-{p['id']}" data-cat="{e(p['cat'])}">
           <td class="work__pic"><a href="#p-{p['id']}" data-open="{p['id']}" aria-label="Open {e(p['title'])}"><img src="assets/work/{p['id']}_th.jpg" width="{w}" height="{h}" loading="lazy" alt=""></a></td>
@@ -521,10 +521,10 @@ page = f'''<!doctype html>
     else if (ev.target === pic && ev.cancelable && Math.hypot(dx, dy) < 10) {{ ev.preventDefault(); zoomAt(ev.changedTouches[0]); }}
   }});
   body.addEventListener('click', (ev) => {{
-    const a = ev.target.closest('[data-view]'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    const a = ev.target.closest('[data-view], [data-full]'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault();
     drawings = [...body.querySelectorAll('[data-view]')];
-    view.showModal(); show(drawings.indexOf(a));
+    view.showModal(); show(a.dataset.full ? Number(a.dataset.full) : drawings.indexOf(a));
     history.pushState({{ view: true }}, '');
   }});
   view.querySelector('[data-back]').addEventListener('click', () => view.close());

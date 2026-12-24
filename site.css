@@ -303,8 +303,24 @@ html:has(dialog[open]) { overflow: hidden; overscroll-behavior-x: none; }
 .entry__body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-xl); padding: var(--space-lg); }
 .entry__fig { margin: 0; overflow: hidden; cursor: zoom-in; border-radius: 4px; box-shadow: 0 0 0 1px var(--color-rule); background: var(--color-sheet); }
 .entry__fig img { width: 100%; }
+.entry__frame { position: relative; }
+.entry__full { position: absolute; top: var(--space-xs); right: var(--space-xs); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: var(--color-ink); color: var(--color-paper-2); cursor: pointer; }
+.entry__full svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.entry__full:hover { background: color-mix(in oklab, var(--color-ink) 82%, var(--color-paper-2)); }
+@media (hover: hover) and (pointer: fine) {
+  .entry__full { opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+  .entry__frame:hover .entry__full, .entry__full:focus-visible { opacity: 1; }
+}
 .entry__sheet { margin: 0 0 var(--space-xs); font-weight: 600; color: var(--color-ink); }
-.entry__fig + .entry__sheet { margin-top: var(--space-lg); }
+.entry__frame + .entry__sheet { margin-top: var(--space-lg); }
+/* touch screens: no hover, so the icon always shows, on the title row and clear of the drawing */
+@media not all and (hover: hover) and (pointer: fine) {
+  .entry__frame { display: flex; flex-direction: column; }
+  .entry__full { position: static; order: -1; align-self: flex-end; margin-bottom: 8px; }
+  .entry__sheet { display: flex; align-items: center; min-height: 44px; margin-bottom: 8px; padding-right: 56px; }
+  .entry__sheet + .entry__frame { margin-top: -52px; pointer-events: none; }
+  .entry__sheet + .entry__frame > * { pointer-events: auto; }
+}
 .entry__fig.is-zoomed { overflow: auto; max-height: 74dvh; cursor: zoom-out; }
 .entry__fig.is-zoomed img { width: 220%; max-width: none; }
 .entry__title { margin-bottom: var(--space-md); }
