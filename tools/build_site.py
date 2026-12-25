@@ -266,6 +266,26 @@ page = f'''<!doctype html>
         <p class="earth__note">Sample site, not a client’s. Volumes are in place, before bulking, topsoil strip and pavement depth.</p>
       </div>
     </div>
+    <article class="cpark" id="carpark" aria-labelledby="cpark-h">
+      <div class="cpark__head">
+        <h3 id="cpark-h">On a real job: a carpark graded into a garden swale</h3>
+        <p>A one-way loop with six bays and a bus bay, for an energy site in the Latrobe Valley. The bays, the bus bay and the aisle beside them fall into a planted swale instead of a row of pits. Compared with my first option, that saves two pits, about 40 m of pipe and 65 m³ of fill.</p>
+      </div>
+      <figure class="sheet cpark__sheet">
+        <div class="cpark__stage">
+          <canvas class="cpark__view" data-cp="view" role="img" aria-label="3D model of the carpark in rain. Water runs down the pavement into the swale and the kerb, through four new pits and their pipes, and out to an existing pit."></canvas>
+          <button type="button" class="rainkey rainkey--view" data-cp="key" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path class="rainkey__pause" d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z"/><path class="rainkey__play" d="M2.8 1.2v9.6L10.6 6z"/></svg><span class="rainkey__txt">Pause</span></button>
+        </div>
+        <p class="earth__key"><span class="cpark__con">Design contours, 50 mm apart</span><span class="cpark__pipe">New pipes, at design depth</span><span class="earth__fill cpark__water">Runoff</span></p>
+        <figcaption>Drag to turn it. Drawn from the design levels in the December 2026 preliminary set, not for construction. Cut and fill are to the finished surface, before pavement depth. Ground heights are exaggerated 8 times; buildings and vehicles are indicative.</figcaption>
+      </figure>
+      <dl class="facts cpark__facts">
+        <div><dt>New pavement</dt><dd><span class="num">1,730</span> m²</dd></div>
+        <div><dt>Cut and fill</dt><dd><span class="num">30</span> and <span class="num">19</span>&nbsp;m³</dd></div>
+        <div><dt>New pits and pipe</dt><dd><span class="num">4</span> and <span class="num">89</span>&nbsp;m</dd></div>
+        <div><dt>10% AEP peak flow</dt><dd><span class="num">81</span> L/s</dd></div>
+      </dl>
+    </article>
     <div class="earth__out">
       <h3>What you get</h3>
       <ul>
@@ -524,6 +544,8 @@ page = f'''<!doctype html>
 
 <script src="assets/map.js?v={ver("assets/map.js")}" defer></script>
 <script src="assets/rain.js?v={ver("assets/rain.js")}" defer></script>
+<script src="assets/carpark-data.js?v={ver("assets/carpark-data.js")}" defer></script>
+<script src="assets/carpark.js?v={ver("assets/carpark.js")}" defer></script>
 <script src="assets/earthworks.js?v={ver("assets/earthworks.js")}" defer></script>
 <script src="assets/enquiry.js?v={ver("assets/enquiry.js")}" defer></script>
 <script>

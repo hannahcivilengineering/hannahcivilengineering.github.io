@@ -12,6 +12,7 @@
 /* Hallmark · added #earthworks · the owner asked to highlight 3D civil, earthworks and site grading optimisation; a sample grading model with live volumes, marked as a sample */
 /* Hallmark · dropped mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry · the contact address moved to hannah@hannahcivil.com */
 /* Hallmark · added .rainkey and the rain on the sample lot · the owner asked for the roof to tank to pit water path to be animated; it can be paused and stays still under reduced motion */
+/* Hallmark · added #carpark · the owner asked for a real carpark job in 3D with rain, under the earthworks section; client, address and levels to datum are left out */
 @import url("./tokens.css?v=0a154e58");
 @import url("./base.css?v=ee0aea0a");
 
@@ -220,6 +221,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .earth__out ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: var(--gap-columns); }
 .earth__out li { break-inside: avoid; padding-bottom: var(--space-sm); }
 .earth__out p { margin: 0; }
+
+/* a real carpark in 3D, with rain */
+.cpark { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); scroll-margin-top: calc(var(--nav-h) + var(--space-md)); }
+.cpark__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; margin-bottom: var(--space-lg); }
+.cpark__head h3 { margin: 0; font: 600 var(--text-title)/1.2 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+.cpark__head p { margin: 0; color: var(--color-ink-2); }
+.cpark__sheet { margin: 0; padding: var(--space-lg); }
+.cpark__stage { position: relative; }
+.cpark__view { display: block; width: 100%; aspect-ratio: 2 / 1; cursor: grab; touch-action: pan-y; }
+.cpark__view:active { cursor: grabbing; }
+.rainkey--view { left: auto; right: 0; top: 0; transform: none; }
+.rainkey--view:active { transform: translateY(1px); }
+.cpark__sheet figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.earth__key .cpark__con::before { height: 0; border-radius: 0; border-top: 2px solid var(--color-accent); }
+.earth__key .cpark__pipe::before { height: 0; border-radius: 0; border-top: 2px dashed var(--color-ink); }
+.earth__key .cpark__water::before { background: var(--color-rain); }
+.cpark__facts dt { color: var(--color-ink-2); }
 
 /* the case on a sheet opened flat */
 .qa--case { background: var(--color-paper-3); padding-block: var(--section-gap-s); }
@@ -442,6 +460,7 @@ html:has(dialog[open]) { overflow: hidden; overscroll-behavior-x: none; }
   .enquiry__row { grid-template-columns: minmax(0, 1fr); }
   .earth, .earth__out { grid-template-columns: minmax(0, 1fr); }
   .earth__out { gap: var(--space-md); }
+  .cpark__head { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
   .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
@@ -463,6 +482,8 @@ html:has(dialog[open]) { overflow: hidden; overscroll-behavior-x: none; }
   .rainkey__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .earth__sheet { padding: var(--space-md); }
   .earth__view { aspect-ratio: 5 / 4; }
+  .cpark__sheet { padding: var(--space-md); }
+  .cpark__view { aspect-ratio: 4 / 3; }
   .earth__out ul { columns: 1; }
   .chart { overflow: visible; }
   .chart .chart__val { font-size: 34px; }
