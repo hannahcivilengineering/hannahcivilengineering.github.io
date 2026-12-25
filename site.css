@@ -13,6 +13,7 @@
 /* Hallmark · dropped mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry · the contact address moved to hannah@hannahcivil.com */
 /* Hallmark · added .rainkey and the rain on the sample lot · the owner asked for the roof to tank to pit water path to be animated; it can be paused and stays still under reduced motion */
 /* Hallmark · added #carpark · the owner asked for a real carpark job in 3D with rain, under the earthworks section; client, address and levels to datum are left out */
+/* Hallmark · added .floatkey · the owner asked for a quiet floating key to the form; it stays off while the hero, the form or the footer is on screen */
 @import url("./tokens.css?v=0a154e58");
 @import url("./base.css?v=ee0aea0a");
 
@@ -378,6 +379,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .colophon__links a:hover { border-bottom-color: var(--color-accent); }
 .colophon__legal { grid-column: 1 / -1; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); font-size: var(--text-sm); color: var(--color-muted); }
 
+/* the quiet corner key to the form */
+.floatkey { position: fixed; right: max(var(--space-lg), env(safe-area-inset-right)); bottom: max(var(--space-lg), env(safe-area-inset-bottom)); z-index: var(--z-sticky); display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); box-shadow: var(--shadow-card); color: var(--color-ink); font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none; visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), visibility 0s var(--dur-short); }
+.floatkey.is-on { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.floatkey svg { width: 12px; height: 12px; fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.floatkey__short { display: none; }
+.floatkey:hover { border-color: var(--color-ink); }
+.floatkey:active { transform: translateY(1px); }
+@media print { .floatkey { display: none; } }
+
 /* the project entry */
 .entry--case { width: min(1280px, calc(100% - 2 * var(--space-lg))); max-height: calc(100dvh - 2 * var(--space-lg)); padding: 0; border: 0; color: var(--color-ink); }
 .entry--case::backdrop { background: color-mix(in oklab, var(--color-ink) 64%, transparent); }
@@ -497,8 +507,11 @@ html:has(dialog[open]) { overflow: hidden; overscroll-behavior-x: none; }
   .viewer__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.25; }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .colophon__row { grid-template-columns: minmax(0, 1fr); }
+  .floatkey { right: max(var(--space-sm), env(safe-area-inset-right)); bottom: max(var(--space-sm), env(safe-area-inset-bottom)); padding: 0 var(--space-sm); }
+  .floatkey__long { display: none; }
+  .floatkey__short { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .hero .pin { opacity: 1; transition: none; }
-  .btn, .key, .seg button, .work, .masthead__links a, .close__mail a, .pin__mark { transition: none; }
+  .floatkey, .btn, .key, .seg button, .work, .masthead__links a, .close__mail a, .pin__mark { transition: none; }
 }

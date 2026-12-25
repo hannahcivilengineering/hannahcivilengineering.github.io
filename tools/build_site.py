@@ -523,6 +523,8 @@ page = f'''<!doctype html>
   </div>
 </footer>
 
+<a class="floatkey" href="#enquiry" data-cta="float" aria-label="Get a fixed fee"><span class="floatkey__long">Get a fixed fee</span><span class="floatkey__short">Fixed fee</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v8.6M2.4 6.6 6 10.2l3.6-3.6"/></svg></a>
+
 <dialog class="entry entry--case" id="case" aria-labelledby="case-title">
   <div class="case__bar"><button type="button" class="btn" data-close>Close</button></div>
   <div class="case__scroll" id="case-body" tabindex="-1"></div>
@@ -569,6 +571,10 @@ page = f'''<!doctype html>
   // pins land once, in order, when the map is in view
   const hero = document.querySelector('.hero');
   new IntersectionObserver((es, io) => es.forEach((en) => {{ if (en.isIntersecting) {{ hero.classList.add('is-in'); io.disconnect(); }} }})).observe(hero);
+  // the quiet corner key: after the hero, until the form or the footer is on screen
+  const corner = document.querySelector('.floatkey'), busy = new Set([hero]);
+  const watch = new IntersectionObserver((es) => {{ es.forEach((en) => busy[en.isIntersecting ? 'add' : 'delete'](en.target)); corner.classList.toggle('is-on', busy.size === 0); }});
+  [hero, document.getElementById('contact'), document.querySelector('.colophon')].forEach((n) => watch.observe(n));
   // filters
   const segs = document.querySelectorAll('.seg button');
   segs.forEach((c) => c.addEventListener('click', () => {{
