@@ -14,7 +14,7 @@ I'm a civil / drainage engineer (BEng Civil, 7+ years). I prepare council-ready 
 
 **Track record:** 970+ jobs from 2019 to 2026, across 50+ Victorian council areas plus NSW, QLD, SA and the ACT.
 
-📧 hannah.civil.engineering@gmail.com
+📧 hannah@hannahcivil.com
 
 ---
 

@@ -8,7 +8,7 @@
   const done = form.parentElement.querySelector('.enquiry__done');
   const endpoint = form.dataset.endpoint;
   const opened = Date.now();
-  const MAIL = 'hannah.civil.engineering@gmail.com';
+  const MAIL = 'hannah@hannahcivil.com';
   const card = document.getElementById('enquiry-card');
   let cta = 'direct';
 

@@ -9,7 +9,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 P = json.load(open(ROOT / "tools" / "projects.json", encoding="utf-8"))
 e = lambda s: html.escape(s, quote=True)
-MAIL = "mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry"
+MAIL = "mailto:hannah@hannahcivil.com?subject=Civil%20drainage%20enquiry"
 _ep = ROOT / "tools" / "form_endpoint.txt"
 FORM_ENDPOINT = _ep.read_text(encoding="utf-8").strip() if _ep.exists() else ""
 JOBS = ["2U to 4U units", "Townhouses, 5U+", "OSD only", "Basement or pump pit", "WSUD or raingarden", "Flood report", "Earthworks or grading", "Something else"]
@@ -428,7 +428,7 @@ page = f'''<!doctype html>
     </div>
     <div class="close__aside" id="process">
       <p class="close__alt">Rather send the plans straight away?</p>
-      <p class="close__mailkey"><a class="btn btn--ink" href="{MAIL}" data-cta="close-email">Email the plans</a> <span class="close__addr">hannah.civil.engineering@gmail.com</span></p>
+      <p class="close__mailkey"><a class="btn btn--ink" href="{MAIL}" data-cta="close-email">Email the plans</a> <span class="close__addr">hannah@hannahcivil.com</span></p>
       <p class="close__after">Useful to attach, by form reply or email:</p>
       <ul class="sendlist">
         <li>Architectural plans, PDF or DWG</li>
