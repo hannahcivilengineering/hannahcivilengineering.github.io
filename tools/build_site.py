@@ -166,7 +166,7 @@ page = f'''<!doctype html>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="wordmark" href="#top" aria-label="Hannah Pham, home">Hannah Pham</a>
+    <a class="wordmark" href="#top" aria-label="Hannah Civil, home">Hannah Civil</a>
     <a class="btn btn--primary masthead__act" href="#enquiry" data-cta="nav">Get a fixed fee</a>
   </div>
 </header>
@@ -482,7 +482,7 @@ page = f'''<!doctype html>
 
 <footer class="colophon">
   <div class="container colophon__row">
-    <p class="colophon__word">Hannah Pham</p>
+    <p class="colophon__word">Hannah Civil</p>
     <ul class="colophon__links">
       <li><a href="#work">Work</a></li>
       <li><a href="#services">Services</a></li>
