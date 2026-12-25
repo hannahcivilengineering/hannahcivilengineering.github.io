@@ -20,6 +20,10 @@
     cta = a.dataset.cta || 'link';
     const open = document.querySelector('dialog[open]');
     if (open) open.close();
+    if (a.dataset.job) {
+      const pick = [...form.querySelectorAll('[name="job"]')].find((r) => r.value === a.dataset.job);
+      if (pick) pick.checked = true;
+    }
     if (a.dataset.like) {
       const note = form.querySelector('[name="message"]');
       if (note && !note.value) note.value = 'Similar to: ' + a.dataset.like + '. ';

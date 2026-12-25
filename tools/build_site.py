@@ -12,7 +12,7 @@ e = lambda s: html.escape(s, quote=True)
 MAIL = "mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry"
 _ep = ROOT / "tools" / "form_endpoint.txt"
 FORM_ENDPOINT = _ep.read_text(encoding="utf-8").strip() if _ep.exists() else ""
-JOBS = ["2U to 4U units", "Townhouses, 5U+", "OSD only", "Basement or pump pit", "WSUD or raingarden", "Flood report", "Something else"]
+JOBS = ["2U to 4U units", "Townhouses, 5U+", "OSD only", "Basement or pump pit", "WSUD or raingarden", "Flood report", "Earthworks or grading", "Something else"]
 TIMES = ["This week", "Within 2 weeks", "Just pricing"]
 def chips(name, items, req=False):
     return "\n".join(f'<label class="pick"><input type="radio" name="{name}" value="{html.escape(v)}"{" required" if req and i == 0 else ""}><span>{html.escape(v)}</span></label>' for i, v in enumerate(items))
@@ -119,7 +119,7 @@ def chart():
 
 council_rows = "\n".join(f'<tr><th scope="row">{c}<span class="bar" style="--w:{n/COUNCILS[0][1]*100:.0f}%" aria-hidden="true"></span></th><td class="num">{n}</td></tr>' for c, n in COUNCILS[:TOP])
 case = byid["4u-osd-endorsed"]; cw, ch = size("4u-osd-endorsed-case.jpg")
-SHAPES = ["disc", "diamond", "triangle", "disc", "diamond", "triangle"]
+SHAPES = ["disc", "diamond", "triangle", "disc", "diamond", "triangle", "disc"]
 
 SERVICES = [
     ("The permit asks for an engineered drainage plan", "Layout, pit schedule, long-sections and computations to AS/NZS 3500.3."),
@@ -127,6 +127,7 @@ SERVICES = [
     ("No piped point of discharge", "A soakage pit or dispersion trench sized to the site."),
     ("The lot is in a flood overlay", "A Flood Impact Assessment for the Melbourne Water referral."),
     ("Council wants a WSUD response", "A STORM report with raingardens, tanks and treatment."),
+    ("The site has to be cut, filled or regraded", "A 3D design surface with cut and fill volumes, design levels and sections."),
     ("Roofs, crossovers and carparks", "Box gutters, charged pipes, levels, kerbs, permeable paving and a clean civil base drawing."),
 ]
 services = "\n".join(f'<li class="mark mark--{SHAPES[i]}"><b>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(SERVICES))
@@ -136,10 +137,10 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hannah Pham, stormwater and civil drainage design in Victoria</title>
-<meta name="description" content="Civil drainage engineer preparing council-ready stormwater plans, OSD, WSUD, soakage and flood impact reports for Victorian developments.">
+<title>Hannah Pham, stormwater, 3D earthworks and grading design in Victoria</title>
+<meta name="description" content="Civil drainage engineer preparing council-ready stormwater plans, OSD, WSUD, soakage and flood reports, plus 3D civil, earthworks and site grading optimisation, for Victorian developments.">
 <meta property="og:title" content="Hannah Pham, stormwater and civil drainage design">
-<meta property="og:description" content="970+ jobs since 2019 across 50+ Victorian council areas: drainage plans, OSD, WSUD, flood reports, roof drainage.">
+<meta property="og:description" content="970+ jobs since 2019 across 50+ Victorian council areas: drainage plans, OSD, WSUD, flood reports, roof drainage. Earthworks and grading modelled in 3D.">
 <meta property="og:image" content="assets/work/townhouses-32u-raingarden.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +155,7 @@ page = f'''<!doctype html>
   <div class="container masthead__row">
     <nav aria-label="Main">
       <ul class="masthead__links">
+        <li><a href="#earthworks">Earthworks</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#numbers">Record</a></li>
@@ -213,12 +215,53 @@ page = f'''<!doctype html>
   <div class="container hero__base">
     <h1>Need a drainage plan for council?</h1>
     <div class="hero__side">
-      <p class="lead">Drainage, OSD, WSUD and flood reports: more than 970 jobs since 2019.</p>
+      <p class="lead">Drainage, OSD, WSUD and flood reports: 970+ jobs since 2019. Earthworks and grading in 3D.</p>
       <p class="hero__keys">
         <a class="btn btn--primary" href="#enquiry" data-cta="hero">Get a fixed fee</a>
         <a class="btn" href="{MAIL}" data-cta="hero-email">Email your plans</a>
       </p>
       <p class="hero__note">One-minute form, fixed fee within 24 hours. The lot above is a sample.</p>
+    </div>
+  </div>
+</section>
+
+<section class="qa qa--earth" id="earthworks" aria-labelledby="earth-h">
+  <div class="container">
+    <div class="qa__head">
+      <h2 id="earth-h">3D civil, earthworks and site grading optimisation</h2>
+      <p class="lead">I model the ground in Civil 3D, then set the levels so the site drains and less soil has to be moved or carted. Try it on this sample lot.</p>
+    </div>
+    <div class="earth">
+      <figure class="sheet earth__sheet">
+        <canvas class="earth__view" data-ew="view" role="img" aria-label="3D model of a sample lot with a graded pad. Cut is orange, fill is blue."></canvas>
+        <p class="earth__key"><span class="earth__cut">Cut</span><span class="earth__fill">Fill</span><span class="earth__old">Existing ground</span></p>
+        <canvas class="earth__section" data-ew="section" role="img" aria-label="Section through the middle of the pad: existing ground dashed, design surface solid"></canvas>
+        <figcaption>Drag the model to turn it. The lower drawing is a section through the middle of the pad. Heights are exaggerated in both.</figcaption>
+      </figure>
+      <div class="earth__panel">
+        <label class="earth__set" for="ew-level"><span>Pad level</span><output class="num" for="ew-level"><span data-ew="level">52.050</span> m</output></label>
+        <input class="earth__range" id="ew-level" type="range" min="51.8" max="52.4" step="0.005" value="52.05">
+        <label class="earth__set" for="ew-fall"><span>Pad fall</span><output class="num" for="ew-fall" data-ew="fall">1 in 100</output></label>
+        <input class="earth__range" id="ew-fall" type="range" min="30" max="100" step="5" value="100">
+        <button class="btn btn--ink earth__balance" type="button" data-ew="balance">Balance cut and fill</button>
+        <dl class="earth__sums">
+          <div><dt>Cut</dt><dd><span data-ew="cut">169</span> m³</dd></div>
+          <div><dt>Fill</dt><dd><span data-ew="fill">100</span> m³</dd></div>
+          <div class="earth__net"><dt data-ew="netlabel">To cart away</dt><dd><span data-ew="net">69</span> m³</dd></div>
+        </dl>
+        <p class="earth__note">Sample site, not a client’s. Volumes are in place, before bulking, topsoil strip and pavement depth.</p>
+      </div>
+    </div>
+    <div class="earth__out">
+      <h3>What you get</h3>
+      <ul>
+        <li>Existing and design surfaces built from your survey</li>
+        <li>Design contours, spot levels and grades</li>
+        <li>Cut and fill plan with a volume table</li>
+        <li>Long sections and cross sections</li>
+        <li>Pits and pipes in 3D, checked against the new levels</li>
+      </ul>
+      <p><a class="btn btn--primary" href="#enquiry" data-cta="earthworks" data-job="Earthworks or grading">Price a grading job</a></p>
     </div>
   </div>
 </section>
@@ -355,9 +398,9 @@ page = f'''<!doctype html>
       <h2 id="about-h">Who answers the council RFIs?</h2>
       <p class="lead">Hannah Pham, BEng (Civil), seven years on Australian drainage.</p>
       <dl class="tools">
-        <div><dt>Software</dt><dd>AutoCAD, Civil 3D, OSD4, STORM, Insite Water, Revit, Bluebeam, Excel calculation sheets</dd></div>
+        <div><dt>Software</dt><dd>Civil 3D, AutoCAD, OSD4, STORM, Insite Water, Revit, Bluebeam, Excel calculation sheets</dd></div>
         <div><dt>Standards</dt><dd>AS/NZS 3500.3:2021, council LPOD and OSD policies, BoM IFD and ARR, DELWP 2019 flood guidelines</dd></div>
-        <div><dt>Methods</dt><dd>Rational method, Manning, Hazen-Williams, hydraulic grade line checks</dd></div>
+        <div><dt>Methods</dt><dd>Rational method, Manning, Hazen-Williams, hydraulic grade line checks, cut and fill by surface comparison</dd></div>
       </dl>
     </div>
     <div class="about__body">
@@ -466,6 +509,7 @@ page = f'''<!doctype html>
 </dialog>
 
 <script src="assets/map.js?v={ver("assets/map.js")}" defer></script>
+<script src="assets/earthworks.js?v={ver("assets/earthworks.js")}" defer></script>
 <script src="assets/enquiry.js?v={ver("assets/enquiry.js")}" defer></script>
 <script>
 (() => {{
