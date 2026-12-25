@@ -47,7 +47,7 @@ def plate_pins():
     out = []
     for i, (pid, label, shape, x, y, kind, sz, cl, il, dep, outlet) in enumerate(PITS):
         cur = ' aria-current="true"' if pid == "p1" else ""
-        flip = " pin--left" if x > 72 else ""
+        flip = {"p3": " pin--left", "pa": " pin--left", "p1": " pin--under"}.get(pid, "")  # tags stay clear of the pipes
         out.append(f'''<button type="button" class="pin pin--{shape}{flip}" style="--x:{x}; --y:{y}; --i:{i}" data-pit="{pid}"{cur} aria-label="{label}, invert out {il}">
             <span class="pin__mark" aria-hidden="true"></span><span class="pin__tag">{label} <span class="num">IL {il}</span></span></button>''')
     return "\n".join(out)
@@ -175,10 +175,11 @@ page = f'''<!doctype html>
 <section class="hero" data-map>
   <canvas class="hero__survey" data-survey="hero" aria-hidden="true"></canvas>
   <div class="container hero__field">
-    <figure class="plate" aria-label="Diagram: a sample two-unit drainage layout with four pits, OSD and the line to the council pit">
+    <figure class="plate" aria-label="Diagram: a sample two-unit drainage layout with four pits, OSD and the line to the council pit. Rain runs off each roof into its rainwater tank, and the full tank overflows to a pit.">
       <svg class="plate__svg" viewBox="0 0 100 70" aria-hidden="true">
         <defs>
           <pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" class="hatch"/></pattern>
+          <clipPath id="tank-2"><circle cx="54" cy="12" r="2.6"/></clipPath><clipPath id="tank-1"><circle cx="54" cy="38" r="2.6"/></clipPath>
         </defs>
         <rect class="road" x="-200" y="59" width="500" height="11"/>
         <line class="kerb" x1="-200" y1="60.5" x2="300" y2="60.5"/>
@@ -189,16 +190,25 @@ page = f'''<!doctype html>
         <rect class="drive" x="58" y="6" width="14" height="52"/>
         <rect class="unit" x="20" y="9" width="30" height="18"/>
         <rect class="unit" x="20" y="35" width="30" height="17"/>
-        <circle class="tank" cx="54" cy="12" r="2.2"/><circle class="tank" cx="54" cy="38" r="2.2"/><text class="plate__name plate__name--s" x="54" y="17.3">RWT</text><text class="plate__name plate__name--s" x="54" y="43.3">RWT</text>
-        <rect class="osd" x="75" y="49" width="8" height="7"/>
+                <rect class="osd" x="75" y="49" width="8" height="7"/>
         <polyline class="pipe" points="52,21 64,21 64,53 79,52.5 80,65"/>
-        <text class="plate__name" x="35" y="19">Unit 2</text>
-        <text class="plate__name" x="35" y="44.5">Unit 1</text>
+        <polyline class="pipe pipe--over" points="54,14.6 54,18 52,21"/><polyline class="pipe pipe--over" points="54,40.6 54,53 64,53"/>
+        <g class="rain__flow"></g>
+        <line class="inlet" x1="50" y1="12" x2="51.6" y2="12"/><line class="inlet" x1="50" y1="38" x2="51.6" y2="38"/>
+        <circle class="tank" cx="54" cy="12" r="2.6"/><circle class="tank" cx="54" cy="38" r="2.6"/>
+        <path class="tank__water" data-x="54" data-y="12" clip-path="url(#tank-2)" d="M51.4 9.4H56.6V14.6H51.4Z"/><path class="tank__water" data-x="54" data-y="38" clip-path="url(#tank-1)" d="M51.4 35.4H56.6V40.6H51.4Z"/>
+        <circle class="tank tank--rim" cx="54" cy="12" r="2.6"/><circle class="tank tank--rim" cx="54" cy="38" r="2.6"/>
+        <text class="plate__name plate__name--s tank__name" x="46.5" y="8.2">RWT</text><text class="plate__name plate__name--s tank__name" x="46.5" y="34.2">RWT</text>
+        <text class="plate__name plate__name--s" x="55.6" y="46.4" transform="rotate(90 55.6 46.4)">Overflow</text>
+        <g class="rain__sky"></g>
+        <text class="plate__name" x="28" y="19">Unit 2</text>
+        <text class="plate__name" x="28" y="44.5">Unit 1</text>
         <text class="plate__name plate__name--v" x="67.5" y="35" transform="rotate(90 67.5 35)">Driveway</text>
         <text class="plate__name" x="30" y="64">Street frontage</text>
         <text class="plate__name plate__name--s" x="79" y="47.5">OSD</text>
       </svg>
       {plate_pins()}
+      <button type="button" class="rainkey" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path class="rainkey__pause" d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z"/><path class="rainkey__play" d="M2.8 1.2v9.6L10.6 6z"/></svg><span class="rainkey__txt">Pause rain</span></button>
     </figure>
     <article class="entry entry--pit" aria-live="polite">
       <div class="entry__head"><span id="pit-kind">Junction pit</span><span id="pit-size">600 × 900</span></div>
@@ -513,6 +523,7 @@ page = f'''<!doctype html>
 </dialog>
 
 <script src="assets/map.js?v={ver("assets/map.js")}" defer></script>
+<script src="assets/rain.js?v={ver("assets/rain.js")}" defer></script>
 <script src="assets/earthworks.js?v={ver("assets/earthworks.js")}" defer></script>
 <script src="assets/enquiry.js?v={ver("assets/enquiry.js")}" defer></script>
 <script>

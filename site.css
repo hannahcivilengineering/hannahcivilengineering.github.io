@@ -10,6 +10,8 @@
 /* Hallmark · dropped #process · the process link left the nav; the stages now sit in the contact close at #contact */
 /* Hallmark · reworded "Council-ready stormwater design for Victorian developments." to "Need a drainage plan for council?" · the Conversational FAQ shape opens on the visitor's question */
 /* Hallmark · added #earthworks · the owner asked to highlight 3D civil, earthworks and site grading optimisation; a sample grading model with live volumes, marked as a sample */
+/* Hallmark · dropped mailto:hannah.civil.engineering@gmail.com?subject=Civil%20drainage%20enquiry · the contact address moved to hannah@hannahcivil.com */
+/* Hallmark · added .rainkey and the rain on the sample lot · the owner asked for the roof to tank to pit water path to be animated; it can be paused and stays still under reduced motion */
 @import url("./tokens.css?v=0a154e58");
 @import url("./base.css?v=ee0aea0a");
 
@@ -18,6 +20,8 @@
   --color-crease-dark: oklch(30% 0.02 60 / 0.07);
   --color-crease-light: oklch(99% 0.01 85 / 0.4);
   --color-road: oklch(90% 0.012 85);
+  --color-rain: oklch(56% 0.13 240);
+  --color-rain-ink: oklch(42% 0.11 240);
   --color-danger: oklch(52% 0.19 28);
   --color-danger-ink: oklch(45% 0.17 28);
 }
@@ -64,12 +68,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .drive { fill: var(--color-paper-3); stroke: var(--color-muted); stroke-width: 1px; stroke-dasharray: 5 4; }
 .unit { fill: url(#hatch); stroke: var(--color-ink); stroke-width: 1.5px; }
 .hatch { stroke: var(--color-ink); stroke-width: 0.7px; opacity: 0.4; }
-.tank { r: 1.8; fill: var(--color-paper-2); stroke: var(--color-water); stroke-width: 2px; }
+.tank { fill: var(--color-paper-2); stroke: var(--color-rain); stroke-width: 2px; }
+.tank--rim { fill: none; }
+.tank__water { fill: var(--color-rain); opacity: 0.7; }
+.inlet { stroke: var(--color-rain); stroke-width: 2px; }
+.wet { fill: none; stroke: var(--color-rain); stroke-width: 5px; stroke-linejoin: round; stroke-linecap: round; }
+.wet__run { fill: none; stroke: var(--color-paper-2); stroke-width: 2px; stroke-dasharray: 6 10; stroke-linejoin: round; }
+.wet--gutter { stroke-width: 4px; }
+.wet__run.wet--gutter { stroke-width: 1.5px; }
+.sheetflow { stroke: var(--color-rain); stroke-width: 1.5px; stroke-dasharray: 9 16; opacity: 0; }
+.drop { stroke: var(--color-rain); stroke-width: 1.6px; stroke-linecap: round; opacity: 0; }
+.ripple { fill: none; stroke: var(--color-rain); stroke-width: 1.2px; opacity: 0; }
 .osd { fill: var(--color-paper-2); stroke: var(--color-ink); stroke-width: 1.5px; stroke-dasharray: 5 3; }
 .pipe { fill: none; stroke: var(--color-ink); stroke-width: 2px; stroke-dasharray: 7 5; stroke-linejoin: round; }
 .plate__name { font: 500 2.1px var(--font-body); fill: var(--color-ink-2); text-anchor: middle; }
 .plate__name--v { text-anchor: start; }
-.plate__name--s { font-size: 1.7px; fill: var(--color-water); }
+.plate__name--s { font-size: 1.7px; fill: var(--color-rain-ink); }
+.tank__name { text-anchor: start; }
 .pin { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) / 70 * 100%); display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; transform: translate(-7px, -50%); }
 .pin__mark { width: 14px; height: 14px; flex-shrink: 0; background: var(--color-ink); box-shadow: 0 0 0 2px var(--color-paper-2); transition: background-color var(--dur-short) var(--ease-out); }
 .pin--disc .pin__mark { border-radius: 50%; }
@@ -84,8 +99,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .pin:disabled { opacity: 0.55; cursor: not-allowed; }
 .pin--left { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%); }
 .pin--left:active { transform: translate(calc(-100% + 7px), calc(-50% + 1px)); }
+.pin[data-pit="p3"] { gap: var(--space-md); }
+.pin--under .pin__tag { position: absolute; right: 0; top: calc(50% + 10px); }
 .js .hero .pin { opacity: 0; transition: opacity var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
 .js .hero.is-in .pin { opacity: 1; }
+
+.rainkey { position: absolute; left: 80%; top: 17%; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-width: 44px; min-height: 44px; padding: 0 var(--space-xs); border: 0; border-radius: 4px; background: var(--color-paper-2); box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-card); color: var(--color-ink); font: 500 var(--text-xs)/1.2 var(--font-body); white-space: nowrap; cursor: pointer; transform: translate(-50%, -50%); }
+.rainkey[hidden] { display: none; }
+.rainkey svg { width: 12px; height: 12px; fill: currentColor; }
+.rainkey:hover { box-shadow: 0 0 0 1px var(--color-ink), var(--shadow-card); }
+.rainkey:active { transform: translate(-50%, calc(-50% + 1px)); }
+.rainkey:disabled { opacity: 0.55; cursor: not-allowed; }
+.rainkey__pause, .rainkey.is-playing .rainkey__play { display: none; }
+.rainkey.is-playing .rainkey__pause { display: block; }
 
 /* the notebook card */
 .entry { border-radius: var(--radius-entry); background: var(--color-paper-2); box-shadow: 0 0 0 1px var(--color-ink), var(--shadow-lift); overflow: hidden; }
@@ -432,6 +458,9 @@ html:has(dialog[open]) { overflow: hidden; overscroll-behavior-x: none; }
   .entry__text { order: -1; }
 }
 @media (max-width: 40rem) {
+  .plate__name--s { font-size: 2.3px; }
+  .plate .pin[data-pit="pa"] { flex-direction: row; transform: translate(-7px, -50%); }
+  .rainkey__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .earth__sheet { padding: var(--space-md); }
   .earth__view { aspect-ratio: 5 / 4; }
   .earth__out ul { columns: 1; }
@@ -440,7 +469,6 @@ html:has(dialog[open]) { overflow: hidden; overscroll-behavior-x: none; }
   .chart .chart__axis { font-size: 28px; }
   .facts > div { padding-inline: 0; border-left: 0; }
   .facts { column-gap: var(--space-md); }
-  .plate .pin[data-pit="p1"] { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%); }
   .entry--case { width: calc(100% - 2 * var(--space-sm)); max-height: calc(100dvh - 2 * var(--space-sm)); }
   .entry--case .entry__head { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding-right: 104px; }
   .entry--case .entry__body { padding: var(--space-md); gap: var(--space-lg); }
