@@ -304,7 +304,7 @@ page = f'''<!doctype html>
   <div class="container">
     <div class="qa__head">
       <h2 id="work-h">Which jobs have you drawn?</h2>
-      <p class="lead">Thirty-nine so far. Short on time? Start with the first six. Drawings are cropped from issued sets.</p>
+      <p class="lead">Thirty-nine so far. Short on time? Start with the first six. Drawings are cropped from issued sets, with boundary dimensions and computation values hidden.</p>
     </div>
     <div class="seg" role="group" aria-label="Filter projects">
       <button type="button" aria-pressed="true" data-cat="All">All</button>
@@ -519,7 +519,7 @@ page = f'''<!doctype html>
       <li><a href="#numbers">Record</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <p class="colophon__legal">&copy; <span id="y">2026</span> Hannah Pham. Drawing excerpts are shown for portfolio purposes only and are not for construction. Projects were delivered within engineering teams and certified by the responsible engineers. Client names and title blocks have been removed.</p>
+    <p class="colophon__legal">&copy; <span id="y">2026</span> Hannah Pham. Drawing excerpts are shown for portfolio purposes only and are not for construction. Projects were delivered within engineering teams and certified by the responsible engineers. Client names, title blocks and boundary dimensions have been removed, and computation values are hidden.</p>
   </div>
 </footer>
 

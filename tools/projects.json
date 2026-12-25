@@ -267,19 +267,7 @@
    ],
    [
     "roof-drainage-4bg-comp1",
-    "Computation: box gutter BG1"
-   ],
-   [
-    "roof-drainage-4bg-comp2",
-    "Computation: box gutter BG2"
-   ],
-   [
-    "roof-drainage-4bg-comp3",
-    "Computation: box gutter BG3"
-   ],
-   [
-    "roof-drainage-4bg-comp4",
-    "Computation: box gutter BG4"
+    "Computation: box gutter BG1, values hidden"
    ]
   ],
   "cat": "Specialist",
@@ -316,7 +304,7 @@
    ],
    [
     "soakage-foreshore-comp",
-    "Soakage computation"
+    "Soakage computation, values hidden"
    ]
   ],
   "cat": "Specialist",
@@ -346,7 +334,7 @@
    ],
    [
     "3u-music-wsud-model",
-    "MUSIC model and results (by the modeller)"
+    "MUSIC model (by the modeller), results hidden"
    ]
   ],
   "cat": "Multi-unit",
@@ -746,27 +734,7 @@
    ],
    [
     "box-gutter-roof-comp1",
-    "Computation: box gutter BG1"
-   ],
-   [
-    "box-gutter-roof-comp2",
-    "Computation: box gutter BG2"
-   ],
-   [
-    "box-gutter-roof-comp3",
-    "Computation: box gutter BG3"
-   ],
-   [
-    "box-gutter-roof-comp4",
-    "Computation: box gutter BG4"
-   ],
-   [
-    "box-gutter-roof-comp5",
-    "Computation: box gutter BG5"
-   ],
-   [
-    "box-gutter-roof-comp6",
-    "Computation: box gutter BG6"
+    "Computation: box gutter BG1, values hidden"
    ]
   ],
   "cat": "Specialist",
@@ -1028,7 +996,7 @@
    ],
    [
     "soakage-2u-approved-comp",
-    "Soakage computation"
+    "Soakage computation, values hidden"
    ]
   ],
   "cat": "Specialist",
@@ -1064,7 +1032,7 @@
    ],
    [
     "soakage-2dwellings-comp",
-    "Soakage computation"
+    "Soakage computation, values hidden"
    ]
   ],
   "cat": "Specialist",
