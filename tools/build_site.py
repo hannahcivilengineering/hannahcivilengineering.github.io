@@ -1,4 +1,4 @@
-"""Builds index.html for hannahcivilengineering.github.io (Hallmark, theme Furrow).
+"""Builds index.html for hannahcivil.com (GitHub Pages) (Hallmark, theme Furrow).
 Edit tools/projects.json for the project list, then run:
     uv run --with pillow python -I tools/build_site.py
 """
@@ -141,7 +141,11 @@ page = f'''<!doctype html>
 <meta name="description" content="Civil drainage engineer preparing council-ready stormwater plans, OSD, WSUD, soakage and flood reports, plus 3D civil, earthworks and site grading optimisation, for Victorian developments.">
 <meta property="og:title" content="Hannah Pham, stormwater and civil drainage design">
 <meta property="og:description" content="970+ jobs since 2019 across 50+ Victorian council areas: drainage plans, OSD, WSUD, flood reports, roof drainage. Earthworks and grading modelled in 3D.">
-<meta property="og:image" content="assets/work/townhouses-32u-raingarden.jpg">
+<meta property="og:image" content="https://hannahcivil.com/assets/work/townhouses-32u-raingarden.jpg">
+<meta property="og:url" content="https://hannahcivil.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hannahcivil.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
