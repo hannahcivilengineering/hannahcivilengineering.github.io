@@ -409,7 +409,6 @@
  },
  {
   "id": "townhouses-32u-raingarden",
-  "clear": true,
   "cat": "Multi-unit",
   "title": "32-townhouse development: WSUD site delineation",
   "loc": "South Kingsville · Hobsons Bay",
@@ -818,6 +817,7 @@
  },
  {
   "id": "wsud-27u",
+  "clear": true,
   "cat": "Specialist",
   "title": "27-unit townhouses: WSUD plan",
   "loc": "Wollert · Whittlesea",
