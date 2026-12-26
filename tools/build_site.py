@@ -13,7 +13,7 @@ e = lambda s: html.escape(s, quote=True)
 MAIL = "mailto:hannah@hannahcivil.com?subject=Civil%20drainage%20enquiry"
 _ep = ROOT / "tools" / "form_endpoint.txt"
 FORM_ENDPOINT = _ep.read_text(encoding="utf-8").strip() if _ep.exists() else ""
-JOBS = ["2U to 4U units", "Townhouses, 5U+", "OSD only", "Basement or pump pit", "WSUD or raingarden", "Flood report", "Earthworks or grading", "Something else"]
+JOBS = ["2U to 4U units", "Townhouses, 5U+", "OSD only", "Basement or pump pit", "WSUD or raingarden", "MUSIC modelling", "Stormwater management plan", "Flood report", "Earthworks or grading", "Something else"]
 TIMES = ["This week", "Within 2 weeks", "Just pricing"]
 def chips(name, items, req=False):
     return "\n".join(f'<label class="pick"><input type="radio" name="{name}" value="{html.escape(v)}"{" required" if req and i == 0 else ""}><span>{html.escape(v)}</span></label>' for i, v in enumerate(items))
@@ -132,7 +132,7 @@ def chart():
 
 council_rows = "\n".join(f'<tr><th scope="row">{c}<span class="bar" style="--w:{n/COUNCILS[0][1]*100:.0f}%" aria-hidden="true"></span></th><td class="num">{n}</td></tr>' for c, n in COUNCILS[:TOP])
 case = byid["4u-osd-endorsed"]; cw, ch = size("4u-osd-endorsed-case.jpg")
-SHAPES = ["disc", "diamond", "triangle", "disc", "diamond", "triangle", "disc"]
+SHAPES = ["disc", "diamond", "triangle"] * 3
 
 NUM = "None One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve".split()  # clear projects, counted for the lead
 SERVICES = [
@@ -141,6 +141,8 @@ SERVICES = [
     ("No piped point of discharge", "A soakage pit or dispersion trench sized to the site."),
     ("The lot is in a flood overlay", "A Flood Impact Assessment for the Melbourne Water referral."),
     ("Council wants a WSUD response", "A STORM report with raingardens, tanks and treatment."),
+    ("Council wants water quality proven in MUSIC", "MUSIC modelling of the roofs, paving, tanks and raingardens, with results set against council’s pollutant targets."),
+    ("The application needs a Stormwater Management Plan", "An SWMP covering the point of discharge, detention, water quality and maintenance, with the concept drainage plan."),
     ("The site has to be cut, filled or regraded", "A 3D design surface with cut and fill volumes, design levels and sections."),
     ("Roofs, crossovers and carparks", "Box gutters, charged pipes, levels, kerbs, permeable paving and a clean civil base drawing."),
 ]
@@ -152,7 +154,7 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hannah Pham, stormwater, 3D earthworks and grading design in Victoria</title>
-<meta name="description" content="Civil drainage engineer preparing council-ready stormwater plans, OSD, WSUD, soakage and flood reports, plus 3D civil, earthworks and site grading optimisation, for Victorian developments.">
+<meta name="description" content="Civil drainage engineer preparing council-ready stormwater plans, OSD, WSUD, MUSIC modelling, stormwater management plans (SWMP), soakage and flood reports, plus 3D civil, earthworks and site grading optimisation, for Victorian developments.">
 <meta property="og:title" content="Hannah Pham, stormwater and civil drainage design">
 <meta property="og:description" content="970+ jobs since 2019 across 50+ Victorian council areas: drainage plans, OSD, WSUD, flood reports, roof drainage. Earthworks and grading modelled in 3D.">
 <meta property="og:image" content="https://hannahcivil.com/assets/work/wsud-27u.jpg">
