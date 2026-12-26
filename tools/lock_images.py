@@ -34,7 +34,8 @@ def soften(src, base, width, steps, dst):
 for p in json.load(open(ROOT / "tools" / "projects.json", encoding="utf-8")):
     if p.get("clear") or (ONLY and p["id"] not in ONLY): continue
     heavy = p.get("big_text")  # few, large labels: people still read them where text recognition gives up
+    # "hide_notes": sheets whose notes were still readable by eye at the normal strength
     for f, lab in p.get("sheets") or [[p["id"], ""]]:
         if f not in p.get("open", []):
-            soften(SRC / f"{f}.jpg", 400, 1200, [r for r in (2.1, 2.6, 3.2, 4, 5, 6.5, 8) if r >= (4 if heavy or (lab and not re.search(r"\bplan\b", lab, re.I)) else 2.1)], OUT / f"{f}_lock.jpg")
+            soften(SRC / f"{f}.jpg", 560, 1200, [r for r in (2.1, 2.6, 3.2, 4, 5, 6.5, 8) if r >= (6.5 if f in p.get("hide_notes", []) else 4 if heavy or (lab and not re.search(r"\bplan\b", lab, re.I)) else 2.1)], OUT / f"{f}_lock.jpg")
     soften(SRC / f"{p['id']}_th.jpg", 432, 432, (3, 3.6) if heavy else (0, 0.8, 1.2, 1.6, 2, 2.6), OUT / f"{p['id']}_th.jpg")

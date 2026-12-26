@@ -93,6 +93,7 @@
  },
  {
   "id": "hotel-basement",
+  "hide_notes": ["hotel-basement-section"],
   "sheets": [
    [
     "hotel-basement",
@@ -524,6 +525,7 @@
  },
  {
   "id": "hydrant-hose-reel",
+  "hide_notes": ["hydrant-hose-reel-detail"],
   "sheets": [
    [
     "hydrant-hose-reel",
@@ -679,6 +681,7 @@
  },
  {
   "id": "fia-report",
+  "hide_notes": ["fia-report"],
   "big_text": true,
   "cat": "Reports",
   "title": "Flood Impact Assessment (Melbourne Water referral)",
