@@ -2,6 +2,7 @@
 Edit tools/projects.json for the project list, then run:
     uv run --with pillow python -I tools/build_site.py
 """
+from urllib.parse import quote
 import json, html, hashlib
 from pathlib import Path
 from PIL import Image
@@ -61,20 +62,32 @@ def rows():
     for p in P:
         w, h = size(p["id"] + "_th.jpg")
         chip = f'<span class="chip chip--green">{APPROVED[p["id"]]}</span>' if p["id"] in APPROVED else ""
+        if p.get("clear"): chip += '<span class="chip chip--clear">Clear drawings</span>'
+        chips_row = f'<span class="chips">{chip}</span>' if chip else ""
         scope = "".join(f"<li>{e(s)}</li>" for s in p["scope"])
         facts = "".join(f"<dt>{lab}</dt><dd>{e(p[k])}</dd>" for k, lab in (("brief", "Requirement"), ("timing", "Timing")) if p.get(k))
         facts = f'<dl class="entry__facts">{facts}</dl>' if facts else ""
         # "sheets": optional list of [file stem, label]; the first is the thumbnail drawing
         sheets = p.get("sheets") or [[p["id"], ""]]
         figs, links = "", ""
-        for n, (f, lab) in enumerate(sheets):
+        n = -1  # place among the drawings the viewer can open
+        for f, lab in sheets:
+            if not p.get("clear") and f not in p.get("open", []):
+                W, H = size(f + "_lock.jpg")
+                name = " ".join(w if w.isupper() else w.lower() for w in lab.split()) or "drawing"
+                ask = "mailto:hannah@hannahcivil.com?subject=" + quote(f"Drawing request: {name}") + "&body=" + quote(f"Hi Hannah,\n\nCould you send me a clear copy of this sheet?\nProject: {p['title']}\nDrawing: {name}\n\nMy project: ")
+                figs += (f'<p class="entry__sheet">{e(lab)}</p>' if lab else "") + f'''<div class="lock" style="--ar:{W}/{H}"><img src="assets/work/{f}_lock.jpg" width="{W}" height="{H}" alt="{e(name)}, blurred preview">
+                  <button type="button" class="lock__key" data-lock aria-expanded="false" aria-label="Locked drawing: {e(name)}. Contact me to see it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3"/><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M12 14.5v2.5"/></svg></button>
+                  <div class="lock__card" role="group" aria-label="Contact me" hidden><p class="lock__title">Contact me</p><p>Want to see this sheet clearly? Tell me about your project and I’ll reply by email.</p><p class="lock__keys"><a class="btn btn--primary" href="#enquiry" data-cta="lock" data-ask="{e(p['title'])}, {e(name)}">Send an enquiry</a><a class="btn" href="{html.escape(ask)}" data-cta="lock-email">Email me</a></p></div></div>'''
+                continue
+            n += 1
             W, H = size(f + ".jpg")
             cap = f'<p class="entry__sheet">{e(lab)}</p>' if lab else ""
             figs += f'{cap}<div class="entry__frame"><figure class="entry__fig"><img src="assets/work/{f}.jpg" width="{W}" height="{H}" alt="{e(p["title"])}, {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "drawing excerpt")}"></figure><button type="button" class="entry__full" data-full="{n}" aria-label="Full screen: {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "drawing")}" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>'
             links += f' <a href="assets/work/{f}.jpg" data-view>Open the {e(" ".join(w if w.isupper() else w.lower() for w in lab.split()) or "full drawing")}</a>'
-        out.append(f'''<tr class="work" id="p-{p['id']}" data-cat="{e(p['cat'])}">
+        out.append(f'''<tr class="work" id="p-{p['id']}" data-cat="{e(p['cat'])}"{" data-clear" if p.get("clear") else ""}>
           <td class="work__pic"><a href="#p-{p['id']}" data-open="{p['id']}" aria-label="Open {e(p['title'])}"><img src="assets/work/{p['id']}_th.jpg" width="{w}" height="{h}" loading="lazy" alt=""></a></td>
-          <th scope="row"><h3 class="work__title">{e(p['title'])}</h3>{chip}</th>
+          <th scope="row"><h3 class="work__title">{e(p['title'])}</h3>{chips_row}</th>
           <td>{e(p['place'])}<span class="work__council">{e(p['council'])}</span></td>
           <td class="work__tags">{e(", ".join(p["tags"]))}
             <template>
@@ -304,10 +317,11 @@ page = f'''<!doctype html>
   <div class="container">
     <div class="qa__head">
       <h2 id="work-h">Which jobs have you drawn?</h2>
-      <p class="lead">Thirty-nine so far. Short on time? Start with the first six. Drawings are cropped from issued sets, with boundary dimensions and computation values hidden.</p>
+      <p class="lead">Thirty-nine so far. Six can be viewed in full. The rest are blurred: click the padlock on a drawing to ask for it. Drawings are cropped from issued sets.</p>
     </div>
     <div class="seg" role="group" aria-label="Filter projects">
       <button type="button" aria-pressed="true" data-cat="All">All</button>
+      <button type="button" aria-pressed="false" data-cat="Clear">Clear drawings</button>
       <button type="button" aria-pressed="false" data-cat="Multi-unit">Multi-unit</button>
       <button type="button" aria-pressed="false" data-cat="Commercial &amp; Industrial">Commercial</button>
       <button type="button" aria-pressed="false" data-cat="Subdivision">Subdivision</button>
@@ -579,7 +593,7 @@ page = f'''<!doctype html>
   const segs = document.querySelectorAll('.seg button');
   segs.forEach((c) => c.addEventListener('click', () => {{
     segs.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
-    document.querySelectorAll('.work').forEach((w) => {{ w.hidden = !(c.dataset.cat === 'All' || w.dataset.cat === c.dataset.cat); }});
+    document.querySelectorAll('.work').forEach((w) => {{ w.hidden = !(c.dataset.cat === 'All' || (c.dataset.cat === 'Clear' && 'clear' in w.dataset) || w.dataset.cat === c.dataset.cat); }});
   }}));
   // the project entry, one link per project (#p-id)
   const dlg = document.getElementById('case'), body = document.getElementById('case-body');
@@ -638,6 +652,16 @@ page = f'''<!doctype html>
     if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) turn(dx < 0 ? 1 : -1);
     // a tap right after a swipe gets no click event in Chrome, so taps on the fitted drawing are read here
     else if (ev.target === pic && ev.cancelable && Math.hypot(dx, dy) < 10) {{ ev.preventDefault(); zoomAt(ev.changedTouches[0]); }}
+  }});
+  // a locked drawing: the padlock swaps for the contact card, one open at a time
+  body.addEventListener('click', (ev) => {{
+    const key = ev.target.closest('[data-lock]');
+    body.querySelectorAll('.lock').forEach((l) => {{
+      if (!key && l.contains(ev.target)) return;
+      const k = l.querySelector('[data-lock]'), on = k === key;
+      k.hidden = on; k.setAttribute('aria-expanded', String(on)); l.querySelector('.lock__card').hidden = !on; l.classList.toggle('is-open', on);
+      if (on) l.querySelector('.lock__card a').focus({{ preventScroll: true }});
+    }});
   }});
   body.addEventListener('click', (ev) => {{
     const a = ev.target.closest('[data-view], [data-full]'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;

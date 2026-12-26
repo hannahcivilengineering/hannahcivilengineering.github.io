@@ -29,6 +29,11 @@
       if (note && !note.value) note.value = 'Similar to: ' + a.dataset.like + '. ';
       const more = form.querySelector('.enquiry__more'); if (more) more.open = true;
     }
+    if (a.dataset.ask) {
+      const note = form.querySelector('[name="message"]');
+      if (note && !note.value) note.value = 'Please send me a clear copy of: ' + a.dataset.ask + '. ';
+      const more = form.querySelector('.enquiry__more'); if (more) more.open = true;
+    }
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     const first = form.querySelector('[name="job"]:checked') || form.querySelector('[name="job"]');

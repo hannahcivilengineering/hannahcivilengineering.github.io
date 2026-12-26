@@ -50,6 +50,9 @@
 a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
 .chip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-xs); border-radius: 4px; font: 500 var(--text-xs)/1 var(--font-body); white-space: nowrap; }
+.chip--clear { background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block: var(--space-xs); }
+.chips .chip { margin: 0; }
 .chip--green { background: var(--color-green-soft); color: var(--color-green); }
 .lead { color: var(--color-muted); }
 
@@ -432,6 +435,24 @@ html:has(dialog[open]) { overflow: hidden; overscroll-behavior-x: none; }
 .entry__more a:not(.btn) { padding-block: var(--space-xs); line-height: 1.4; }
 .entry--case .entry__head { padding-right: 120px; }
 
+/* a locked drawing: the published file is blurred, the padlock opens the contact card */
+.lock { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 4px; box-shadow: 0 0 0 1px var(--color-rule); background: var(--color-sheet); }
+.lock > * { grid-area: 1 / 1; }
+.lock img { width: 100%; height: 100%; object-fit: cover; }
+.lock::after { content: ""; grid-area: 1 / 1; place-self: stretch; background: color-mix(in oklab, var(--color-ink) 12%, transparent); pointer-events: none; }
+.lock.is-open::after { background: color-mix(in oklab, var(--color-ink) 40%, transparent); }
+.lock__key { position: relative; z-index: 1; display: grid; place-items: center; width: 80px; height: 80px; padding: 0; border: 0; border-radius: 50%; background: var(--color-ink); color: var(--color-paper-2); box-shadow: var(--shadow-lift); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.lock__key::before { content: ""; position: absolute; inset: -100vmax; }
+.lock__key svg { position: relative; width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.lock:hover .lock__key { background: var(--color-accent); color: var(--color-accent-ink); }
+.lock__key:active { transform: translateY(1px); }
+.lock__key[hidden], .lock__card[hidden] { display: none; }
+.lock__card { position: relative; z-index: 1; width: min(400px, calc(100% - 2 * var(--space-sm))); margin-block: var(--space-sm); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-sheet); box-shadow: var(--shadow-lift); text-align: center; }
+.lock__card p { margin: 0; color: var(--color-ink-2); }
+.lock__card .lock__title { margin-bottom: var(--space-2xs); font: 600 var(--text-xl)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); }
+.lock__card .lock__keys { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin-top: var(--space-md); }
+.lock + .entry__sheet { margin-top: var(--space-lg); }
+
 /* the full drawing, over the project */
 .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-sheet); color: var(--color-ink); }
 .viewer[open] { display: flex; flex-direction: column; }
@@ -503,6 +524,10 @@ html:has(dialog[open]) { overflow: hidden; overscroll-behavior-x: none; }
   .entry--case { width: calc(100% - 2 * var(--space-sm)); max-height: calc(100dvh - 2 * var(--space-sm)); }
   .entry--case .entry__head { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding-right: 104px; }
   .entry--case .entry__body { padding: var(--space-md); gap: var(--space-lg); }
+  .lock__key { width: 64px; height: 64px; }
+  .lock__key svg { width: 30px; height: 30px; }
+  .lock__card { padding: var(--space-sm) var(--space-md); font-size: var(--text-sm); }
+  .lock__card .btn { min-height: 44px; padding-inline: var(--space-sm); font-size: var(--text-sm); }
   .viewer__more { display: none; }
   .viewer__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.25; }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }

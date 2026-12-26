@@ -1,6 +1,7 @@
 [
  {
   "id": "basement-house-main",
+  "open": ["basement-house-3d"],
   "sheets": [
    [
     "basement-house-main",
@@ -46,6 +47,7 @@
  },
  {
   "id": "basement-house-small",
+  "open": ["basement-house-3d"],
   "sheets": [
    [
     "basement-house-small",
@@ -131,6 +133,7 @@
  },
  {
   "id": "4u-osd-endorsed",
+  "clear": true,
   "sheets": [
    [
     "4u-osd-endorsed",
@@ -160,6 +163,7 @@
  },
  {
   "id": "flood-smp-4villas",
+  "big_text": true,
   "sheets": [
    [
     "flood-smp-4villas",
@@ -229,6 +233,7 @@
  },
  {
   "id": "6u-modular-tank",
+  "clear": true,
   "sheets": [
    [
     "6u-modular-tank",
@@ -260,6 +265,7 @@
  },
  {
   "id": "roof-drainage-4bg",
+  "big_text": true,
   "sheets": [
    [
     "roof-drainage-4bg",
@@ -360,6 +366,7 @@
  },
  {
   "id": "warehouse-6",
+  "clear": true,
   "cat": "Commercial & Industrial",
   "title": "Six warehouses: drainage and pavement",
   "loc": "Traralgon East · Latrobe",
@@ -402,6 +409,7 @@
  },
  {
   "id": "townhouses-32u-raingarden",
+  "clear": true,
   "cat": "Multi-unit",
   "title": "32-townhouse development: WSUD site delineation",
   "loc": "South Kingsville · Hobsons Bay",
@@ -440,6 +448,7 @@
  },
  {
   "id": "2u-flood-area",
+  "big_text": true,
   "cat": "Multi-unit",
   "title": "New dwelling behind an existing house, in a flood area",
   "loc": "Coburg North · Merri-bek",
@@ -548,6 +557,7 @@
  },
  {
   "id": "pump-pit-dual",
+  "big_text": true,
   "sheets": [
    [
     "pump-pit-dual",
@@ -608,6 +618,7 @@
  },
  {
   "id": "6u-pipe-storage",
+  "clear": true,
   "cat": "Multi-unit",
   "title": "6 units on a narrow lot: detention in pipes",
   "loc": "Altona North · Hobsons Bay",
@@ -669,6 +680,7 @@
  },
  {
   "id": "fia-report",
+  "big_text": true,
   "cat": "Reports",
   "title": "Flood Impact Assessment (Melbourne Water referral)",
   "loc": "Reservoir · Darebin",
@@ -690,6 +702,7 @@
  },
  {
   "id": "fia-gold-coast",
+  "big_text": true,
   "cat": "Reports",
   "title": "Flood Impact Assessment (Gold Coast)",
   "loc": "Paradise Point · Gold Coast",
@@ -822,6 +835,7 @@
  },
  {
   "id": "2u-osd-kerb",
+  "clear": true,
   "cat": "Multi-unit",
   "title": "Dual occupancy: OSD to kerb & channel",
   "loc": "Hadfield · Merri-bek",
@@ -839,6 +853,7 @@
  },
  {
   "id": "dispersion-trench",
+  "big_text": true,
   "cat": "Specialist",
   "title": "Rural warehouse: dispersion trench (council approved)",
   "loc": "Hazelwood North · Latrobe",
