@@ -134,6 +134,7 @@ council_rows = "\n".join(f'<tr><th scope="row">{c}<span class="bar" style="--w:{
 case = byid["4u-osd-endorsed"]; cw, ch = size("4u-osd-endorsed-case.jpg")
 SHAPES = ["disc", "diamond", "triangle", "disc", "diamond", "triangle", "disc"]
 
+NUM = "None One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve".split()  # clear projects, counted for the lead
 SERVICES = [
     ("The permit asks for an engineered drainage plan", "Layout, pit schedule, long-sections and computations to AS/NZS 3500.3."),
     ("Two or more dwellings on the lot", "OSD by OSD4 or the council’s method, in tanks, pipes, pits or a pump-out."),
@@ -317,7 +318,7 @@ page = f'''<!doctype html>
   <div class="container">
     <div class="qa__head">
       <h2 id="work-h">Which jobs have you drawn?</h2>
-      <p class="lead">Thirty-nine so far. Six can be viewed in full. The rest are blurred: click the padlock on a drawing to ask for it. Drawings are cropped from issued sets.</p>
+      <p class="lead">Thirty-nine so far. {NUM[sum(bool(p.get('clear')) for p in P)]} can be viewed in full. The rest are blurred: click the padlock on a drawing to ask for it. Drawings are cropped from issued sets.</p>
     </div>
     <div class="seg" role="group" aria-label="Filter projects">
       <button type="button" aria-pressed="true" data-cat="All">All</button>
