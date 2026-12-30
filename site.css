@@ -540,3 +540,4 @@ html:has(dialog[open]) { overflow: hidden; overscroll-behavior-x: none; }
   .js .hero .pin { opacity: 1; transition: none; }
   .floatkey, .btn, .key, .seg button, .work, .masthead__links a, .close__mail a, .pin__mark { transition: none; }
 }
+.hero__side .lead { text-wrap: balance; }

@@ -139,7 +139,7 @@ SERVICES = [
     ("The permit asks for an engineered drainage plan", "Layout, pit schedule, long-sections and computations to AS/NZS 3500.3."),
     ("Two or more dwellings on the lot", "OSD by OSD4 or the council’s method, in tanks, pipes, pits or a pump-out."),
     ("No piped point of discharge", "A soakage pit or dispersion trench sized to the site."),
-    ("The lot is in a flood overlay", "A Flood Impact Assessment for the Melbourne Water referral."),
+    ("The lot is in a flood overlay", "A Flood Impact Assessment for council or the Melbourne Water referral."),
     ("Council wants a WSUD response", "A STORM report with raingardens, tanks and treatment."),
     ("Council wants water quality proven in MUSIC", "MUSIC modelling of the roofs, paving, tanks and raingardens, with results set against council’s pollutant targets."),
     ("The application needs a Stormwater Management Plan", "An SWMP covering the point of discharge, detention, water quality and maintenance, with the concept drainage plan."),
@@ -153,10 +153,10 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hannah Pham, stormwater, 3D earthworks and grading design in Victoria</title>
-<meta name="description" content="Civil drainage engineer preparing council-ready stormwater plans, OSD, WSUD, MUSIC modelling, stormwater management plans (SWMP), soakage and flood reports, plus 3D civil, earthworks and site grading optimisation, for Victorian developments.">
+<title>Hannah Pham, stormwater, 3D earthworks and grading design across Australia</title>
+<meta name="description" content="Civil drainage designer, BEng (Civil), preparing council-ready stormwater plans, OSD, WSUD, MUSIC modelling, stormwater management plans (SWMP), soakage and flood reports, plus 3D civil, earthworks and site grading optimisation, for projects across Australia (VIC, NSW, QLD).">
 <meta property="og:title" content="Hannah Pham, stormwater and civil drainage design">
-<meta property="og:description" content="970+ jobs since 2019 across 50+ Victorian council areas: drainage plans, OSD, WSUD, flood reports, roof drainage. Earthworks and grading modelled in 3D.">
+<meta property="og:description" content="Projects across Australia (VIC, NSW, QLD), 970+ jobs since 2019: drainage plans, OSD, WSUD, flood reports, roof drainage. Earthworks and grading modelled in 3D.">
 <meta property="og:image" content="https://hannahcivil.com/assets/work/wsud-27u.jpg">
 <meta property="og:url" content="https://hannahcivil.com/">
 <meta property="og:type" content="website">
@@ -245,7 +245,7 @@ page = f'''<!doctype html>
   <div class="container hero__base">
     <h1>Need a drainage plan for council?</h1>
     <div class="hero__side">
-      <p class="lead">Drainage, OSD, WSUD and flood reports: 970+ jobs since 2019. Earthworks and grading in 3D.</p>
+      <p class="lead">Drainage, OSD, WSUD and flood reports across Australia: 970+ jobs since 2019. Earthworks and grading in 3D.</p>
       <p class="hero__keys">
         <a class="btn btn--primary" href="#enquiry" data-cta="hero">Get a fixed fee</a>
         <a class="btn" href="{MAIL}" data-cta="hero-email">Email your plans</a>
@@ -456,7 +456,7 @@ page = f'''<!doctype html>
     </div>
     <div class="about__body">
       <ol class="timeline">
-        <li><span class="yr">2022 to now</span><span>Freelance drainage design for Victorian builders, designers and civil consultancies</span></li>
+        <li><span class="yr">2022 to now</span><span>Freelance drainage design for builders, designers and civil consultancies across Australia</span></li>
         <li><span class="yr">2023 to now</span><span>Drainage and civil engineer, Melbourne civil and structural consultancy</span></li>
         <li><span class="yr">2019 to 2023</span><span>Drainage and civil engineer, Melbourne engineering group</span></li>
         <li><span class="yr">2018</span><span>Structural engineering drafter, Australian housing</span></li>
@@ -483,7 +483,7 @@ page = f'''<!doctype html>
         <li>The council’s LPOD report</li>
         <li>The planning permit</li>
       </ul>
-      <p class="close__after">Then a preliminary set, council RFIs answered until endorsement, and a construction issue. Based in Ho Chi Minh City (GMT+7): files sent at the end of a Melbourne day are usually worked on overnight. Metro and regional Victoria; NSW and QLD on request.</p>
+      <p class="close__after">Then a preliminary set, council RFIs answered until endorsement, and a construction issue. Based in Ho Chi Minh City (GMT+7): files sent at the end of a Melbourne day are usually worked on overnight. Projects across Australia: most are in Victoria, with others in NSW, QLD, SA and the ACT.</p>
     </div>
     <div class="enquiry entry" id="enquiry-card">
       <form id="enquiry" class="enquiry__form" data-endpoint="{html.escape(FORM_ENDPOINT)}" novalidate>

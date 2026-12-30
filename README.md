@@ -2,7 +2,7 @@
 
 Portfolio site: **https://hannahcivil.com**
 
-I'm a civil / drainage engineer (BEng Civil, 7+ years). I prepare council-ready stormwater packages for Victorian developments:
+I'm a civil / drainage engineer (BEng Civil, 7+ years). I prepare council-ready stormwater packages for projects across Australia, mostly in Victoria:
 
 - Stormwater drainage plans, pit schedules and long-sections
 - OSD design (OSD4 and council methods), pump-out systems
