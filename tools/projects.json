@@ -430,6 +430,7 @@
  {
   "id": "warehouse-15-outfall",
   "clear": true,
+  "sheets": [["warehouse-15-outfall", "Drainage and pavement plan"], ["warehouse-15-outfall-drain", "Outfall drain layout plan"], ["warehouse-15-outfall-section", "Outfall drain longitudinal sections"]],
   "cat": "Commercial & Industrial",
   "title": "15-warehouse estate: drainage & outfall",
   "loc": "Keilor Park · Brimbank",
@@ -438,7 +439,8 @@
    "Stormwater drainage and pavement plan for the whole estate",
    "Pit schedule with internal dimensions, cover types and inverts",
    "Proprietary gross-pollutant / hydrocarbon treatment device",
-   "OSD storage summary and outfall connection details"
+   "OSD storage summary",
+  "Outfall drain to the existing council pit: layout plan and longitudinal sections with service crossings"
   ],
   "tags": [
    "Industrial",
