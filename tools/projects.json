@@ -168,11 +168,31 @@
   "sheets": [
    [
     "flood-smp-4villas",
-    "Flood levels, from the Flood Impact Assessment"
+    "Flood levels and flood storage, section from the Flood Impact Assessment"
+   ],
+   [
+    "flood-smp-4villas-prepost",
+    "Flood depth before and after development"
+   ],
+   [
+    "flood-smp-4villas-difference",
+    "Flood storage lost: difference between the two surfaces"
+   ],
+   [
+    "flood-smp-4villas-floodtank",
+    "Flood storage tank under the basement"
    ],
    [
     "flood-smp-4villas-plan",
     "Concept drainage plan, from the Stormwater Management Plan"
+   ],
+   [
+    "flood-smp-4villas-osd",
+    "On-site detention tank section"
+   ],
+   [
+    "flood-smp-4villas-music",
+    "MUSIC model layout and results"
    ]
   ],
   "cat": "Reports",
@@ -181,10 +201,10 @@
   "blurb": "Two reports for one development application on an 820 m² beachside site, where the design flood sits about 0.7 m above the ground and the basement is well below it.",
   "scope": [
    "Flood Impact Assessment: habitable floors at RL 4.31, above the RL 4.30 minimum (flood level RL 4.00 plus 300 mm)",
-   "Basement protected by a watertight concrete box and a flood barrier across the ramp",
-   "Flood emergency response plan for the residents",
-   "Stormwater Management Plan: 7.1 m³ detention with a two-stage outlet, holding the 1% AEP peak to the pre-development 45.5 L/s",
-   "Two lined bioretention basins, 18.8 m² in total, tested in a MUSIC model"
+   "Flood storage before and after development: 568.7 m³ existing, 307.0 m³ lost under the new building, made up by a separate 320 m³ tank below the basement",
+   "Basement protected by a watertight concrete box and a flood barrier across the ramp, with a flood emergency response plan",
+   "Stormwater Management Plan: 8.0 × 1.6 m detention tank with a 135 mm orifice, cutting the 1% AEP peak to 34.5 L/s against 45.5 L/s before development",
+   "Two lined bioretention basins, 18.8 m² in total. MUSIC results: 90.9% of suspended solids, 83.6% of phosphorus and 62.6% of nitrogen removed"
   ],
   "tags": [
    "FIA",
@@ -194,7 +214,7 @@
    "MUSIC",
    "2026"
   ],
-  "brief": "The site is in the Gold Coast flood overlay, so the application needed a flood report. The stormwater plan answers the Healthy waters code on both flow and water quality.",
+  "brief": "The site is in the Gold Coast flood overlay, so the application needed a flood report. Council then asked how the lost flood storage would be made up, and did not support sending the extra runoff to the kerb. Both reports were revised in December 2026 to answer those points.",
   "timing": "Council's flood level certificate was dated a Friday, and the updated flood report was issued the following Monday."
  },
  {
@@ -956,9 +976,10 @@
   "loc": "Paradise Point · Gold Coast",
   "blurb": "FIA for two attached villas on a storm-tide affected lot, written to the City Plan flood overlay code.",
   "scope": [
-   "Habitable floors at RL 2.65, 300 mm above the RL 2.35 designated flood level",
-   "Probable maximum flood of RL 3.20 checked, with a first floor refuge at RL 5.75",
-   "Floodplain storage loss assessed",
+   "Before development: the existing house has its floor at RL 1.99, 0.36 m below the designated flood level",
+   "After development: habitable floors at RL 2.65, 300 mm above the RL 2.35 flood level",
+   "Probable maximum flood of RL 3.20 checked, with a first floor refuge at RL 5.75 and a rescue opening to the street",
+   "Floodplain storage loss of about 125 m³ assessed, with negligible effect in storm-tide flooding",
    "Flood emergency response plan"
   ],
   "tags": [
@@ -968,7 +989,21 @@
    "2026"
   ],
   "brief": "The report had to address the flood overlay code and safe refuge in an extreme flood. Council had no probable maximum flood model for the site and gave an estimated level of RL 3.20.",
-  "timing": "Report issued about two weeks after the go-ahead, including a response to the planner’s question on flood refuge."
+  "timing": "Report issued about two weeks after the go-ahead, including a response to the planner’s question on flood refuge.",
+  "sheets": [
+   [
+    "fia-gold-coast",
+    "Flood levels before and after development"
+   ],
+   [
+    "fia-gold-coast-survey",
+    "Before: existing site (by the surveyor)"
+   ],
+   [
+    "fia-gold-coast-proposed",
+    "After: proposed ground floor (by the project architect)"
+   ]
+  ]
  },
  {
   "id": "box-gutter-roof",
