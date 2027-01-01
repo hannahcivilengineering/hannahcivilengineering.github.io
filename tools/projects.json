@@ -466,6 +466,212 @@
   ]
  },
  {
+  "id": "warehouse-24-osd",
+  "hide_notes": ["warehouse-24-osd-storage"],
+  "sheets": [
+   [
+    "warehouse-24-osd",
+    "Stormwater drainage and pavement plan"
+   ],
+   [
+    "warehouse-24-osd-storage",
+    "Detention storage summary"
+   ],
+   [
+    "warehouse-24-osd-orifice",
+    "Orifice pit detail"
+   ]
+  ],
+  "cat": "Commercial & Industrial",
+  "title": "24 warehouses: detention split between tanks, pipes and pits",
+  "loc": "Preston · Darebin",
+  "blurb": "Stormwater drainage and concrete pavement design for a 24-warehouse estate on a corner site.",
+  "scope": [
+   "60.39 m³ detention provided against 60.12 m³ required, in rainwater tanks, 300 to 600 mm pipes and pits",
+   "3,500 L rainwater tank for each warehouse, 1,500 L of it for detention",
+   "Orifice pit with a 185 mm opening and a 600 mm overflow weir",
+   "Litter baskets in the pits and a proprietary stormwater filter before the council pit"
+  ],
+  "tags": [
+   "OSD",
+   "Orifice pit",
+   "RWT",
+   "SQID",
+   "Pavement"
+  ]
+ },
+ {
+  "id": "warehouse-2-pipe-osd",
+  "hide_notes": ["warehouse-2-pipe-osd-storage", "warehouse-2-pipe-osd-treatment"],
+  "sheets": [
+   [
+    "warehouse-2-pipe-osd",
+    "Stormwater drainage and pavement plan"
+   ],
+   [
+    "warehouse-2-pipe-osd-orifice",
+    "Orifice pit detail"
+   ],
+   [
+    "warehouse-2-pipe-osd-storage",
+    "Detention storage table"
+   ],
+   [
+    "warehouse-2-pipe-osd-treatment",
+    "Treatment and outlet layout"
+   ]
+  ],
+  "cat": "Commercial & Industrial",
+  "title": "Two warehouses with offices: 115 m³ detention in pipes",
+  "loc": "Bayswater North · Maroondah",
+  "blurb": "Stormwater drainage and concrete pavement design for two warehouses of about 1,900 m² and 2,500 m², each with a showroom and office.",
+  "scope": [
+   "115.40 m³ detention provided against 114.71 m³ required, in 750 and 900 mm pipes and eleven pits",
+   "Orifice pit with a 150 mm opening and a 750 mm overflow weir",
+   "Litter baskets in the pits and a proprietary stormwater filter before the outlet",
+   "Two 3,000 L underground rainwater tanks fed by 2,043 m² of roof"
+  ],
+  "tags": [
+   "OSD",
+   "Orifice pit",
+   "SQID",
+   "RWT",
+   "Pavement"
+  ]
+ },
+ {
+  "id": "warehouse-extension-osd",
+  "sheets": [
+   [
+    "warehouse-extension-osd",
+    "Stormwater drainage and pavement plan"
+   ],
+   [
+    "warehouse-extension-osd-tank",
+    "Detention tank section"
+   ],
+   [
+    "warehouse-extension-osd-orifice",
+    "Orifice pit detail"
+   ],
+   [
+    "warehouse-extension-osd-raingarden",
+    "Raingarden detail"
+   ]
+  ],
+  "cat": "Commercial & Industrial",
+  "title": "Warehouse extension: detention chambers and raingarden",
+  "loc": "Knoxfield · Knox",
+  "blurb": "Drainage and pavement design for an extension to an existing warehouse, with new parking and driveway.",
+  "scope": [
+   "46.76 m³ detention provided against 45.35 m³ required, mostly in underground chambers",
+   "Orifice pit with a 145 mm opening and a 600 mm overflow weir",
+   "34 m² raingarden for 1,135 m² of roof, and a proprietary filter near the outlet",
+   "5,000 L underground rainwater tank fed by 780 m² of roof"
+  ],
+  "tags": [
+   "OSD",
+   "Orifice pit",
+   "Raingarden",
+   "SQID",
+   "RWT"
+  ]
+ },
+ {
+  "id": "warehouse-8-wsud",
+  "sheets": [
+   [
+    "warehouse-8-wsud",
+    "Stormwater drainage and pavement plan"
+   ],
+   [
+    "warehouse-8-wsud-plan",
+    "WSUD catchment plan"
+   ],
+   [
+    "warehouse-8-wsud-raingarden",
+    "Raingarden detail"
+   ]
+  ],
+  "cat": "Commercial & Industrial",
+  "title": "Eight warehouses: drainage and WSUD plan",
+  "loc": "Altona · Hobsons Bay",
+  "blurb": "Drainage, pavement and water sensitive urban design for eight warehouses on a 2,052 m² lot.",
+  "scope": [
+   "1,007 m² of roof directed to 32,000 L of underground rainwater tanks",
+   "540 m² of driveway and parking treated in an 11 m² raingarden",
+   "WSUD plan of treated and untreated areas, for a STORM rating of 100%",
+   "Six pits and 150 to 300 mm pipes to the council stub in the street"
+  ],
+  "tags": [
+   "WSUD",
+   "Raingarden",
+   "RWT",
+   "STORM",
+   "Pavement"
+  ]
+ },
+ {
+  "id": "warehouse-6-truganina",
+  "hide_notes": ["warehouse-6-truganina-filter"],
+  "sheets": [
+   [
+    "warehouse-6-truganina",
+    "Stormwater drainage and pavement plan"
+   ],
+   [
+    "warehouse-6-truganina-filter",
+    "Stormwater filter section"
+   ]
+  ],
+  "cat": "Commercial & Industrial",
+  "title": "Six warehouses: drainage, rainwater tanks and stormwater filter",
+  "loc": "Truganina · Melton",
+  "blurb": "Drainage and concrete pavement design for six warehouses with a shared driveway and parking.",
+  "scope": [
+   "Fourteen pits and 150 to 450 mm pipes to the existing council stub",
+   "4,000 L rainwater tank for each warehouse, fed by 3,770 m² of roof in total",
+   "Membrane stormwater filter near the outlet and litter baskets in the pits",
+   "Design levels, falls and kerbs for the driveway and parking"
+  ],
+  "tags": [
+   "Industrial",
+   "RWT",
+   "SQID",
+   "Pavement"
+  ]
+ },
+ {
+  "id": "service-station-treatment",
+  "hide_notes": ["service-station-treatment-devices"],
+  "sheets": [
+   [
+    "service-station-treatment",
+    "Stormwater drainage and pavement plan"
+   ],
+   [
+    "service-station-treatment-devices",
+    "Treatment and outlet layout"
+   ]
+  ],
+  "cat": "Commercial & Industrial",
+  "title": "Service station: forecourt drainage and treatment",
+  "loc": "Braybrook · Maribyrnong",
+  "blurb": "Drainage and concrete pavement design for a service station with a convenience store on a corner site.",
+  "scope": [
+   "Forecourt drained on its own line through an underground oil separator",
+   "Proprietary stormwater filter before the outlet and litter baskets in the pits",
+   "Fourteen pits, with a schedule of sizes, covers and inverts",
+   "Concrete pavement zones of 150 and 200 mm, with three crossovers"
+  ],
+  "tags": [
+   "Service station",
+   "Oil separator",
+   "SQID",
+   "Pavement"
+  ]
+ },
+ {
   "id": "warehouse-15-outfall",
   "clear": true,
   "sheets": [["warehouse-15-outfall", "Drainage and pavement plan"], ["warehouse-15-outfall-drain", "Outfall drain layout plan"], ["warehouse-15-outfall-section", "Outfall drain longitudinal sections"]],
@@ -960,14 +1166,29 @@
  },
  {
   "id": "industrial-osd-filter",
+  "sheets": [
+   [
+    "industrial-osd-filter",
+    "Drainage layout plan"
+   ],
+   [
+    "industrial-osd-filter-tank",
+    "Filter tank section"
+   ],
+   [
+    "industrial-osd-filter-orifice",
+    "Orifice pit detail"
+   ]
+  ],
   "cat": "Commercial & Industrial",
   "title": "Industrial development: OSD & stormwater filter",
   "loc": "Tottenham · Maribyrnong",
   "blurb": "Drainage layout for an industrial site with on-site detention and a proprietary filtration system.",
   "scope": [
-   "Drainage layout and pavement notes",
-   "OSD storage and outlet control",
-   "Proprietary stormwater filter selection"
+   "Drainage layout for a proposed 11,450 m² warehouse, with pavement notes",
+   "159.58 m³ detention provided against 138.50 m³ required, in 48 underground storm chamber units and the control pit",
+   "Orifice pit with a 325 mm opening and a 1,200 mm overflow weir",
+   "Existing underground concrete tank converted to hold ten stormwater filters"
   ],
   "tags": [
    "Industrial",
