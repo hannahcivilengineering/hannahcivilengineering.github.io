@@ -428,6 +428,44 @@
   ]
  },
  {
+  "id": "commercial-precinct-osd",
+  "sheets": [
+   [
+    "commercial-precinct-osd",
+    "Overall stormwater drainage and pavement plan"
+   ],
+   [
+    "commercial-precinct-osd-tank",
+    "Detention tank and council connection plan"
+   ],
+   [
+    "commercial-precinct-osd-treatment",
+    "Treatment layout and detention summary"
+   ],
+   [
+    "commercial-precinct-osd-orifice",
+    "Orifice pit detail"
+   ]
+  ],
+  "cat": "Commercial & Industrial",
+  "title": "Service station and fast-food precinct: 463 m³ detention",
+  "loc": "Campbellfield · Hume",
+  "blurb": "Stormwater, levels and concrete pavements for a highway site with a service station, drive-thru, two takeaways, two tenancies and a car wash.",
+  "scope": [
+   "463 m³ detention provided against 453 m³ required, in 140 underground storm chamber units and the control pit",
+   "Orifice pit with a 290 mm opening and an overflow weir",
+   "Two proprietary treatment devices between the tank and the existing council pit",
+   "Finished levels, kerb types and concrete pavement zones across the site, with kerb openings to passive tree pits"
+  ],
+  "tags": [
+   "OSD",
+   "Storm chambers",
+   "Orifice pit",
+   "SQID",
+   "Pavement"
+  ]
+ },
+ {
   "id": "warehouse-15-outfall",
   "clear": true,
   "sheets": [["warehouse-15-outfall", "Drainage and pavement plan"], ["warehouse-15-outfall-drain", "Outfall drain layout plan"], ["warehouse-15-outfall-section", "Outfall drain longitudinal sections"]],

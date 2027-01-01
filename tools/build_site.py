@@ -320,7 +320,7 @@ page = f'''<!doctype html>
   <div class="container">
     <div class="qa__head">
       <h2 id="work-h">Which jobs have you drawn?</h2>
-      <p class="lead">Thirty-nine so far. {NUM[sum(bool(p.get('clear')) for p in P)]} can be viewed in full. The rest are blurred: click the padlock on a drawing to ask for it. Drawings are cropped from issued sets.</p>
+      <p class="lead">Forty so far. {NUM[sum(bool(p.get('clear')) for p in P)]} can be viewed in full. The rest are blurred: click the padlock on a drawing to ask for it. Drawings are cropped from issued sets.</p>
     </div>
     <div class="seg" role="group" aria-label="Filter projects">
       <button type="button" aria-pressed="true" data-cat="All">All</button>
@@ -334,7 +334,7 @@ page = f'''<!doctype html>
     </div>
     <div class="sheet book">
       <table class="book__table">
-        <caption class="visually-hidden">Thirty-nine projects with drawing, title, place and scope</caption>
+        <caption class="visually-hidden">Forty projects with drawing, title, place and scope</caption>
         <thead><tr><th scope="col"><span class="visually-hidden">Drawing</span></th><th scope="col">Project</th><th scope="col">Where</th><th scope="col">Scope</th></tr></thead>
         <tbody>
 {rows()}
