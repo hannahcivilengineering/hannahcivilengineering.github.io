@@ -368,7 +368,6 @@
  },
  {
   "id": "warehouse-6",
-  "clear": true,
   "cat": "Commercial & Industrial",
   "title": "Six warehouses: drainage and pavement",
   "loc": "Traralgon East · Latrobe",
@@ -430,6 +429,7 @@
  },
  {
   "id": "warehouse-15-outfall",
+  "clear": true,
   "cat": "Commercial & Industrial",
   "title": "15-warehouse estate: drainage & outfall",
   "loc": "Keilor Park · Brimbank",
